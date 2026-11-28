@@ -4,43 +4,181 @@ title: 量子力学
 chapter: 3
 lang: ja
 ---
-
-<header>
-<div class="eyebrow">{% include chapter-label.html %}</div>
+<link rel="stylesheet" href="../assets/chapter-figures.css">
+<script defer src="../assets/quantum-mechanics.js"></script>
+<header><div class="eyebrow">{% include chapter-label.html %}</div>
 <h1>第3章　量子力学</h1>
-<p>同じ手順で粒子を用意しても、測定値は試行ごとに異なることがある。予測したいのは、繰り返すうちに各結果がどの割合で現れるかである。<a href="chapter-02.html#space">第2章の複素内積</a>を使い、まず結果が二通りだけの測定を考える。</p>
-</header>
-<div class="note"><strong>この章のゴール</strong>
-<ul><li>状態の成分から測定確率を計算し、相対位相を読める測定を選ぶ。</li><li>第1章のばねを量子化し、許されるエネルギーの間隔と最低値を求める。</li></ul>
-</div>
+<p>一個ずつ届く電子が、なぜ何本もの縞を描くのだろう。検出の予測から量子状態の意味を学び、第1章のばねでどんなエネルギーが測れるかを調べよう。</p>
+<p><small>前提は第1章のばねのエネルギーと、<a href="chapter-02.html#space">第2章の複素内積</a>・行列・固有値である。微分は変化率、積分は細い区画の和として用いる。</small></p></header>
+<div class="note"><strong>この章のゴール</strong><p>装置の向きで確率が変わる理由を振幅から説明し、振動子のエネルギーの間隔と最低値を交換関係から求める。</p></div>
 {% include chapter-toc.html %}
-<h2 id="measurement">3.1　測定と時間発展</h2>
-<p>二つの識別できる出力をもつ装置を考える。その測定で必ず結果0、必ず結果1を与える状態を、それぞれ正規直交する \(|0\rangle,|1\rangle\) で表す。量子力学では純粋状態を長さ1のケットで指定する。状態 \(|\psi\rangle=\alpha|0\rangle+\beta|1\rangle\) の成分は複素数であり、\(|\alpha|^2+|\beta|^2=1\) である。</p>
-<section class="definition"><h3>ボルンの規則</h3><p>正規直交基底を区別する理想測定で、結果 \(j\) の<strong>確率振幅</strong>は内積 \(\langle j|\psi\rangle\)、その確率は絶対値の二乗 \(P(j)=|\langle j|\psi\rangle|^2\) である。これは状態を測定統計につなぐ物理的な仮定である。</p></section>
-<h3>例題　同じ半々を見分ける</h3>
-<p>\(|\psi\rangle=(|0\rangle+e^{i\phi}|1\rangle)/\sqrt2\) を上の装置で測れば、角度 \(\phi\) によらず両方とも確率 \(1/2\) である。そこで \(|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2\) を識別するように装置を選ぶ。プラスの出力には両成分から寄与が来る。内積を先に計算すると</p>
-<div class="equation">\[\langle+|\psi\rangle=\frac{1+e^{i\phi}}{2},\qquad P(+)=\frac{(1+e^{-i\phi})(1+e^{i\phi})}{4}=\frac{1+\cos\phi}{2}.\]</div>
-<p>二つの成分の位相の差が<strong>相対位相</strong>である。\(\phi=0\) ならプラスが確実、\(\phi=\pi\) ならプラスは出ない。準備の際にコインを投げ、0か1のどちらか一方を半々で送る場合は、各準備からプラスが出る確率が \(1/2\) ずつなので、平均も \(1/2\) となる。見分けのつかない寄与を一つの状態内で重ねる計算と、別々の準備の結果を集計する計算の差がここに現れる。</p>
-<h3>エネルギーが決める位相の進み方</h3>
-<p>測定まで時間を置くとどうなるか。物理量を状態に作用する線形演算子で表す。エネルギーの演算子 \(\hat H\) は自己随伴（随伴が自分自身）であり、その固有状態は測れば決まった実数のエネルギーを与える。孤立系の時間発展を定める原理がシュレーディンガー方程式である。\(\hbar\) は換算プランク定数（ジュール秒）である。</p>
-<div class="equation">\[i\hbar\frac{d}{dt}|\psi(t)\rangle=\hat H|\psi(t)\rangle .\]</div>
-<p>時間に依存しない \(\hat H\) の固有状態 \(|j\rangle\) を使い、固有値を \(E_j\) とする。状態を \(\sum_j c_j(t)|j\rangle\) と展開して左から \(\langle j|\) を掛けると \(i\hbar\dot c_j=E_jc_j\)。解 \(c_j(t)=e^{-iE_jt/\hbar}c_j(0)\) は微分して確かめられる。絶対値は一定でも、エネルギー差があれば相対位相は変わる。先ほどのプラス出力の確率はその変化を検出できる。</p>
-<h2 id="oscillator">3.2　調和振動子とエネルギー準位</h2>
-<p>第1章ではばねをどれだけ引くかで任意のエネルギーを与えられた。同じ質量 \(m\)、角振動数 \(\omega\) のばねを量子力学で扱うと、どの測定値が可能だろうか。位置、運動量を演算子 \(\hat q,\hat p\) に置き換え、正準交換関係を仮定する。</p>
-<div class="equation">\[[\hat q,\hat p]=i\hbar\,1,\qquad \hat H=\frac{\hat p^2}{2m}+\frac{m\omega^2\hat q^2}{2}.\]</div>
-<p>交換子 \([A,B]=AB-BA\) は、右の演算子から順に作用させたときの順序の差である。エネルギーの二つの二乗をまとめるため、無次元の \(X=\sqrt{m\omega/\hbar}\,\hat q,\ Y=\hat p/\sqrt{m\hbar\omega}\) を使う。\([X,Y]=i\,1\) となる。和と差を組にした演算子 \(a=(X+iY)/\sqrt2,\ a^\dagger=(X-iY)/\sqrt2\) の積を順序を保って展開する。</p>
-<div class="equation">\[\begin{aligned}2a^\dagger a&amp;=X^2+Y^2+i[X,Y]=X^2+Y^2-1,\\2aa^\dagger&amp;=X^2+Y^2+1.\end{aligned}\]</div>
-<p>したがって \([a,a^\dagger]=1\)。\(N=a^\dagger a\) と置くと \(\hat H=\hbar\omega(N+1/2)\) である。また \(Na^\dagger=a^\dagger(aa^\dagger)=a^\dagger(N+1)\)。同様に \(aN=(N+1)a\) だから、\(N\) の固有値 \(\lambda\) の状態に \(a^\dagger\) を作用させると固有値が1上がり、\(a\) を作用させると1下がる。これが<strong>昇降演算子</strong>という名の由来である。</p>
-<p>どこまで下げられるか。規格化した固有状態に対して \(\|a|\lambda\rangle\|^2=\langle\lambda|N|\lambda\rangle=\lambda\ge0\)。正の固有値では下げた状態の長さも正である。もし非整数なら、繰り返し下げるとゼロに当たらず負の固有値が生じてしまう。したがって許される固有値は非負整数で、最後には \(a|0\rangle=0\) となる。ここでの \(|0\rangle\) は振動子の最低エネルギー状態である。</p>
-<p>最低状態が実在することも確認できる。位置表示では状態を関数 \(\psi(q)\)、位置を \(q\) の掛け算、運動量を \(-i\hbar\,d/dq\) で表す。このとき \(a\psi_0=0\) は \(d\psi_0/dq=-(m\omega/\hbar)q\psi_0\)。積分して得る \(\psi_0=C e^{-m\omega q^2/(2\hbar)}\) は遠方で減衰し、\(\int |\psi_0|^2dq=1\) となる定数 \(C\) を選べる。この状態から上げる操作は長さの二乗が \(\langle n|aa^\dagger|n\rangle=n+1\) なので何回でも続く。</p>
-<div class="equation">\[E_n=\hbar\omega\left(n+\tfrac12\right),\qquad n=0,1,2,\ldots .\]</div>
-<p>隣り合う準位の差は \(\hbar\omega\)（ジュール）。最低値にも半段分が残る。これは積の展開に現れた交換子に由来し、振幅を自由に選べた古典的なばねとの違いである。</p>
-<h2 id="summary">まとめ</h2>
-<ul><li>同じ出力に至る振幅を加えてから絶対値を二乗すると、相対位相が測定確率に現れる。</li><li>振動子の交換関係から一段ずつ上げ下げする操作が決まり、最低状態のエネルギーは \(\hbar\omega/2\) になる。</li></ul>
-<h2 id="exercises">確認問題</h2>
-<section class="exercise"><h3>エネルギー差を測定確率に変える</h3>
-<p>エネルギー固有状態0と1の差を \(\Delta E=E_1-E_0&gt;0\) とする。プラスの状態から出発し、初めてマイナスが確実に出る時刻を求めよう。</p>
-<details><summary>考え方と解答</summary><p>相対位相は \(-\Delta E t/\hbar\)。マイナスの確率は \((1-\cos(\Delta E t/\hbar))/2\) なので、最初の時刻は \(t=\pi\hbar/\Delta E\) である。全成分に共通の位相は絶対値の二乗で消える。</p></details></section>
-<section class="exercise"><h3>振動子を二段上げる</h3>
-<p>最低状態に \(a^\dagger\) を二度掛けた列の長さと、規格化後のエネルギーは何か。</p>
-<details><summary>考え方と解答</summary><p>一段目の長さは1、二段目で \(\sqrt{1+1}=\sqrt2\) 倍になる。\((a^\dagger)^2|0\rangle/\sqrt2\) は \(n=2\) の状態で、測定値は \(5\hbar\omega/2\)。加えたエネルギーは最低値から二段分である。</p></details></section>
+<h2 id="motivation">3.1　なぜ量子力学が必要なのか</h2>
+<p>電子を一個ずつ、二つの細い隙間を開けた板に向けて送る。板を通り抜けた電子は、奥のスクリーンの一か所に点を残す。初めの数点だけでは次がどこに当たるか見当がつかない。同じ準備を繰り返すと、点の多い帯と少ない帯が交互に現れる。これが二重スリットで観測される干渉縞である。</p>
+<p>球を投げる模型ならどうか。各球が左右どちらか一方を通り、他方の穴の開閉がその運動に影響しないとする。スクリーン上の小さな区画に左経由で入る確率と右経由で入る確率は、そのまま足せる。この予測では、片方ずつなら点が届く区画で、両方を開けたために点がほとんど消える現象を説明できない。</p>
+<p><a href="#fig-slits">図3-1</a>で密度の谷と、点が集まりにくい場所を比べよう。</p><figure class="chapter-diagram" id="fig-slits"><img src="../assets/figures/field-theory/chapter-00/slits.svg" alt="電子源、二つのスリット、スクリーンの順に並ぶ。経路の確率を足すと滑らかな山、振幅を足すと山の間に深い谷が生じる。"><img src="../assets/figures/field-theory/chapter-03/detections.svg" alt="最初の12点は散らばり、同じスクリーンに630点を重ねると中央と左右に濃い帯が現れる。"><figcaption>図3-1　上は経路の足し方による密度の違い。下は干渉する分布から生成した検出点の模式例である。縦方向に伸びる帯の間隔を見よう。実験では一個ずつの電子の検出を蓄積して縞を記録できる。<a href="https://digitalcommons.unl.edu/physicsfacpub/105/">Bach ほかの実験報告（2013年）</a></figcaption></figure>
+<p>水面の波なら、一方の山に他方の谷が重なる場所で振れが消える。電子でも、一回の検出は一つの点なのに、多数回の分布にはこのような強弱がある。そこで、各経路に向きと大きさを持つ量（振幅）を割り当て、経路を識別しない条件では先に振幅を足す。逆向きなら和は小さくなる。最後にその長さの二乗を検出確率に対応させる。</p>
+<p>複素数なら長さと向き（位相）を一緒に記録できる。さらに検出先が複数あれば、各結果への複素数を並べてベクトルにできる。これは実験を記述する枠組みを選ぶ動機である。一つの実験から数学の規則がすべて決まるわけではない。以下では採用する原理を明示し、その予測を計算しよう。</p>
+<section class="exercise"><p><strong>理解確認</strong>　古典的な球の初速度をくじで決めれば、暗い縞を説明できるだろうか。</p><details><summary>考え方と解答</summary><p>この模型では各経路の到着確率は非負である。初速度をばらつかせても、同じ区画で一方の寄与が他方を打ち消す項は生じない。</p></details></section>
+<h2 id="measurement">3.2　量子力学における状態</h2>
+<p>第1章のばねでは、ある時刻の変位 \(q\) と運動量 \(p\) を指定すると、運動方程式から後の軌道が決まった。量子力学でも、同じ準備を繰り返したときの予測をまとめるものを<strong>状態</strong>と呼ぶ。まず、光の進行方向に垂直な面内で、偏光（光の振動の向き）を調べる場合を考えよう。</p>
+<p>水平に偏光した光子を一個ずつ入れると、理想的な偏光分離器の水平出力だけに光子が届く。その準備を \(|H\rangle\) と書く。垂直出力だけに届く準備が \(|V\rangle\) である。記号 \(|\,\rangle\) は状態を表すベクトル、すなわちケットを表す。この二つは識別できる直交した単位ベクトルであり、偏光の状態を書くための<strong>基底</strong>となる。</p>
+<p><a href="#fig-polar">図3-2</a>で二つの出口を指し、それぞれに必ず届く準備を考えよう。</p>
+<figure class="chapter-diagram" id="fig-polar"><svg viewBox="0 0 360 83" role="img" aria-labelledby="title-polar desc-polar"><title id="title-polar">偏光測定の二つの出口</title><desc id="desc-polar">H を準備すれば水平出口へ、V なら垂直出口へ確実に届く。</desc><text x="10" y="45" font-size="14" fill="#203c4a">光子</text><path d="M49 41H117m-7 -4 7 4 -7 4 M173 41L220 20h24 M173 41l47 24h24" fill="none" stroke="#647986" stroke-width="2" /><text x="119" y="45" font-size="14" fill="#203c4a">分離器</text><text x="248" y="24" font-size="14" fill="#203c4a">H（表示 +1）</text><text x="248" y="70" font-size="14" fill="#203c4a">V（表示 −1）</text></svg><figcaption>図3-2　装置を水平・垂直に合わせた場合。H と V は入力として準備できる二つの基底であり、出口に割り当てる表示値は3.5節で用いる。</figcaption></figure>
+<p>装置を固定し、入射光子の偏光を斜め45度に変える。この準備は \((|H\rangle+|V\rangle)/\sqrt2\) と書ける。一般に \(|\psi\rangle=\alpha|H\rangle+\beta|V\rangle\) のように成分を併せ持つ一つの状態を<strong>重ね合わせ</strong>という。二つの出力に光子が半分ずつ届くのだろうか。一回の試行で検出されるのは必ず一方であり、成分は各出力の現れ方を予測するために使う。</p>
+<p>理想的な射影測定で H と判定し、その光子を残す場合、以後の状態は \(|H\rangle\) となる。すぐに同じ基底で測れば H が確実に出る。吸収型の検出器では光子は残らないので、この再測定の説明は非破壊の理想測定についてのものだ。結果を知って状態を更新する規則と、装置を通さず孤立させた状態が時間とともに変わる規則（3.7節）を区別しよう。</p>
+<section class="exercise"><p><strong>理解確認</strong>　45度に準備した一個の光子で H が出た。すぐ同じ向きで測り直す場合と、別の光子を45度に準備し直す場合とで、予測は同じか。</p><details><summary>考え方と解答</summary><p>理想的な非破壊測定の直後は H の状態なので、再測定も H になる。新しく準備した光子には元の二成分があり、H と V のどちらも出うる。</p></details></section>
+<h2 id="born">3.3　確率振幅とボルンの規則</h2>
+<p>装置を H/V の向きに置いたとき、H への<strong>確率振幅</strong>はどの数か。第2章の複素内積を使って、H 方向の成分を読む。左から掛ける \(\langle H|\) は \(|H\rangle\) の随伴（共役転置）である。\(\langle H|H\rangle=1,\ \langle H|V\rangle=0\) だから \(\langle H|\psi\rangle=\alpha\) となる。同様に V への振幅は \(\beta\) である。</p>
+<p>量子力学では、規格化した状態を正規直交基底で測ったとき、結果 \(j\) の確率を \(P(j)=|\langle j|\psi\rangle|^2\) とする。これが<strong>ボルンの規則</strong>である。複素振幅 \(z\) は位相を持ち、確率は実数である。\(z^*z=|z|^2\) を取ると非負になり、ベクトルの長さを1にそろえれば確率の和が1になる。これらは規則の性質であり、絶対値の二乗を実際の出現率に結び付けることは物理的な基本原理である。</p>
+<p>例えば \(|\psi\rangle=(\sqrt3|H\rangle+i|V\rangle)/2\) を用意する。水平成分は実数、垂直成分は純虚数である。それぞれについて共役を掛けてみよう。</p>
+<div class="equation">\[P(H)=(\sqrt3/2)^2=3/4,\qquad P(V)=(-i/2)(i/2)=1/4.\]</div>
+<p>毎回新しくこの状態に準備する。100回なら平均で H が75回、V が25回で、個々の100回では回数が揺らぐ。一個を取り出して「75%だけ水平だった」と解釈する量ではない。</p>
+<p><a href="#fig-born">図3-3</a>で水平出力の予測回数を読んでから、垂直出力と足してみよう。</p>
+<figure class="chapter-diagram" id="fig-born"><svg viewBox="0 0 360 124" role="img" aria-labelledby="title-born desc-born"><title id="title-born">100回の平均検出数</title><desc id="desc-born">初期状態では水平75回、垂直25回が平均。</desc><text x="8" y="20" font-size="14" fill="#203c4a">100回の測定で期待される回数</text><text x="22" y="52" font-size="14" fill="#203c4a">H</text><text x="22" y="82" font-size="14" fill="#203c4a">V</text><rect x="57" y="38" height="15" width="195" fill="#216b83" data-bar="h"/><rect x="57" y="68" height="15" width="65" fill="#a74732" data-bar="v"/><path d="M57 91h260m-130 0v4m130 -4v4" fill="none" stroke="#647986" stroke-width="2" /><text x="53" y="112" font-size="14" fill="#203c4a">0</text><text x="177" y="112" font-size="14" fill="#203c4a">50</text><text x="303" y="112" font-size="14" fill="#203c4a">100 回</text></svg><div data-controls hidden><label>水平成分の絶対値の二乗（%） <input name="weight" type="range" min="0" max="100" step="1" value="75"></label></div><p><output>|α| = 0.866、|β| = 0.500。平均 H 75回、V 25回。</output></p><figcaption>図3-3　水平成分の重みを動かすと、規格化を保つように垂直成分も変わる。棒は多数の100回実験を平均した予測値である。</figcaption></figure>
+<section class="exercise"><p><strong>理解確認</strong>　成分が \((1,i)\) のままでは何が困るか。</p><details><summary>考え方と解答</summary><p>二つの絶対値の二乗を足すと2になる。ベクトルの長さ \(\sqrt2\) で両成分を割れば、相対的な大きさと位相を保ち、排反な全結果の確率を足して1にできる。</p></details></section>
+<h2 id="interference">3.4　重ね合わせと量子干渉</h2>
+<p>H と V が半々という記録だけで、光子の準備まで決まるだろうか。コインで H または V を選ぶ<strong>確率混合</strong>と、\(|\psi_\phi\rangle=(|H\rangle+e^{i\phi}|V\rangle)/\sqrt2\) という純粋状態を比べる。後者では各光子に同じ相対位相 \(\phi\) を設定する。H/V の装置では、どちらの準備でも各確率は \(1/2\) である。</p>
+<p>そこで分離器を45度回し、\(|+\rangle=(|H\rangle+|V\rangle)/\sqrt2\) と \(|-\rangle=(|H\rangle-|V\rangle)/\sqrt2\) を区別する。この基底では、同じプラス出力に H 成分と V 成分の両方が寄与する。出力を一つ選び、その振幅を先に計算しよう。</p>
+<div class="equation">\[\langle+|\psi_\phi\rangle=\frac{1+e^{i\phi}}2,\qquad \langle-|\psi_\phi\rangle=\frac{1-e^{i\phi}}2.\]</div>
+<div class="equation">\[P(+)=\frac{(1+e^{-i\phi})(1+e^{i\phi})}{4}=\frac{1+\cos\phi}{2},\qquad P(-)=\frac{1-\cos\phi}{2}.\]</div>
+<p><a href="#fig-phase">図3-4</a>で二本の矢印を順にたどり、プラス出力への振幅を読もう。</p>
+<figure class="chapter-diagram" id="fig-phase"><svg viewBox="0 0 360 182" role="img" aria-labelledby="title-phase desc-phase"><title id="title-phase">プラス出力への複素振幅</title><desc id="desc-phase">原点から実軸上に長さ1/2進み、そこからもう一本の長さ1/2の矢印を足す。</desc><text x="12" y="18" font-size="14" fill="#203c4a">プラス出力への二つの寄与</text><path d="M30 101H332M108 172V28" fill="none" stroke="#647986" stroke-width="2" /><text x="312" y="122" font-size="14" fill="#203c4a">実部</text><text x="65" y="36" font-size="14" fill="#203c4a">虚部</text><text x="92" y="120" font-size="14" fill="#203c4a">0</text><text x="172" y="122" font-size="14" fill="#203c4a">½</text><text x="245" y="122" font-size="14" fill="#203c4a">1</text><path d="M108 101H178l-8 -5m8 5l-8 5" fill="none" stroke="#216b83" stroke-width="2" /><path d="M178 101H248l-8 -5m8 5l-8 5" fill="none" stroke="#a74732" stroke-width="2" data-vector=""/></svg><div data-controls hidden><label>相対位相（度） <input name="phase" type="range" min="0" max="360" step="1" value="0"></label></div><p><output>0°　H 50%、V 50%　／　+ 100%、− 0%</output></p><figcaption>図3-4　青は H から、赤は V からの寄与。原点から赤い矢印の先までが和である。位相を180度にして先端と原点が重なるか確かめよう。</figcaption></figure>
+<p>一方、コインが表なら \(|H\rangle\) からプラスが出る確率は \(1/2\)、裏なら \(|V\rangle\) からも \(1/2\)。別々の準備を集計すると \(P(+)=\tfrac12\times\tfrac12+\tfrac12\times\tfrac12=1/2\) である。位相をそろえた二成分の重ね合わせでは、二乗したときに残る \(\cos\phi\) の項を測れる。これが干渉である。</p>
+<p>状態<strong>全体</strong>に \(e^{i\chi}\) を掛けたらどうか。どの出力 \(j\) でも、振幅に掛かる因子の絶対値は1である。</p>
+<div class="equation">\[\big|e^{i\chi}\langle j|\psi\rangle\big|^2=|e^{i\chi}|^2|\langle j|\psi\rangle|^2=P(j).\]</div>
+<p>純粋状態は、全体位相だけ異なる単位ケットのどれで表しても同じである。ここでの \(\chi\) は全成分に共通の定数だ。時空の各点で変換を選ぶ場の局所ゲージ対称性は、別途導入する原理である。</p>
+<section class="exercise"><p><strong>理解確認</strong>　プラス出力が一度も出ないようにするには、どの位相を変えるか。</p><details><summary>考え方と解答</summary><p>二成分の相対位相を \(\pi\) にすると、プラスへの二本の振幅が逆を向き、和はゼロになる。全体位相を変えても二本は一緒に回転するだけである。</p></details></section>
+<h2 id="observables">3.5　物理量と演算子</h2>
+<p>古典的なばねは状態 \((q,p)\) からエネルギーという一つの数を計算できた。偏光の測定では、装置の設定が一つでも複数の結果がありうる。一方、出力に対応する特別な準備では、測定値が確定する。「どの状態で、どの値が確定するか」を一緒に記録する数学が、第2章で学んだ行列の固有値問題である。</p>
+<p>量子力学では観測量を<strong>自己随伴演算子</strong>で表し、有限次元ではその固有値を測定可能な値とする。連続な位置を測る場合は、3.6節で見るように区間ごとの確率を予測する。これは測定の予測を作るために採用する原理である。例として H を \(+1\)、V を \(-1\) と表示する装置を考える。基底を H、V の順に並べ、その観測量を \(A\) と書く。</p>
+<div class="equation">\[A=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\quad A\binom10=+\binom10,\quad A\binom01=-\binom01,\quad A\binom{\alpha}{\beta}=\binom{\alpha}{-\beta}.\]</div>
+<p>最初の二つが固有値方程式である。最後の式は行列の作用を計算したものだ。実際に測定した一回の出力は \(+1\) か \(-1\) で、その結果に対応して状態が射影される。一般に列 \((\alpha,-\beta)^{\mathsf T}\) はその測定後の状態を表さない。</p>
+<p>3.3節の準備なら、多数回の平均に相当する<strong>期待値</strong>は \(\langle A\rangle=(+1)(3/4)+(-1)(1/4)=1/2\)。単発の表示に \(1/2\) はない。分布の幅は平均からのずれの二乗を平均して測る。この<strong>分散</strong>は \((\Delta A)^2=\langle A^2\rangle-\langle A\rangle^2=1-(1/2)^2=3/4\) となり、その平方根が標準偏差である。演算子で書けば \(\langle A\rangle=\langle\psi|A|\psi\rangle\) で、固有基底で展開すれば同じ重み付き平均になる。</p>
+<p>有限次元では自己随伴とは \(A^\dagger=A\) となるエルミート行列であることをいう。この条件により固有値は実数になり、直交する固有ベクトルで測定の基底を作れる。エネルギーの演算子では同じ条件が時間発展の確率保存を支える。無限次元の微分演算子では、どの関数に作用させるか（定義域・境界条件）まで含めて随伴との一致を確かめる必要がある。</p>
+<section class="exercise"><p><strong>理解確認</strong>　同じ偏光を何度も準備すると平均表示が 1/2 になった。一回の測定でもこの表示が出るか。</p><details><summary>考え方と解答</summary><p>装置の固有値は +1 と −1 なので、出ない。例えば +1 を得た試行では、理想的な射影測定後の偏光は H になる。平均は異なる試行をまとめて初めて読める。</p></details></section>
+<h2 id="wavefunction">3.6　波動関数とは何か</h2>
+<p>位置を測る装置を作ろう。まず粒子の居場所が三つの格子点に限られる模型を考える。偏光の H/V を位置 1、2、3 に置き換えれば、状態の列は \((c_1,c_2,c_3)^{\mathsf T}\)、位置 \(j\) の検出確率は \(|c_j|^2\) である。成分が増えても、測りたい基底で内積を取るという読み方は同じだ。</p>
+<p>連続な直線を細かな幅 \(\Delta q\) の区画に分けて考えよう。幅を半分にすれば、滑らかな分布では一つの区画に入る確率もほぼ半分になる。そこで「単位長さあたり」の量を残す。位置 \(q_j\) のまわりの確率を \(|c_j|^2\simeq|\psi(q_j)|^2\Delta q\) と書くと、滑らかな波を離散化したときの成分は \(c_j\simeq\sqrt{\Delta q}\,\psi(q_j)\) に対応する。</p>
+<div class="equation">\[(c_1,c_2,\ldots)\quad\longrightarrow\quad \psi(q)=\langle q|\psi\rangle,\qquad \rho(q)=|\psi(q)|^2.\]</div>
+<p>この複素数値の関数 \(\psi\) が<strong>波動関数</strong>である。抽象的な一つの状態を、位置ごとの成分で書いたものを位置表示という。位置分布を読むには位相を落として \(\rho\) を求める。同じ \(\rho\) を持っていても位置ごとの相対位相が違えば、一般には異なる状態である。</p>
+<p>長さをメートルで測れば \(\psi\) の単位は \(\mathrm{m}^{-1/2}\)、確率密度 \(\rho\) の単位は \(\mathrm{m}^{-1}\)。密度の高さだけを読むと確率にならない。隣り合う区画の確率を足し、その幅をゼロに近づけると、区間確率は曲線下の面積になる。</p>
+<div class="equation">\[P(u\le q\le v)=\int_u^v |\psi(q)|^2\,dq,\qquad \int_{-\infty}^{\infty}|\psi(q)|^2\,dq=1.\]</div>
+<p><a href="#fig-area">図3-5</a>で区画を細かくしたとき、どの量が高さでどの量が面積になるか見よう。</p>
+<figure class="chapter-diagram" id="fig-area"><svg viewBox="0 0 360 204" role="img" aria-labelledby="bins-title bins-desc"><title id="bins-title">同じ位置分布を4区画と8区画で読む</title><desc id="bins-desc">棒の高さは区画内の平均密度。細かくすると上辺が三角形の曲線に近づく。</desc><text x="8" y="18" font-size="14" fill="#203c4a">密度（m⁻¹）：区画の面積が確率</text><text x="10" y="41" font-size="14" fill="#203c4a">4 区画</text><path d="M60 84h260" fill="none" stroke="#647986" stroke-width="2" /><rect x="60.0" y="72.0" width="65.0" height="12.0" fill="#c7e4ea" stroke="#426c7c"/><rect x="125.0" y="48.0" width="65.0" height="36.0" fill="#c7e4ea" stroke="#426c7c"/><rect x="190.0" y="48.0" width="65.0" height="36.0" fill="#c7e4ea" stroke="#426c7c"/><rect x="255.0" y="72.0" width="65.0" height="12.0" fill="#c7e4ea" stroke="#426c7c"/><path d="M60 84l130 -48 130 48" fill="none" stroke="#a74732" stroke-width="2" /><text x="55" y="100" font-size="14" fill="#203c4a">0</text><text x="309" y="100" font-size="14" fill="#203c4a">2 m</text><text x="10" y="135" font-size="14" fill="#203c4a">8 区画</text><path d="M60 178h260" fill="none" stroke="#647986" stroke-width="2" /><rect x="60.0" y="172.0" width="32.5" height="6.0" fill="#c7e4ea" stroke="#426c7c"/><rect x="92.5" y="160.0" width="32.5" height="18.0" fill="#c7e4ea" stroke="#426c7c"/><rect x="125.0" y="148.0" width="32.5" height="30.0" fill="#c7e4ea" stroke="#426c7c"/><rect x="157.5" y="136.0" width="32.5" height="42.0" fill="#c7e4ea" stroke="#426c7c"/><rect x="190.0" y="136.0" width="32.5" height="42.0" fill="#c7e4ea" stroke="#426c7c"/><rect x="222.5" y="148.0" width="32.5" height="30.0" fill="#c7e4ea" stroke="#426c7c"/><rect x="255.0" y="160.0" width="32.5" height="18.0" fill="#c7e4ea" stroke="#426c7c"/><rect x="287.5" y="172.0" width="32.5" height="6.0" fill="#c7e4ea" stroke="#426c7c"/><path d="M60 178l130 -48 130 48" fill="none" stroke="#a74732" stroke-width="2" /><text x="55" y="194" font-size="14" fill="#203c4a">0</text><text x="309" y="194" font-size="14" fill="#203c4a">2 m</text></svg><svg viewBox="0 0 360 192" role="img" aria-labelledby="title-area desc-area"><title id="title-area">区間の面積と確率</title><desc id="desc-area">0から2 mに広がる三角形の密度。0から1 mの面積は半分。</desc><text x="12" y="18" font-size="14" fill="#203c4a">確率密度 ρ（m⁻¹）</text><path data-area="" d="M45 144L45 144L175 44L175 144Z" fill="#add5df"/><path d="M45 44v100h273 M45 144l130 -100 130 100" fill="none" stroke="#216b83" stroke-width="2" /><text x="20" y="47" font-size="14" fill="#203c4a">1</text><text x="25" y="145" font-size="14" fill="#203c4a">0</text><text x="40" y="165" font-size="14" fill="#203c4a">0</text><text x="171" y="165" font-size="14" fill="#203c4a">1</text><text x="301" y="165" font-size="14" fill="#203c4a">2</text><text x="230" y="187" font-size="14" fill="#203c4a">位置 q（m）</text></svg><div data-controls hidden><label>左端（m） <input name="left" type="range" min="0" max="2" step="0.05" value="0"></label><label>右端（m） <input name="right" type="range" min="0" max="2" step="0.05" value="1"></label></div><p><output>0.00 ～ 1.00 m　検出確率 50.0%</output></p><figcaption>図3-5　上の棒の面積が各区画の確率。区画を細かくすると棒の上端が赤線に近づく。下は同じ分布を連続に読んだもの。幅2 m、高さ1 m⁻¹ の三角形の全体が確率1に対応する。左右の端を動かし、同じ幅でも中央と端で面積が違うことを確かめよう。</figcaption></figure>
+<section class="exercise"><p><strong>理解確認</strong>　密度がある位置で \(2\,\mathrm m^{-1}\) でもよいか。</p><details><summary>考え方と解答</summary><p>よい。この密度がほぼ一定の幅 \(0.01\,\mathrm m\) に入る確率は約0.02である。1を超えてはならないのは区間確率であり、全域で積分すると1になる。</p></details></section>
+<details><summary>発展　位置を一点に指定する記号</summary><p>\(|q\rangle\) は位置成分を取り出す一般化固有ケットであり、通常の長さ1の状態ではない。\(\langle q|q'\rangle=\delta(q-q')\) と書き、連続なラベルを積分して成分を合成する。実際の粒子の準備には規格化できる波束を使う。</p></details>
+<h2 id="evolution">3.7　シュレーディンガー方程式</h2>
+<p>ばねの初期条件から先の位置を知るにはニュートンの運動方程式を用いた。量子力学で対応する問いは「今の状態から、少し後の測定確率をどう予測するか」である。まずエネルギー \(E\) が確定した状態を考える。エネルギーと位相の角振動数を \(E=\hbar\omega_E\) で結ぶ。\(\hbar\) は換算プランク定数で、単位はジュール秒である。</p>
+<p>第2章の複素指数を使うと、位相が一定の速さで進む振幅を \(f(t)=e^{-i\omega_E t}\) と書ける。微分すると \(\dot f=-i\omega_E f\) となり、両辺に \(i\hbar\) を掛ければ \(i\hbar\dot f=Ef\)。複数のエネルギーを含む状態では、各成分から対応する \(E\) を取り出せる演算子が必要になる。それがエネルギーの演算子、ハミルトニアン \(\hat H\) である。</p>
+<div class="equation">\[i\hbar\frac{d}{dt}|\psi(t)\rangle=\hat H|\psi(t)\rangle.\]</div>
+<p>この<strong>シュレーディンガー方程式</strong>を孤立系の時間発展の原理として採用する。指数関数の微分はその形の動機を与える。\(i\) は無次元の虚数単位、\(t\) は秒、規格化したケットの時間微分は毎秒の変化であり、両辺はジュールとケットの積になる。初期ケットと \(\hat H\) が分かれば次の瞬間の変化が決まる。</p>
+<p>位置表示では左から \(\langle q|\) を掛ける。質量 \(m\) の非相対論的な粒子が位置エネルギー \(V(q)\) を持つ場合、次の形になる。左辺の偏微分は同じ位置で時間だけを変え、右辺の二階微分は同じ時刻で波の曲がり方を見る。運動エネルギーがこの形になる理由は3.9節で確かめる。</p>
+<div class="equation">\[i\hbar\frac{\partial\psi(q,t)}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi(q,t)}{\partial q^2}+V(q)\psi(q,t).\]</div>
+<p>規格化は毎秒やり直すのだろうか。ケットの時間微分は \(-i\hat H|\psi\rangle/\hbar\)、その随伴を取ったブラの微分には \(+i\) が付く。内積を積の規則で微分すると</p>
+<div class="equation">\[\frac{d}{dt}\langle\psi|\psi\rangle=\frac{i}{\hbar}\langle\psi|(\hat H^\dagger-\hat H)|\psi\rangle=0.\]</div>
+<p>自己随伴性のおかげで、測りうる全結果の確率の和は1のまま保たれる。</p>
+<section class="exercise"><p><strong>理解確認</strong>　孤立した光子の時間発展を計算すれば、ある試行でどちらの出口に届くかも決まるだろうか。</p><details><summary>考え方と解答</summary><p>方程式は測定直前の状態を決める。その状態の基底成分から各出口の確率を計算し、得た結果に応じて測定後の状態を更新する。</p></details></section>
+<h2 id="energy-phase">3.8　エネルギーと位相</h2>
+<p>時間に依存しない \(\hat H\) を考える。固有状態 \(|j\rangle\) のエネルギーを \(E_j\) とする。この状態は時間 \(t\) の後に \(e^{-iE_jt/\hbar}|j\rangle\) へ移る。一つの固有状態だけなら変化するのは全体位相であり、時間に依存しない装置の測定統計は一定である。</p>
+<p>では二成分だとどうなるか。エネルギー固有ケット \(|1\rangle,|2\rangle\) を同じ振幅で足して準備する。時刻 \(t\) のケットから最初の成分の位相をくくると</p>
+<div class="equation">\[|\psi(t)\rangle=\frac{e^{-iE_1t/\hbar}}{\sqrt2}\bigl(|1\rangle+e^{-i(E_2-E_1)t/\hbar}|2\rangle\bigr).\]</div>
+<p>3.4節の \(\phi\) に当たるのは括弧の中の \(-(E_2-E_1)t/\hbar\) だ。エネルギーを測れば依然半々でも、二状態の和と差を測る装置は相対位相に応答する。二つのエネルギーが異なれば、その出力の割合は周期的に変わる。</p>
+<p>完全な離散固有基底がある場合、同じ計算を各成分で行い \(|\psi(t)\rangle=\sum_j c_j(0)e^{-iE_jt/\hbar}|j\rangle\) と書ける。連続スペクトルを含む場合は対応する部分に積分も必要となる。</p>
+<section class="exercise"><p><strong>理解確認</strong>　両方のエネルギーに同じ定数 \(C\) を足すと、和と差の測定結果は変わるか。</p><details><summary>考え方と解答</summary><p>相対位相を決めるエネルギー差は一定で、変化は共通の位相因子 \(e^{-iCt/\hbar}\) だけである。したがって確率は変わらない。</p></details></section>
+<h2 id="quantization">3.9　古典力学から量子力学へ</h2>
+<p>同じばねを量子力学で記述するには、古典的な \(q,p\) に対応する観測量と、状態に働く規則を指定する必要がある。このように古典系を手掛かりに量子系を構成することを<strong>量子化</strong>という。そこで新しく問題になるのが積の順序だ。</p>
+<p>紙の原点に印を置き、「右へ1移動」と「原点のまわりに反時計回りに90度回転」を行う。途中の印の位置を書き込むと、同じ二操作で終点が異なる理由が見える。</p>
+<div class="equation">\[(0,0)\xrightarrow{\text{移動}}(1,0)\xrightarrow{\text{回転}}(0,1),\qquad (0,0)\xrightarrow{\text{回転}}(0,0)\xrightarrow{\text{移動}}(1,0).\]</div>
+<p><a href="#fig-order">図3-6</a>で同じ原点から矢印をたどり、最後に印がどちらの軸上にあるか比べよう。</p>
+<figure class="chapter-diagram" id="fig-order"><svg viewBox="0 0 360 155" role="img" aria-labelledby="order-title order-desc">
+<title id="order-title">平面上の点の移動と回転</title><desc id="order-desc">左では原点から右へ進んだ後、上に回る。右では原点を回しても点は動かず、最後に右に進む。</desc>
+<g fill="#203c4a" font-size="14"><text x="10" y="18">移動してから回転</text><text x="190" y="18">回転してから移動</text>
+<text x="21" y="146">原点</text><text x="200" y="146">原点</text><text x="46" y="58">終点 (0,1)</text><text x="263" y="103">終点 (1,0)</text></g>
+<path d="M36 38v84h126 M216 38v84h126" fill="none" stroke="#647986"/>
+<path d="M36 122h62l-7 -4m7 4l-7 4 M216 122h62l-7 -4m7 4l-7 4" fill="none" stroke="#216b83" stroke-width="2"/>
+<path d="M98 122A62 62 0 0 0 36 60l7 -4m-7 4l7 4" fill="none" stroke="#a74732" stroke-width="2"/>
+<g fill="#203c4a"><circle cx="36" cy="122" r="3"/><circle cx="216" cy="122" r="3"/></g></svg>
+<figcaption>図3-6　青い直線は右への移動、赤い円弧は原点まわりの回転。右図で最初の回転が点を動かさないのは、出発点が回転の中心にあるためだ。</figcaption></figure>
+<p>行列の例でも確かめよう。\(A\) は第一成分だけを残し、\(B\) は二成分を交換する。列に積を掛けるときは右側を先に行う。</p>
+<div class="equation">\[A=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix},\quad B=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\quad AB=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix},\quad BA=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}.\]</div>
+<p>例えば列 \((1,0)^{\mathsf T}\) に掛けると前者はゼロ、後者は \((0,1)^{\mathsf T}\) を与える。二つの順序の差をまとめた演算子 \([A,B]=AB-BA\) を<strong>交換子</strong>と呼ぶ。ゼロなら順序を入れ替えても同じ作用になる。</p>
+<p>正準量子化では \(\hat q,\hat p\) に \([\hat q,\hat p]=i\hbar I\) を要請する。\(I\) は状態をそのまま返す恒等演算子である。この関係は新しい物理的入力であり、古典的な数の積からは出てこない。位置表示ならどう実現できるだろうか。</p>
+<p>位置 \(q\) の成分を \(q\) 倍すれば、位置に応じて各成分を重み付けできる。元の状態との内積を取れば、各位置をその確率密度で重み付けした位置の期待値が得られる。運動量には空間的な位相の変化を使う。波数 \(k\) の平面波 \(e^{ikq}\) は、微分すると \(ik\) 倍になる。運動量と波数の関係 \(p=\hbar k\) に合うように \(-i\hbar\) を掛ければ \(p\) 倍になる。そこで \(\hat q\psi=q\psi,\ \hat p\psi=-i\hbar\,d\psi/dq\) と置く。平面波はここでは微分の働きを見るための理想化である。</p>
+<p>滑らかで遠方で十分速く減衰する波動関数に、両方の順序を試そう。プライムは \(q\) による微分だ。</p>
+<div class="equation">\[\hat q\hat p\psi=-i\hbar q\psi',\qquad \hat p\hat q\psi=-i\hbar(q\psi)'=-i\hbar(\psi+q\psi').\]</div>
+<p>引き算すると \(q\psi'\) の項が消え、\([\hat q,\hat p]\psi=i\hbar\psi\) が残る。これで仮定した交換関係をこの表示が満たすと分かった。\(\hat p\) を二度作用させれば、3.7節の運動エネルギー \(-(\hbar^2/2m)\partial_q^2\) にも戻る。</p>
+<section class="exercise"><p><strong>理解確認</strong>　演算子に置き換えた位置は、必ず飛び飛びの値になるか。</p><details><summary>考え方と解答</summary><p>位置表示の変数は直線上を連続に動く。量子化で決めたのは状態に対する演算子の働きと交換関係で、測定値の範囲は個々の観測量に応じて調べる。</p></details></section>
+<h2 id="uncertainty">3.10　交換関係と不確定性原理</h2>
+<p>同じ波束を多数準備し、一群では位置、別の一群では運動量を測る。それぞれの標準偏差が \(\Delta q,\Delta p\) である。例えば \((\Delta q)^2=\langle\hat q^2\rangle-\langle\hat q\rangle^2\)。同じ状態の分布が持つ幅なので、理想的な装置を仮定しても残る。装置の目盛りの粗さによる誤差とは別々に考える。</p>
+<p>交換子と分布の幅の間には \(\Delta A\,\Delta B\ge|\langle[A,B]\rangle|/2\) という関係がある（各分散と交換子の期待値が定義される状態を考える）。位置と運動量に代入すると</p>
+<div class="equation">\[\Delta q\,\Delta p\ \ge\ \frac{\hbar}{2}.\]</div>
+<p>これが<strong>不確定性原理</strong>である。位置を狭い範囲に集中させるほど、運動量の広がりに必要な下限が大きくなる。幅 \(s\) のガウス型の位置分布を持ち、位置による余分な位相変化のない波束は、\(\Delta q=s,\ \Delta p=\hbar/(2s)\) で等号を達成する。局在した波を作るには違う波数の成分を重ねる必要があり、位置で狭い山ほど、多くの波数にまたがる。</p>
+<p><a href="#fig-width">図3-7</a>で上段の幅を狭めたときの下段の山を予想してから動かそう。</p>
+<figure class="chapter-diagram" id="fig-width"><svg viewBox="0 0 360 290" role="img" aria-labelledby="title-width desc-width"><title id="title-width">最小不確定ガウス波束の二つの分布</title><desc id="desc-width">位置幅を増やすと上段が広がり、下段の運動量分布が狭くなる。</desc><text x="12" y="17" font-size="14" fill="#203c4a">位置 q/L の確率密度（無次元）</text><path d="M40 28V120h280" fill="none" stroke="#647986" stroke-width="2" /><path d="M40.00 119.99 L42.33 119.99 L44.67 119.98 L47.00 119.98 L49.33 119.97 L51.67 119.96 L54.00 119.95 L56.33 119.94 L58.67 119.93 L61.00 119.91 L63.33 119.88 L65.67 119.86 L68.00 119.82 L70.33 119.78 L72.67 119.73 L75.00 119.67 L77.33 119.59 L79.67 119.51 L82.00 119.41 L84.33 119.29 L86.67 119.15 L89.00 118.98 L91.33 118.79 L93.67 118.57 L96.00 118.32 L98.33 118.03 L100.67 117.71 L103.00 117.34 L105.33 116.93 L107.67 116.46 L110.00 115.95 L112.33 115.38 L114.67 114.76 L117.00 114.08 L119.33 113.34 L121.67 112.54 L124.00 111.68 L126.33 110.77 L128.67 109.79 L131.00 108.77 L133.33 107.70 L135.67 106.59 L138.00 105.44 L140.33 104.26 L142.67 103.06 L145.00 101.85 L147.33 100.64 L149.67 99.45 L152.00 98.27 L154.33 97.13 L156.67 96.04 L159.00 95.01 L161.33 94.05 L163.67 93.17 L166.00 92.38 L168.33 91.70 L170.67 91.12 L173.00 90.67 L175.33 90.34 L177.67 90.15 L180.00 90.08 L182.33 90.15 L184.67 90.34 L187.00 90.67 L189.33 91.12 L191.67 91.70 L194.00 92.38 L196.33 93.17 L198.67 94.05 L201.00 95.01 L203.33 96.04 L205.67 97.13 L208.00 98.27 L210.33 99.45 L212.67 100.64 L215.00 101.85 L217.33 103.06 L219.67 104.26 L222.00 105.44 L224.33 106.59 L226.67 107.70 L229.00 108.77 L231.33 109.79 L233.67 110.77 L236.00 111.68 L238.33 112.54 L240.67 113.34 L243.00 114.08 L245.33 114.76 L247.67 115.38 L250.00 115.95 L252.33 116.46 L254.67 116.93 L257.00 117.34 L259.33 117.71 L261.67 118.03 L264.00 118.32 L266.33 118.57 L268.67 118.79 L271.00 118.98 L273.33 119.15 L275.67 119.29 L278.00 119.41 L280.33 119.51 L282.67 119.59 L285.00 119.67 L287.33 119.73 L289.67 119.78 L292.00 119.82 L294.33 119.86 L296.67 119.88 L299.00 119.91 L301.33 119.93 L303.67 119.94 L306.00 119.95 L308.33 119.96 L310.67 119.97 L313.00 119.98 L315.33 119.98 L317.67 119.99 L320.00 119.99" fill="none" stroke="#216b83" stroke-width="2" data-gaussian=""/><text x="31" y="138" font-size="14" fill="#203c4a">−4</text><text x="175" y="138" font-size="14" fill="#203c4a">0</text><text x="315" y="138" font-size="14" fill="#203c4a">4</text><text x="12" y="87" font-size="14" fill="#203c4a">0.5</text><text x="12" y="162" font-size="14" fill="#203c4a">運動量 pL/ℏ の確率密度（無次元）</text><path d="M40 173V265h280" fill="none" stroke="#647986" stroke-width="2" /><path d="M40.00 265.00 L42.33 265.00 L44.67 265.00 L47.00 265.00 L49.33 265.00 L51.67 265.00 L54.00 265.00 L56.33 265.00 L58.67 265.00 L61.00 265.00 L63.33 265.00 L65.67 265.00 L68.00 265.00 L70.33 265.00 L72.67 265.00 L75.00 265.00 L77.33 265.00 L79.67 265.00 L82.00 265.00 L84.33 265.00 L86.67 265.00 L89.00 265.00 L91.33 265.00 L93.67 265.00 L96.00 265.00 L98.33 265.00 L100.67 265.00 L103.00 265.00 L105.33 264.99 L107.67 264.99 L110.00 264.98 L112.33 264.97 L114.67 264.94 L117.00 264.91 L119.33 264.85 L121.67 264.77 L124.00 264.64 L126.33 264.46 L128.67 264.19 L131.00 263.81 L133.33 263.29 L135.67 262.58 L138.00 261.64 L140.33 260.41 L142.67 258.85 L145.00 256.90 L147.33 254.52 L149.67 251.68 L152.00 248.36 L154.33 244.59 L156.67 240.40 L159.00 235.87 L161.33 231.12 L163.67 226.29 L166.00 221.55 L168.33 217.08 L170.67 213.09 L173.00 209.76 L175.33 207.25 L177.67 205.69 L180.00 205.16 L182.33 205.69 L184.67 207.25 L187.00 209.76 L189.33 213.09 L191.67 217.08 L194.00 221.55 L196.33 226.29 L198.67 231.12 L201.00 235.87 L203.33 240.40 L205.67 244.59 L208.00 248.36 L210.33 251.68 L212.67 254.52 L215.00 256.90 L217.33 258.85 L219.67 260.41 L222.00 261.64 L224.33 262.58 L226.67 263.29 L229.00 263.81 L231.33 264.19 L233.67 264.46 L236.00 264.64 L238.33 264.77 L240.67 264.85 L243.00 264.91 L245.33 264.94 L247.67 264.97 L250.00 264.98 L252.33 264.99 L254.67 264.99 L257.00 265.00 L259.33 265.00 L261.67 265.00 L264.00 265.00 L266.33 265.00 L268.67 265.00 L271.00 265.00 L273.33 265.00 L275.67 265.00 L278.00 265.00 L280.33 265.00 L282.67 265.00 L285.00 265.00 L287.33 265.00 L289.67 265.00 L292.00 265.00 L294.33 265.00 L296.67 265.00 L299.00 265.00 L301.33 265.00 L303.67 265.00 L306.00 265.00 L308.33 265.00 L310.67 265.00 L313.00 265.00 L315.33 265.00 L317.67 265.00 L320.00 265.00" fill="none" stroke="#a74732" stroke-width="2" data-gaussian=""/><text x="31" y="283" font-size="14" fill="#203c4a">−4</text><text x="175" y="283" font-size="14" fill="#203c4a">0</text><text x="315" y="283" font-size="14" fill="#203c4a">4</text><text x="12" y="232" font-size="14" fill="#203c4a">0.5</text></svg><div data-controls hidden><label>位置の標準偏差 Δq/L <input name="sigma" type="range" min="0.5" max="1.5" step="0.05" value="1"></label></div><p><output>Δq/L = 1.00、Δp L/ℏ = 0.50、積 = 0.50</output></p><figcaption>図3-7　基準の長さ L を固定し、各横軸をその図の変数で読む。両縦軸はその無次元変数あたりの確率密度で、曲線の裾は表示範囲の外まで続く。</figcaption></figure>
+<section class="exercise"><p><strong>理解確認</strong>　このガウス波束で位置の幅を半分にすると、運動量の幅はどうなるか。</p><details><summary>考え方と解答</summary><p>積がちょうど \(\hbar/2\) なので2倍になる。一般の状態に適用するとき、原理が決めるのは積の下限である。</p></details></section>
+<h2 id="oscillator">3.11　調和振動子を量子化する</h2>
+<p>ここからの目的は、ばねのエネルギーを測ったときに出る値と、その値が確実に出る状態を求めることだ。<a href="chapter-01.html#s2">第1章のばね</a>は、質量 \(m\)、ばね定数 \(k\)、角振動数 \(\omega=\sqrt{k/m}\) を持つ。古典的には平衡位置から \(b\) だけ引き、静かに離せば、エネルギーは \(kb^2/2\)。引く距離を連続的に変えれば、どの非負のエネルギーも準備できる。</p>
+<div class="equation">\[H(q,p)=\frac{p^2}{2m}+\frac{m\omega^2q^2}{2}\quad\longrightarrow\quad \hat H=\frac{\hat p^2}{2m}+\frac{m\omega^2\hat q^2}{2}.\]</div>
+<p>左は一つの状態 \((q,p)\) に一つの数を返す関数であり、右は波動関数に作用する演算子である。第2章で行列に掛けても向きが変わらないベクトルを探したように、\(\hat H|E\rangle=E|E\rangle\) を満たす状態を探す。位置表示で書き直せば</p>
+<div class="equation">\[-\frac{\hbar^2}{2m}\frac{d^2\psi_E}{dq^2}+\frac{m\omega^2q^2}{2}\psi_E=E\psi_E.\]</div>
+<p>直線全体で規格化できる解を選ぶことが条件だ。この微分方程式を直接解く道もある。ここでは、ある固有状態から別の固有状態を作る計算を選ぼう。準位を一段ずつたどる道具は、後に自由場の各モードにも使えるからだ。</p>
+<section class="exercise"><p><strong>理解確認</strong>　求めたいエネルギーが最初から式に登場しているのに、なぜ固有値問題を解くのか。</p><details><summary>考え方と解答</summary><p>右辺の \(E\) はまだ未知数である。規格化できる \(\psi_E\) に対し、演算子を作用させた結果が元の関数の \(E\) 倍になるとき、その値が確実に測れる。</p></details></section>
+<h2 id="factors">3.12　二乗和から新しい演算子を作る</h2>
+<p>エネルギー固有値を取り出すため、二つの二乗を一つの積にまとめたい。しかし位置の単位は長さ、運動量の単位は質量×速度であり、そのまま足せない。長さの尺度 \(\ell=\sqrt{\hbar/(m\omega)}\) と運動量の尺度 \(\hbar/\ell=\sqrt{m\hbar\omega}\) を選んで割る。こうすると両方の二乗に同じエネルギー単位が掛かる。</p>
+<div class="equation">\[X=\hat q/\ell,\qquad Y=\ell\hat p/\hbar,\qquad [X,Y]=[\hat q,\hat p]/\hbar=iI.\]</div>
+<div class="equation">\[\frac{\hat p^2}{2m}=\frac{\hbar\omega}{2}Y^2,\qquad \frac{m\omega^2\hat q^2}{2}=\frac{\hbar\omega}{2}X^2.\]</div>
+<p>普通の数なら \((x-iy)(x+iy)=x^2+y^2\)。交差項 \(ixy-iyx\) が消えるからだ。演算子にも同じ掛け方を試し、今度は順序を保とう。</p>
+<div class="equation">\[(X-iY)(X+iY)=X^2+Y^2+i(XY-YX)=X^2+Y^2-I.\]</div>
+<div class="equation">\[(X+iY)(X-iY)=X^2+Y^2-i[X,Y]=X^2+Y^2+I.\]</div>
+<p>二つの積の差は \(2I\) である。そこで各因子を \(\sqrt2\) で割れば積の差がちょうど \(I\) になる。\(X,Y\) が自己随伴なので、二つは互いに随伴である。</p>
+<div class="equation">\[a=\frac{X+iY}{\sqrt2},\qquad a^\dagger=\frac{X-iY}{\sqrt2},\qquad aa^\dagger-a^\dagger a=I.\]</div>
+<p>最初の積から \(X^2+Y^2=2a^\dagger a+I\) が読める。したがって \(\hat H=\hbar\omega(a^\dagger a+I/2)\)。固有値を知るには、積 \(a^\dagger a\) 一つを調べればよい。なぜこの二因子に別々の名前を付けるかは、次の作用を見れば分かる。</p>
+<section class="exercise"><p><strong>理解確認</strong>　普通の数と同じように順序を交換してしまうと、何を失うか。</p><details><summary>考え方と解答</summary><p>交差項が消えたと思い込み、定数項 \(I/2\) と二つの積の差を失う。この差が準位の下端と間隔を決める。</p></details></section>
+<h2 id="ladder">3.13　エネルギーが離散化される理由</h2>
+<p>\(N=a^\dagger a\) と置こう。\(N\) の固有値 \(\lambda\) が分かれば同じ固有状態のエネルギーは \(\hbar\omega(\lambda+1/2)\) である。まだ \(\lambda\) が整数とは仮定しない。規格化した状態で \(N|\lambda\rangle=\lambda|\lambda\rangle\) とすると、\(\lambda=\langle\lambda|a^\dagger a|\lambda\rangle=\|a|\lambda\rangle\|^2\ge0\)。長さの二乗だから負の固有値はありえない。</p>
+<p>まず \(a^\dagger|\lambda\rangle\) に \(N\) を作用させる。中央の \(aa^\dagger\) を \(N+I\) に置き換えると、既知の固有値方程式が右端に現れる。</p>
+<div class="equation">\[\begin{aligned}N(a^\dagger|\lambda\rangle)&amp;=a^\dagger(aa^\dagger)|\lambda\rangle\\ &amp;=a^\dagger(N+I)|\lambda\rangle\\ &amp;=(\lambda+1)(a^\dagger|\lambda\rangle).\end{aligned}\]</div>
+<p>左は新しいベクトルに \(N\) を掛けたもの、右は同じベクトルの定数倍である。これは再び固有値方程式で、固有値は1増えた。逆方向には \(N=aa^\dagger-I\) を左側で使う。</p>
+<div class="equation">\[\begin{aligned}N(a|\lambda\rangle)&amp;=(aa^\dagger-I)a|\lambda\rangle\\ &amp;=a(a^\dagger a)|\lambda\rangle-a|\lambda\rangle\\ &amp;=aN|\lambda\rangle-a|\lambda\rangle\\ &amp;=(\lambda-1)(a|\lambda\rangle).\end{aligned}\]</div>
+<p>下げたベクトルがゼロでない限り、これも固有値方程式である。ノルム二乗は \(\lambda\) だから、\(\lambda>0\) では必ず次の状態が存在する。試しに2.5から下げると1.5、0.5まではよい。0.5でも下げたノルム二乗は0.5なので止まれず、次は許されない負の固有値 −0.5 になる。どんな非整数でも最後に同じ矛盾が起きる。</p>
+<p>したがって許される固有値は非負整数 \(n\)。ゼロまで下げると \(a|0\rangle=0\) となって列が止まる。左の \(|0\rangle\) は長さ1の最低状態、右の \(0\) は長さゼロのベクトルで、どの物理状態も表さない。最低状態の規格化可能な波動関数は3.15節で実際に求める。</p>
+<p>上げたノルム二乗は \(\langle n|aa^\dagger|n\rangle=\langle n|(N+I)|n\rangle=n+1\) なので何段でも上がれる。長さで割って次の単位ケットを作り、その位相を係数が正になるように選ぶと</p>
+<div class="equation">\[\begin{aligned} a^\dagger|n\rangle &amp;=\sqrt{n+1}\,|n+1\rangle &amp;&amp;(n\ge0),\\ a|n\rangle &amp;=\sqrt n\,|n-1\rangle &amp;&amp;(n\ge1).\end{aligned}\]</div>
+<p>一つ励起を増やす \(a^\dagger\) を<strong>生成演算子</strong>、一つ減らす \(a\) を<strong>消滅演算子</strong>、励起の個数を返す \(N\) を<strong>数演算子</strong>と呼ぶ。規格化を繰り返せば \(|n\rangle=(a^\dagger)^n|0\rangle/\sqrt{n!}\)。ハミルトニアンに戻すと、エネルギー測定値は次の階段を作る。</p>
+<div class="equation">\[E_n=\hbar\omega(n+\tfrac12),\qquad n=0,1,2,\ldots\]</div>
+<p><a href="#fig-levels">図3-8</a>で古典の帯の下端と量子の最下段を比べ、一段上がるたびに何が一定か調べよう。</p>
+<figure class="chapter-diagram" id="fig-levels"><svg viewBox="0 0 360 210" role="img" aria-labelledby="title-levels desc-levels"><title id="title-levels">古典エネルギーと振動子の量子準位</title><desc id="desc-levels">古典帯は0から連続。量子準位は0.5から単位間隔。</desc><text x="8" y="18" font-size="14" fill="#203c4a">エネルギー E/(ℏω)</text><text x="66" y="43" font-size="14" fill="#203c4a">古典：連続</text><text x="206" y="43" font-size="14" fill="#203c4a">量子：離散</text><rect x="90" y="53" width="44" height="140" fill="#cae1e6"/><path d="M199 179h82" fill="none" stroke="#216b83" stroke-width="2" /><text x="290" y="184" font-size="14" fill="#203c4a">n = 0</text><text x="32" y="184" font-size="14" fill="#203c4a">0.5</text><path d="M199 151h82" fill="none" stroke="#216b83" stroke-width="2" /><text x="290" y="156" font-size="14" fill="#203c4a">n = 1</text><text x="32" y="156" font-size="14" fill="#203c4a">1.5</text><path d="M199 123h82" fill="none" stroke="#216b83" stroke-width="2" /><text x="290" y="128" font-size="14" fill="#203c4a">n = 2</text><text x="32" y="128" font-size="14" fill="#203c4a">2.5</text><path d="M199 95h82" fill="none" stroke="#216b83" stroke-width="2" /><text x="290" y="100" font-size="14" fill="#203c4a">n = 3</text><text x="32" y="100" font-size="14" fill="#203c4a">3.5</text><path d="M199 67h82" fill="none" stroke="#216b83" stroke-width="2" /><text x="290" y="72" font-size="14" fill="#203c4a">n = 4</text><text x="32" y="72" font-size="14" fill="#203c4a">4.5</text><path d="M48 51v142h242" fill="none" stroke="#647986" stroke-width="2" /><text x="30" y="200" font-size="14" fill="#203c4a">0</text><path d="M169 179h24l-7 -5m7 5l-7 5" fill="none" stroke="#a74732" stroke-width="2" data-level=""/></svg><div data-controls hidden><button type="button" name="lower" disabled>一段下げる</button> <button type="button" name="raise">一段上げる</button></div><p><output>n = 0、E/(ℏω) = 0.5。基底状態に a を作用させると零ベクトル。</output></p><figcaption>図3-8　赤い矢印が選んだ状態。励起を一つ増減すると準位の間隔を読める。表示は最初の5準位で、上方にはさらに続く。</figcaption></figure>
+<p>量子化した結果、この束縛された振動子ではエネルギーが離散的になった。同じ振動子でも位置測定の候補は直線上に連続している。量子化の意味と、特定の観測量の測定値が飛び飛びになることは区別しよう。</p>
+<section class="exercise"><p><strong>理解確認</strong>　下降の計算で、どこで初めて次の状態が作れなくなるか。</p><details><summary>考え方と解答</summary><p>下降後の長さの二乗は \(n\) である。正の \(n\) では規格化し直せるが、ゼロ段で得る零ベクトルは長さで割れない。この条件が階段の下端を決める。</p></details></section>
+<h2 id="zero">3.14　基底状態と零点エネルギー</h2>
+<p>古典的には平衡点で静止させれば \(q=p=0\) となり、エネルギーをゼロにできる。量子系で中心が \(\langle\hat q\rangle=\langle\hat p\rangle=0\) でも、各二乗の平均には分布の幅が残る。位置エネルギーを下げようと位置を絞れば、運動量が広がって運動エネルギーが増える。二つのエネルギーはともに非負で、両方をゼロにするには二つの幅が同時にゼロでなければならない。</p>
+<p>この競合が半段分に相当することを、別の道から検算しよう。平均位置・平均運動量から来る非負の項を落とし、正数 \(u,v\) の和がその積の平方根の2倍以上であることを使う。これは \((\sqrt u-\sqrt v)^2\ge0\) を展開すれば分かる。</p>
+<div class="equation">\[\langle\hat H\rangle\ge\frac{(\Delta p)^2}{2m}+\frac{m\omega^2(\Delta q)^2}{2}\ge\omega\,\Delta p\,\Delta q\ge\frac{\hbar\omega}{2}.\]</div>
+<p>3.13節では \(a|0\rangle=0\) のとき最低値がちょうど \(\hbar\omega/2\) と求まった。<a href="#fig-levels">図3-8</a>の古典の帯はゼロから始まり、量子の最初の横線はその半段上にある。これがこのハミルトニアンの<strong>零点エネルギー</strong>である。基底状態は時間が経っても位置分布が変わらないが、中心に静止した古典粒子とは測定分布が異なる。</p>
+<p>エネルギーの原点は選べる。\(\hat H\) から \((\hbar\omega/2)I\) を引けば準位の表示はすべて半段下がる。隣り合う測定値の差も、基底状態で観測される位置と運動量の広がりも保たれる。</p>
+<section class="exercise"><p><strong>理解確認</strong>　最低エネルギーの表示をゼロに取り直したら、位置の分布も一点に縮むか。</p><details><summary>考え方と解答</summary><p>定数を引いても固有ケットは変わらない。基底状態は同じ広がりを持ち、次の準位に移るためのエネルギー差も同じである。</p></details></section>
+<h2 id="oscillator-wave">3.15　調和振動子の波動関数</h2>
+<p>最低状態は実際にどこで検出されるのだろうか。条件 \(a|0\rangle=0\) に位置表示を使うと、二階の固有値方程式より簡単な一階の式になる。\(X=q/\ell,\ iY=\ell\,d/dq\) だから</p>
+<div class="equation">\[0=\frac{1}{\sqrt2}\left(\frac{q}{\ell}+\ell\frac{d}{dq}\right)\psi_0(q),\qquad \frac{d\psi_0}{dq}=-\frac{q}{\ell^2}\psi_0.\]</div>
+<p>中心から右へ進むと傾きが負になる、山形の解を探す。\(\psi_0\) に比例する傾きを積分するには、両辺を \(\psi_0\) で割る。実数で中心が正の位相を選び、0から \(q\) まで積分すると \(\log[\psi_0(q)/\psi_0(0)]=-q^2/(2\ell^2)\)。指数を取ると \(\psi_0=C e^{-q^2/(2\ell^2)}\) となる。</p>
+<p>定数 \(C\) は微分方程式だけでは決まらない。どこかに粒子を見つける確率が1という条件を使う。二乗すると指数の分母の2が消える。変数を \(u=q/\ell\) に替え、ガウス積分 \(\int_{-\infty}^\infty e^{-u^2}du=\sqrt\pi\) を使えば</p>
+<div class="equation">\[1=|C|^2\int_{-\infty}^\infty e^{-q^2/\ell^2}dq=|C|^2\ell\sqrt\pi,\qquad C=\frac{1}{\pi^{1/4}\sqrt\ell}.\]</div>
+<p>積分では \(u=q/\ell,\ dq=\ell\,du\) と変数を替えた。指数は \(-u^2\) となり、ガウス積分 \(\int_{-\infty}^{\infty}e^{-u^2}du=\sqrt\pi\) を使える。全域での検出確率を1とすることが山の高さ \(C\) を決めた。</p>
+<p>求めた \(\rho_0=|\psi_0|^2\) は標準偏差 \(\ell/\sqrt2\) のガウス分布である。3.10節の等号から \(\Delta p=\hbar/(\sqrt2\ell)\) となり、運動エネルギーと位置エネルギーの平均はどちらも \(\hbar\omega/4\)。二つを合わせると先ほどの最低値になる。</p>
+<p>一段上の \(|1\rangle=a^\dagger|0\rangle\) ではどうか。位置表示の \(a^\dagger=(q/\ell-\ell\,d/dq)/\sqrt2\) に先ほどの傾きを代入すると、\(-\ell\,d\psi_0/dq=(q/\ell)\psi_0\) なので二つの項が等しくなり \(\psi_1(q)=\sqrt2(q/\ell)\psi_0(q)\)。基底状態より \(\hbar\omega\) 高いこの状態では、波動関数が中央で符号を変える。そこは密度がゼロの点（節）である。</p>
+<p><a href="#fig-waves">図3-9</a>で中央の値と、左半分の符号を上下で比べよう。</p>
+<figure class="chapter-diagram" id="fig-waves"><img src="../assets/figures/field-theory/chapter-03/oscillator-states.svg" alt="実線の基底状態は中央で最大。破線の第一励起状態は中央で負から正に変わり、その密度には中央の両側に二つの山が現れる。"><figcaption>図3-9　青実線が n = 0、赤破線が n = 1。上段の負の部分も、下段では絶対値の二乗を取って正になる。両図の横軸は同じ位置である。</figcaption></figure>
+<section class="exercise"><p><strong>理解確認</strong>　第一励起状態の密度の二つの山を、粒子が交互に往復するのだろうか。</p><details><summary>考え方と解答</summary><p>この固有状態では時間変化は共通位相だけで、二つの山は動かない。図は同じ状態を何度も用意して測る位置の分布である。一個の粒子の軌道を時系列で描いたものとは読み方が違う。</p></details></section>
+<h2 id="field">3.16　一つのばねから場の振動モードへ</h2>
+<p>第1章では一個のおもりの変位が振動した。第2章では二個のおもりを結び、同じ向きに動くモードと逆向きに動くモードに分けた。どちらのモードも、その振幅だけを取り出せば一つの調和振動子の運動方程式に従った。ここで量子化した一個のばねは、その各モードに使える計算の原型である。</p>
+<p>連続的な場では、空間の各点に値がある。その全体を振動パターンの重ね合わせとして表す。自由なボース場（例えば自由な実スカラー場）では、独立な各モードのエネルギーは調和振動子の形を取る。角振動数 \(\omega_j\) のモードの励起を一つ増やせば全体のエネルギーが \(\hbar\omega_j\) 増える。</p>
+<p>今のばねで増えたのはおもりの個数ではなく、振動の励起の数だ。場を量子化したとき、その場のモードの励起に粒子という解釈が加わり、生成・消滅演算子が粒子数の増減を記述する。この対応を使うには、どんな場をどのモードに分けたかをまず定める必要がある。</p>
+<section class="exercise"><p><strong>理解確認</strong>　ばねの励起を一つ上げたときと、自由な場の一つのモードの励起を一つ上げたときで、何が共通するか。</p><details><summary>考え方と解答</summary><p>どちらも数演算子の固有値が1増え、モードの角振動数を \(\omega\) とするとエネルギーが \(\hbar\omega\) 増える。ばねのおもりは同じ一個のままである。粒子数として励起数を読むには量子化した場の記述が必要になる。</p></details></section>
+<h2 id="summary">3.17　まとめと確認問題</h2>
+<p>一回の検出では一つの結果を読む。同じ準備から何回も測るときは、装置が選ぶ基底に状態を展開し、成分の絶対値の二乗を読む。別の基底への成分を計算する途中では振幅が加わるため、相対位相も予測に必要になる。</p>
+<p>振動子では「どのエネルギーが出るか」が固有値問題になった。二乗和を積に直すと位置と運動量の交換関係が残り、積の順序の差から励起を一段ずつ増減できた。下端を決めるのはノルムの非負性であり、半段分の最低値には分布の幅による裏付けもあった。</p>
+<h3 id="exercises">確認問題</h3>
+<section class="exercise"><p><strong>理解確認</strong>　H/V が75対25の割合で出る。これだけで純粋状態の二成分が決まるか。</p><details><summary>考え方と解答</summary><p>長さは \(\sqrt3/2,1/2\) と読めるが、振幅の相対位相は決まらない。同じ割合の確率混合とも区別できない。基底を変えて測り、成分の干渉を見る必要がある。</p></details></section>
+<section class="exercise"><p><strong>理解確認</strong>　エネルギー差が \(\Delta E>0\) の二固有状態の等しい和から始める。いつ初めて差の状態が確実に出るか。</p><details><summary>考え方と解答</summary><p>時間発展で相対位相は \(-\Delta E t/\hbar\) になる。初めて二成分が逆を向くのは \(t=\pi\hbar/\Delta E\)。このとき和への振幅はゼロで、差への確率が1である。</p></details></section>
+<section class="exercise"><p><strong>理解確認</strong>　基底状態を二段上げたベクトルの長さと、規格化後に測れるエネルギーを求めよう。</p><details><summary>考え方と解答</summary><p>一段目の係数は1、二段目は \(\sqrt2\)。よって \((a^\dagger)^2|0\rangle\) の長さは \(\sqrt2\) であり、これで割れば \(|2\rangle\) を得る。固有値は \(5\hbar\omega/2\) で、最低値との差は \(2\hbar\omega\) である。</p></details></section>
+<section class="exercise"><p><strong>理解確認</strong>　基底状態の平均位置と平均運動量がゼロなら、エネルギーの平均もゼロといえるか。</p><details><summary>考え方と解答</summary><p>エネルギーに入るのは各量の二乗の平均である。平均値がゼロでも分散が残り、二つの分散を同時にゼロにすることは交換関係が禁じる。通常のばねのハミルトニアンでは最低値が \(\hbar\omega/2\) になる。</p></details></section>
