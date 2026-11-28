@@ -3,56 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>作用からディラック場のラグランジアンへ｜場の理論入門</title>
+  <title>第1章　ばねから学ぶ古典力学と解析力学｜場の理論入門</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body><main>
 <nav aria-label="パンくず"><a href="index.html">場の理論入門</a> ／ 第1章</nav>
-<header><h1>作用からディラック場のラグランジアンへ</h1></header>
-<p>ばねにつないだおもりの運動と、電子を表す場の方程式は、どちらも「作用が停留する」という原理から導ける。微分・部分積分と行列の積を前提に、なぜ電子の運動項には行列が必要なのか、なぜ質量項の係数を質量と呼べるのかを考えよう。</p>
-<nav aria-label="章内目次"><h2>この章の内容</h2><ul><li><a href="#section-1">1. ばねの運動を作用から求める</a></li><li><a href="#section-2">2. 一つの座標から空間全体の場へ</a></li><li><a href="#section-3">3. スピノルの運動項を組み立てる</a></li><li><a href="#section-4">4. 方程式を導き、質量の意味を確かめる</a></li><li><a href="#section-5">5. 長さを質量で測る</a></li><li><a href="#section-6">確認問題</a></li><li><a href="#section-7">解答の手がかり</a></li></ul></nav>
-<article><h2 id="section-1">1. ばねの運動を作用から求める</h2>
-<p>質量 \(m\) のおもりが、ばね定数 \(k\) のばねにつながれている。自然長からの変位を \(q(t)\)、速度を \(\dot q\) とする。この系のラグランジアン \(L\) は運動エネルギーから位置エネルギーを引いた量で、作用 \(S\) はそれを時間に沿って足し合わせた量である。</p>
-<div class="equation">\[ L=\tfrac12 m\dot q^2-\tfrac12 kq^2,\qquad S[q]=\int_{t_1}^{t_2} L\,dt. \]</div>
-<p>始点と終点を固定し、途中の道筋だけを \(q+\epsilon f\) にずらす。実際の道筋では \(\epsilon=0\) で作用の傾きがゼロになる。これを停留という。極小であることまでは要求しない。</p>
-<div class="equation">\[ \left.\frac{dS}{d\epsilon}\right|_0=\int_{t_1}^{t_2}\left(\frac{\partial L}{\partial q}f+\frac{\partial L}{\partial\dot q}\dot f\right)dt. \]</div>
-<p>第2項を部分積分すると、端点では \(f=0\) なので境界項が消える。残った積分が途中の任意の \(f\) についてゼロになる条件が、オイラー＝ラグランジュ方程式である。</p>
-<div class="equation">\[ \frac{d}{dt}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}\quad\Longrightarrow\quad m\ddot q=-kq. \]</div>
-<p>右辺はばねの復元力であり、ニュートンの運動方程式を再現した。ここで使った運動エネルギーと位置エネルギーの差は、この力学系の具体例である。</p>
-<h2 id="section-2">2. 一つの座標から空間全体の場へ</h2>
-<p>おもりでは各時刻に一つの変位を与えた。場では各時刻の空間の各点に値を与える。まず、一つの実数で値を表し、観測者のローレンツ変換で対応する点の値が変わらない実スカラー場 \(\phi(x)\) を考える。以下は量子化する前の自由場、つまり他の場との相互作用がない場合を扱う。</p>
-<p>光速と換算プランク定数を \(c=\hbar=1\) とする。時空座標は \(x^\mu=(t,\mathbf{x})\)、微分は \(\partial_\mu=\partial/\partial x^\mu\)。計量 \(\eta_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1)\) で添字を上げ下げし、上下に繰り返す添字は 0 から 3 まで足す。</p>
-<div class="equation">\[ S=\int dt\, L,\qquad L=\int d^3x\,\mathcal L,\qquad \mathcal L=\tfrac12\partial_\mu\phi\,\partial^\mu\phi-\tfrac12 m^2\phi^2. \]</div>
-<p>各点からの寄与がラグランジアン密度 \(\mathcal L\) である。微分の積を展開すると \((\partial_t\phi)^2-|\nabla\phi|^2\) となる。時間変化に加え、隣り合う位置での場の違いも運動に効く。</p>
-<p>時空領域の境界で場の変分をゼロにすると、前節と同じ部分積分を時間と空間の各方向に使える。場の方程式に密度の各微分を代入してみよう。</p>
-<div class="equation">\[ \partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}=\frac{\partial\mathcal L}{\partial\phi}\quad\Longrightarrow\quad (\Box+m^2)\phi=0,\qquad \Box=\partial_\mu\partial^\mu. \]</div>
-<p>これがクライン＝ゴルドン方程式である。空間的に一様なら \(\partial_t^2\phi=-m^2\phi\) となり、ばねと同じ形の振動方程式が残る。</p>
-<h2 id="section-3">3. スピノルの運動項を組み立てる</h2>
-<p>電子のようなスピン \(1/2\) の粒子には、四つの複素成分をもつディラック・スピノル \(\psi\) を使う。観測者を変えると、対応する点で成分は行列 \(D\) によって \(\psi&#x27;=D\psi\) と混ざる。速度の異なる観測者の間では一般に \(D^\dagger D\ne 1\) なので、普段の内積 \(\psi^\dagger\psi\) はスカラーにならない。ダガーは複素共役を取って転置する操作である。</p>
-<p>ここで四つのガンマ行列 \(\gamma^\mu\) を導入する。これらは時空の計量を次の積の規則に写した \(4\times4\) 行列である。\(I\) は単位行列を表す。</p>
-<div class="equation">\[ \gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2\eta^{\mu\nu}I. \]</div>
-<p>通常の表現では \(D^\dagger\gamma^0D=\gamma^0\) である。そこでディラック共役を \(\bar\psi=\psi^\dagger\gamma^0\) と定めると、\(\bar\psi&#x27;=\bar\psi D^{-1}\) となり、積 \(\bar\psi\psi\) では変換行列が打ち消し合う。これが質量項の候補である。</p>
-<p>運動項には微分が必要である。ローレンツ変換 \(\Lambda\) に対して \(D^{-1}\gamma^\mu D=\Lambda^\mu{}_\nu\gamma^\nu\) が成り立つので、\(\bar\psi\gamma^\mu\psi\) は四元ベクトルの成分として変換する。そこで微分の添字をガンマ行列と縮約すれば、一次微分を含むスカラーを作れる。標準的な自由ディラック場の密度はこうなる。</p>
-<div class="equation">\[ \boxed{\mathcal L=i\bar\psi\gamma^\mu\partial_\mu\psi-m\bar\psi\psi}. \]</div>
-<p>虚数単位 \(i\) にも役割がある。共役を取ると微分は \(\bar\psi\) に移り、作用の中で部分積分して元へ戻すと負号が出る。\(i\) の複素共役による負号がこれを打ち消す。境界項が消える条件のもとで作用は実になる。</p>
-<h2 id="section-4">4. 方程式を導き、質量の意味を確かめる</h2>
-<p>変分では \(\psi\) と \(\bar\psi\) を独立に扱う。上の形の密度には \(\partial_\mu\bar\psi\) がないので、\(\bar\psi\) を変えたときの係数をゼロと置けばよい。</p>
-<div class="equation">\[ \delta_{\bar\psi}S=\int d^4x\,\delta\bar\psi\,(i\gamma^\mu\partial_\mu-m)\psi,\qquad (i\gamma^\mu\partial_\mu-m)\psi=0. \]</div>
-<p>右の式がディラック方程式である。一次微分だけで相対論的な運動を記述できるかを調べるため、左から質量の符号を逆にした演算子を掛ける。\(m\) が定数なので交差項が消える。</p>
-<div class="equation">\[ (i\gamma^\nu\partial_\nu+m)(i\gamma^\mu\partial_\mu-m)\psi=(-\gamma^\nu\gamma^\mu\partial_\nu\partial_\mu-m^2)\psi. \]</div>
-<p>微分の順序は交換できるので、行列の積には対称な部分だけが効く。第3節の積の規則を使うと、各成分について \((\Box+m^2)\psi=0\) を得る。エネルギー \(E\)、運動量 \(\mathbf p\) の平面波を代入すると、微分はそれぞれ \(\partial_t\to-iE\)、\(\nabla\to i\mathbf p\) となる。</p>
-<div class="equation">\[ -E^2+|\mathbf p|^2+m^2=0. \]</div>
-<p>静止時の正エネルギー解は \(E=m\)、通常の単位では \(E=mc^2\) である。こうして一次の方程式に入れた係数が静止質量を表すと分かる。</p>
-<h2 id="section-5">5. 長さを質量で測る</h2>
-<p>自然単位系では \(E=mc^2\) を通じて質量とエネルギーを同じ単位で測る。さらに位相 \(Et/\hbar\) は無次元なので時間はエネルギーの逆数、長さも光がその時間に進む距離として同じ単位になる。量 \(X\) の単位を質量の何乗で表せるか、その指数を質量次元 \([X]\) と呼ぶ。</p>
-<div class="equation">\[ [x^\mu]=-1,\qquad [\partial_\mu]=1,\qquad [d^4x]=-4. \]</div>
-<p>量子論の位相 \(e^{iS/\hbar}\) から、自然単位系では \([S]=0\)。したがって四次元時空の密度は \([\mathcal L]=4\) である。ガンマ行列は無次元で、共役を取っても次元は変わらない。各運動項から場の次元を逆算できる。</p>
-<div class="equation">\[ 2[\psi]+1=4\quad\Rightarrow\quad [\psi]=\tfrac32,\qquad 2([\phi]+1)=4\quad\Rightarrow\quad[\phi]=1. \]</div>
-<p>これで質量項も検算できる。\(\bar\psi\psi\) の次元は 3 なので係数 \(m\) が必要であり、\(\phi^2\) の次元は 2 なので \(m^2\) で密度の次元がそろう。相互作用の候補を調べるときも、次元と対称性をそれぞれ確かめる。</p>
-<h2 id="section-6">確認問題</h2>
-<ol><li>ばねの作用の変分で、端点を固定するとどの項が消えるか。</li><li>ディラック方程式から二階の方程式を導くとき、ガンマ行列の積を対称化できる理由は何か。</li><li>四次元で相互作用 \(g\phi\bar\psi\psi\) を加えると、係数 \(g\) の質量次元はいくつか。</li></ol>
-<h2 id="section-7">解答の手がかり</h2>
-<ol><li>部分積分の境界項 \([m\dot q f]_{t_1}^{t_2}\) に端点での変位 \(f=0\) を代入する。</li><li>\(\partial_\nu\partial_\mu\) が添字交換に対して対称なので、行列の積の反対称部分との縮約はゼロになる。</li><li>場の積だけで \(1+3/2+3/2=4\) となるため、\([g]=0\) である。</li></ol></article>
-<footer><a href="index.html">章一覧に戻る</a></footer>
+<header><h1>第1章　ばねから学ぶ古典力学と解析力学</h1></header>
+<p>ばねを少し伸ばして手を離すと、おもりは自然長の位置を通り過ぎる。その瞬間、ばねの力はゼロなのに、なぜ動き続けるのだろう。この問いを力とエネルギーの両方から考え、同じ運動をラグランジアンという一つの関数で表すところまで進もう。必要な数学は一変数の微分と積分である。</p>
+<nav aria-label="章内目次"><h2>この章の内容</h2><ul><li><a href="#section-1">1　何を測れば運動を記録できるか</a></li><li><a href="#section-2">2　力から何が予測できるか</a></li><li><a href="#section-3">3　ばねの仕事を位置エネルギーに書き換える</a></li><li><a href="#section-4">4　エネルギーの和と差はそれぞれ何を教えるか</a></li><li><a href="#section-5">5　自分で確かめる</a></li></ul></nav>
+<article><h2 id="section-1">1　何を測れば運動を記録できるか</h2>
+<p>水平で摩擦のない台に質量 \(m\) のおもりを置き、左の壁とおもりを軽いばねでつなぐ。上下には台からの力と重力がつり合い、おもりは水平にだけ動く。自然長でのおもりの位置を原点、右向きを正に選ぶ。そこからの符号付きのずれを変位 \(q\) と呼ぶ。負の値も許すので、圧縮された状態も同じ記号で書ける。</p>
+<img src="assets/images/pilot-spring.svg" alt="自然長より右にあるおもりに左向きの復元力が働く" style="width:100%;max-width:32rem">
+<p>図1　ばねを伸ばした瞬間の模式図。破線は自然長でのおもりの中心、実線の矢印は力を示す。矢印の長さは力の大きさの尺度にはしていない。</p>
+<p>時刻 \(t\) ごとの変位を並べた関数が \(q(t)\) である。短い時間に変位がどれだけ増えるかを測ると、速度とその変化率である加速度が得られる。点は時間微分を表す。</p>
+<div class="equation">\[ \dot q(t)=\lim_{h\to0}\frac{q(t+h)-q(t)}{h},\qquad \ddot q(t)=\frac{d\dot q}{dt}. \]</div>
+<p>位置だけ指定しても、同じ場所を右へ通過する場合と左へ通過する場合がある。運動を予測するときには、初めの位置と速度をそろえて指定する。</p>
+<h2 id="section-2">2　力から何が予測できるか</h2>
+<p>小さな伸び縮みでは、ばねがおもりを引き戻す力の大きさは変位の大きさに比例する。これが実験に基づくフックの法則である。比例係数をばね定数 \(k&gt;0\) と書く。伸ばすと左向き、縮めると右向きなので、水平方向の力 \(F\) には次の符号が付く。</p>
+<div class="equation">\[ F(q)=-kq,\qquad m\ddot q=F(q)=-kq. \]</div>
+<p>二つ目の等号にはニュートンの運動方程式を使った。例えば \(k=20\,\mathrm{N/m}\) のばねを \(0.10\,\mathrm m\) 伸ばすと、力は \(-2.0\,\mathrm N\) になる。原点では加速度がゼロになるが、その瞬間の速度はこの式だけでは決まらない。そこで、手を離してから原点まで、力が運動に及ぼした効果を足し合わせよう。</p>
+<h2 id="section-3">3　ばねの仕事を位置エネルギーに書き換える</h2>
+<p>力がおもりの移動方向に働くと速さが増す。この効果を測る量が仕事である。ごく短い区間での仕事は力と符号付きの移動距離の積になる。力は場所によって変わるので、位置 \(a\) から \(b\) までの仕事 \(W\) は積分で足す。積分の途中の位置を \(u\) と書く。</p>
+<div class="equation">\[ W_{a\to b}=\int_a^b F(u)\,du=-k\int_a^b u\,du=-k\left[\frac{u^2}{2}\right]_a^b=\frac{k a^2}{2}-\frac{k b^2}{2}. \]</div>
+<p>仕事が両端の位置だけで決まった。各位置に「そこから取り出せる仕事」を割り当てるため、位置エネルギー \(V\) の減少分が仕事に等しいと定める。原点を基準 \(V(0)=0\) に選び、上の式で \(a=0,\ b=q\) と置く。</p>
+<div class="equation">\[ V(0)-V(q)=W_{0\to q}=-\frac{kq^2}{2},\qquad V(q)=\frac{kq^2}{2},\qquad -\frac{dV}{dq}=-kq=F(q). \]</div>
+<p>伸ばしても縮めてもエネルギーが蓄えられる。基準に定数を加えても、差と傾きは同じである。大きく変形して比例則が崩れるばねでは、この二次式をそのまま使えない。</p>
+<h2 id="section-4">4　エネルギーの和と差はそれぞれ何を教えるか</h2>
+<p>動いているおもりが受けた仕事を、速度からも読みたい。運動方程式の両辺に速度を掛けると、右辺は単位時間あたりの仕事になる。左辺は速度の二乗を時間微分した形にまとめられる。</p>
+<div class="equation">\[ m\ddot q\dot q=F\dot q,\qquad \frac{d}{dt}\left(\frac{m\dot q^2}{2}\right)=\frac m2\,2\dot q\ddot q=F\dot q. \]</div>
+<p>この括弧内が運動エネルギー \(T\) である。一方、位置エネルギーの時間変化は合成関数の微分で得られる。</p>
+<div class="equation">\[ \frac{dV}{dt}=\frac{dV}{dq}\dot q=-F\dot q,\qquad \frac{d}{dt}(T+V)=F\dot q-F\dot q=0. \]</div>
+<p>手を離した位置を \(A&gt;0\)、初速度をゼロとする。原点までに減った位置エネルギーがすべて運動エネルギーに移る。原点での速度を \(v\) とすると、</p>
+<div class="equation">\[ \frac12 m v^2=\frac12 k A^2,\qquad |v|=A\sqrt{k/m}. \]</div>
+<p>最初に原点を通る向きは左だから、このとき \(v&lt;0\) である。冒頭の問いにも答えが出た。おもりが原点に達するまでにばねがした正の仕事が、おもりに速さを与えたのである。</p>
+<p>解析力学では、運動を指定する独立な変数を一般化座標と呼ぶ。このおもりには水平変位一つで足りる。長さが固定された平面振り子なら、位置を一つに決める量として鉛直からの角度を選べる。どの座標を選んでも運動方程式を組み立てられるよう、速度への依存と位置への依存を一つの関数に集めたい。</p>
+<p>このばねでは速度についての傾きから運動量 \(m\dot q\) を、位置についての傾きから力 \(-dV/dq\) を取り出せると都合がよい。そこで運動エネルギーと位置エネルギーの差をラグランジアン \(L\) に選ぶ。それぞれの傾きを求めるときは、他方の引数を固定する。この微分を偏微分と呼ぶ。</p>
+<div class="equation">\[ L(q,\dot q)=T-V=\frac{m\dot q^2}{2}-\frac{kq^2}{2},\qquad \frac{\partial L}{\partial\dot q}=m\dot q,\qquad \frac{\partial L}{\partial q}=-kq. \]</div>
+<p>第一の傾きを時間微分すれば \(m\ddot q\) になる。これを第二の傾きと等しく置くと、先ほどの運動方程式を再現する。和を使うと位置の傾きが逆符号になる。ここでは通常の運動エネルギーと位置だけで決まるポテンシャルを持つ系を扱った。次章では、同じ端点を結ぶ運動を少しずつ変えて比べることで、この二つの傾きの関係がどこから生じるかを調べる。</p>
+<h2 id="section-5">5　自分で確かめる</h2>
+<ol><li>上の数値例で、伸ばした位置から原点までにばねがする仕事を積分で求めよう。力が負でも仕事が正になる理由を言葉にしよう。</li><li>原点で速度がゼロのおもりと、左へ通過中のおもりについて、同じ量と違う量を挙げよう。</li><li>平面振り子の運動を記録する座標を選び、なぜその一つで位置を特定できるか説明しよう。</li></ol>
+<p>答え合わせ　問1では積分の向きが右から左なので、負の力と負の微小変位の積は正になる。仕事は \(20\times0.10^2/2=0.10\,\mathrm J\)。問2では位置・力・加速度は同じだが、速度と運動エネルギーが異なる。問3では支点と糸の長さが固定され、糸が張っていれば、向きを含む角度を指定すると円周上の位置が定まる。</p></article>
+<footer><a href="index.html">章一覧に戻る</a> ／ <a rel="next" href="chapter-02.html">次章　作用と変分原理</a></footer>
 </main></body></html>
