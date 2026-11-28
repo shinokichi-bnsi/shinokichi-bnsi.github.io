@@ -1,0 +1,41 @@
+---
+layout: default
+title: 量子力学
+lang: ja
+---
+
+<h1>第3章　量子力学</h1>
+<p><a href="./">参考書の目次へ</a></p>
+<p>同じ手順で粒子を用意しても、測定値は試行ごとに異なることがある。予測したいのは、繰り返すうちに各結果がどの割合で現れるかである。<a href="chapter-02.html#space">第2章の複素内積</a>を使い、まず結果が二通りだけの測定を考える。</p>
+<ul><li>状態の成分から測定確率を計算し、相対位相を読める測定を選ぶ。</li><li>第1章のばねを量子化し、許されるエネルギーの間隔と最低値を求める。</li></ul>
+<h2 id="measurement">3.1　測定と時間発展</h2>
+<p>二つの識別できる出力をもつ装置を考える。その測定で必ず結果0、必ず結果1を与える状態を、それぞれ正規直交する \(|0\rangle,|1\rangle\) で表す。量子力学では純粋状態を長さ1のケットで指定する。状態 \(|\psi\rangle=\alpha|0\rangle+\beta|1\rangle\) の成分は複素数であり、\(|\alpha|^2+|\beta|^2=1\) である。</p>
+<section class="definition"><h3>ボルンの規則</h3><p>正規直交基底を区別する理想測定で、結果 \(j\) の<strong>確率振幅</strong>は内積 \(\langle j|\psi\rangle\)、その確率は絶対値の二乗 \(P(j)=|\langle j|\psi\rangle|^2\) である。これは状態を測定統計につなぐ物理的な仮定である。</p></section>
+<h3>例題　同じ半々を見分ける</h3>
+<p>\(|\psi\rangle=(|0\rangle+e^{i\phi}|1\rangle)/\sqrt2\) を上の装置で測れば、角度 \(\phi\) によらず両方とも確率 \(1/2\) である。そこで \(|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2\) を識別するように装置を選ぶ。プラスの出力には両成分から寄与が来る。内積を先に計算すると</p>
+<div class="equation">\[\langle+|\psi\rangle=\frac{1+e^{i\phi}}{2},\qquad P(+)=\frac{(1+e^{-i\phi})(1+e^{i\phi})}{4}=\frac{1+\cos\phi}{2}.\]</div>
+<p>二つの成分の位相の差が<strong>相対位相</strong>である。\(\phi=0\) ならプラスが確実、\(\phi=\pi\) ならプラスは出ない。準備の際にコインを投げ、0か1のどちらか一方を半々で送る場合は、各準備からプラスが出る確率が \(1/2\) ずつなので、平均も \(1/2\) となる。見分けのつかない寄与を一つの状態内で重ねる計算と、別々の準備の結果を集計する計算の差がここに現れる。</p>
+<h3>エネルギーが決める位相の進み方</h3>
+<p>測定まで時間を置くとどうなるか。物理量を状態に作用する線形演算子で表す。エネルギーの演算子 \(\hat H\) は自己随伴（随伴が自分自身）であり、その固有状態は測れば決まった実数のエネルギーを与える。孤立系の時間発展を定める原理がシュレーディンガー方程式である。\(\hbar\) は換算プランク定数（ジュール秒）である。</p>
+<div class="equation">\[i\hbar\frac{d}{dt}|\psi(t)\rangle=\hat H|\psi(t)\rangle .\]</div>
+<p>時間に依存しない \(\hat H\) の固有状態 \(|j\rangle\) を使い、固有値を \(E_j\) とする。状態を \(\sum_j c_j(t)|j\rangle\) と展開して左から \(\langle j|\) を掛けると \(i\hbar\dot c_j=E_jc_j\)。解 \(c_j(t)=e^{-iE_jt/\hbar}c_j(0)\) は微分して確かめられる。絶対値は一定でも、エネルギー差があれば相対位相は変わる。先ほどのプラス出力の確率はその変化を検出できる。</p>
+<h2 id="oscillator">3.2　調和振動子とエネルギー準位</h2>
+<p>第1章ではばねをどれだけ引くかで任意のエネルギーを与えられた。同じ質量 \(m\)、角振動数 \(\omega\) のばねを量子力学で扱うと、どの測定値が可能だろうか。位置、運動量を演算子 \(\hat q,\hat p\) に置き換え、正準交換関係を仮定する。</p>
+<div class="equation">\[[\hat q,\hat p]=i\hbar\,1,\qquad \hat H=\frac{\hat p^2}{2m}+\frac{m\omega^2\hat q^2}{2}.\]</div>
+<p>交換子 \([A,B]=AB-BA\) は、右の演算子から順に作用させたときの順序の差である。エネルギーの二つの二乗をまとめるため、無次元の \(X=\sqrt{m\omega/\hbar}\,\hat q,\ Y=\hat p/\sqrt{m\hbar\omega}\) を使う。\([X,Y]=i\,1\) となる。和と差を組にした演算子 \(a=(X+iY)/\sqrt2,\ a^\dagger=(X-iY)/\sqrt2\) の積を順序を保って展開する。</p>
+<div class="equation">\[\begin{aligned}2a^\dagger a&amp;=X^2+Y^2+i[X,Y]=X^2+Y^2-1,\\2aa^\dagger&amp;=X^2+Y^2+1.\end{aligned}\]</div>
+<p>したがって \([a,a^\dagger]=1\)。\(N=a^\dagger a\) と置くと \(\hat H=\hbar\omega(N+1/2)\) である。また \(Na^\dagger=a^\dagger(aa^\dagger)=a^\dagger(N+1)\)。同様に \(aN=(N+1)a\) だから、\(N\) の固有値 \(\lambda\) の状態に \(a^\dagger\) を作用させると固有値が1上がり、\(a\) を作用させると1下がる。これが<strong>昇降演算子</strong>という名の由来である。</p>
+<p>どこまで下げられるか。規格化した固有状態に対して \(\|a|\lambda\rangle\|^2=\langle\lambda|N|\lambda\rangle=\lambda\ge0\)。正の固有値では下げた状態の長さも正である。もし非整数なら、繰り返し下げるとゼロに当たらず負の固有値が生じてしまう。したがって許される固有値は非負整数で、最後には \(a|0\rangle=0\) となる。ここでの \(|0\rangle\) は振動子の最低エネルギー状態である。</p>
+<p>最低状態が実在することも確認できる。位置表示では状態を関数 \(\psi(q)\)、位置を \(q\) の掛け算、運動量を \(-i\hbar\,d/dq\) で表す。このとき \(a\psi_0=0\) は \(d\psi_0/dq=-(m\omega/\hbar)q\psi_0\)。積分して得る \(\psi_0=C e^{-m\omega q^2/(2\hbar)}\) は遠方で減衰し、\(\int |\psi_0|^2dq=1\) となる定数 \(C\) を選べる。この状態から上げる操作は長さの二乗が \(\langle n|aa^\dagger|n\rangle=n+1\) なので何回でも続く。</p>
+<div class="equation">\[E_n=\hbar\omega\left(n+\tfrac12\right),\qquad n=0,1,2,\ldots .\]</div>
+<p>隣り合う準位の差は \(\hbar\omega\)（ジュール）。最低値にも半段分が残る。これは積の展開に現れた交換子に由来し、振幅を自由に選べた古典的なばねとの違いである。</p>
+<h2 id="summary">まとめ</h2>
+<ul><li>同じ出力に至る振幅を加えてから絶対値を二乗すると、相対位相が測定確率に現れる。</li><li>振動子の交換関係から一段ずつ上げ下げする操作が決まり、最低状態のエネルギーは \(\hbar\omega/2\) になる。</li></ul>
+<h2 id="exercises">確認問題</h2>
+<section class="exercise"><h3>エネルギー差を測定確率に変える</h3>
+<p>エネルギー固有状態0と1の差を \(\Delta E=E_1-E_0&gt;0\) とする。プラスの状態から出発し、初めてマイナスが確実に出る時刻を求めよう。</p>
+<details><summary>考え方と解答</summary><p>相対位相は \(-\Delta E t/\hbar\)。マイナスの確率は \((1-\cos(\Delta E t/\hbar))/2\) なので、最初の時刻は \(t=\pi\hbar/\Delta E\) である。全成分に共通の位相は絶対値の二乗で消える。</p></details></section>
+<section class="exercise"><h3>振動子を二段上げる</h3>
+<p>最低状態に \(a^\dagger\) を二度掛けた列の長さと、規格化後のエネルギーは何か。</p>
+<details><summary>考え方と解答</summary><p>一段目の長さは1、二段目で \(\sqrt{1+1}=\sqrt2\) 倍になる。\((a^\dagger)^2|0\rangle/\sqrt2\) は \(n=2\) の状態で、測定値は \(5\hbar\omega/2\)。加えたエネルギーは最低値から二段分である。</p></details></section>
+<p><a href="chapter-02.html">第2章　線形代数とヒルベルト空間</a>　<a href="./">目次に戻る</a>　<a href="chapter-04.html">第4章　経路積分</a></p>

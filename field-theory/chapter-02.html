@@ -1,0 +1,51 @@
+---
+layout: default
+title: 線形代数とヒルベルト空間
+lang: ja
+---
+
+<h1>第2章　線形代数とヒルベルト空間</h1>
+<p><a href="./">参考書の目次へ</a></p>
+<p><a href="chapter-01.html#force-action">第1章のばね</a>にもう一つおもりを加える。一方を押すと、他方も動き始める。二つの変位を別々に測っているのに、その運動を別々には解けない。どこを測り直せば、一つのばねで得た解を再利用できるだろうか。</p>
+<ul><li>二つの変位を、同じ向きに動く成分と逆向きに動く成分に分ける。</li><li>基底を変えたとき、成分を内積で求め、元のベクトルを再現する。</li></ul>
+<h2 id="modes">2.1　二つの振動</h2>
+<p>水平な台に、左の壁・おもり1・おもり2・右の壁の順に並べ、隣り合うものを同じばね定数 \(k\) のばねで結ぶ。質量はどちらも \(m\)、摩擦は無視する。三本とも自然長にある配置から右に測った変位を \(x_1,x_2\)（メートル）とする。中央のばねの伸びは \(x_2-x_1\)。伸びていると、左のおもりを右へ、右のおもりを左へ引く。両端のばねの力を足すと</p>
+<div class="equation">\[\begin{aligned}m\ddot x_1&amp;=-kx_1+k(x_2-x_1),\\m\ddot x_2&amp;=-kx_2-k(x_2-x_1).\end{aligned}\]</div>
+<p>二つの式には同じ計算の型がある。上から順に変位を並べた<strong>列ベクトル</strong>を \(\mathbf x=(x_1,x_2)^{\mathsf T}\) と書く。右肩の \(\mathsf T\) は行と列を入れ替える転置を表す。係数を表にした<strong>行列</strong>を使い、各行の数を対応する変位に掛けて足せば、元の式をまとめて書ける。</p>
+<div class="equation">\[M\ddot{\mathbf x}=-K\mathbf x,\quad M=m\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},\quad K=k\begin{pmatrix}2&amp;-1\\-1&amp;2\end{pmatrix}.\]</div>
+<h3>形を保つ動き方を探す</h3>
+<p>二つが同じ向きに同じだけ動けば中央のばねの長さは一定である。逆向きに動けば中央のばねも伸び縮みする。このように変位の比が一定の振動を<strong>基準振動（モード）</strong>という。比を無次元の列 \(\mathbf u\)、大きさを \(Q(t)=A\cos(\omega t)\) と置く。\(\mathbf x=\mathbf u Q\) を代入し、\(\ddot Q=-\omega^2 Q\) を使うと、すべての時刻で式が成立する条件は</p>
+<div class="equation">\[K\mathbf u=\omega^2 M\mathbf u.\]</div>
+<p>\(M^{-1}K\) を掛けても向きが変わらない非零の列が<strong>固有ベクトル</strong>、掛かる数 \(\omega^2\) が<strong>固有値</strong>である。実際に \(K\) を \((1,1)^{\mathsf T}\) に掛けると \(k(1,1)^{\mathsf T}\)、\((1,-1)^{\mathsf T}\) に掛けると \(3k(1,-1)^{\mathsf T}\) を得る。したがって同方向の角振動数は \(\omega_+=\sqrt{k/m}\)、逆方向は \(\omega_-=\sqrt{3k/m}\)。中央のばねも復元力を及ぼす後者の方が速い。</p>
+<p><a href="#fig-modes">図2-1</a>で、それぞれのおもりを矢印の向きに同じ距離だけ動かし、中央のばねの長さを比べよう。</p>
+<figure id="fig-modes">
+<svg viewBox="0 0 320 150" width="100%" role="img" aria-labelledby="modes-title modes-desc">
+<title id="modes-title">二つの基準振動の変位</title><desc id="modes-desc">上段の変位は二個とも右向きで、中央のばねの長さは一定。下段は左のおもりが右、右のおもりが左に動き、中央が縮む。</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#205950"/></marker></defs>
+<g fill="#24303a" font-size="15"><text x="6" y="22">同方向</text><text x="6" y="96">逆方向</text></g>
+<g fill="none" stroke="#617779"><path d="M64 39v22m0-11h222m0-11v22 M64 113v22m0-11h222m0-11v22"/></g>
+<g fill="#24303a"><circle cx="134" cy="50" r="8"/><circle cx="218" cy="50" r="8"/><circle cx="134" cy="124" r="8"/><circle cx="218" cy="124" r="8"/></g>
+<g stroke="#205950" stroke-width="3" marker-end="url(#arrow)"><path d="M134 32h26"/><path d="M218 32h26"/><path d="M134 106h26"/><path d="M218 106h-26"/></g>
+</svg><figcaption>図2-1　各モードの変位を示す模式図。点は平衡位置、横線は三本のばね、矢印は平衡位置からの変位である。下段では中央のばねの縮みが一個のおもりの変位の大きさの二倍になる。</figcaption></figure>
+<h3>例題　片方だけ引いて放す</h3>
+<p>長さを1にそろえた \(\mathbf u_\pm=(1,\pm1)^{\mathsf T}/\sqrt2\) は、成分ごとの積の和（内積）がゼロである。この性質を<strong>直交</strong>という。どんな変位もこの二本の線形結合 \(\mathbf x=Q_+\mathbf u_++Q_-\mathbf u_-\) で一意に書けるので、二本は<strong>基底</strong>になる。両辺と各基底の内積を取れば、直交する方の項が消えて \(Q_\pm=(x_1\pm x_2)/\sqrt2\) が残る。</p>
+<p>左だけ \(A\) 引いて両方を静かに放すと、二成分の初期値はともに \(A/\sqrt2\)、速度はゼロ。各モードを独立に進めて元に戻すと</p>
+<div class="equation">\[\begin{aligned} x_1(t)&amp;=\tfrac A2(\cos\omega_+t+\cos\omega_-t),\\ x_2(t)&amp;=\tfrac A2(\cos\omega_+t-\cos\omega_-t).\end{aligned}\]</div>
+<p>時刻ゼロには右のおもりの二成分が打ち消し合う。その後は振動数が違うので差が生じる。基底の取り替えだけではおもりは動かない。各成分を異なる振動数で時間発展させたときに、物理的な配置が変わる。</p>
+<h2 id="space">2.2　状態空間と複素内積</h2>
+<p>振動の振幅と位相を一緒に記録するには複素数が便利である。虚数単位 \(i^2=-1\) と \(e^{i\theta}=\cos\theta+i\sin\theta\) を使うと、\(A\cos(\omega t+\theta)\) は \(Ae^{i\theta}e^{i\omega t}\) の実部になる。次章では、複素数を成分にもつベクトルそのものが測定の予測を担う。</p>
+<p>長さの二乗は正であってほしい。成分 \(i\) をそのまま二乗すると \(-1\) になるが、その複素共役 \(-i\) を掛けると1になる。そこで複素ベクトルの内積を次のように定義する。星は虚部の符号を反転する複素共役、短剣は共役して転置する随伴である。</p>
+<div class="equation">\[\langle u|v\rangle=\mathbf u^\dagger\mathbf v=\sum_j u_j^*v_j,\qquad \|v\|^2=\sum_j |v_j|^2 .\]</div>
+<p>長さ1で互いに直交する基底を<strong>正規直交基底</strong>という。ベクトルを \(|v\rangle\)（ケット）、その随伴を \(\langle v|\)（ブラ）と書く。基底 \(|e_j\rangle\) に沿う成分は \(c_j=\langle e_j|v\rangle\)。取り出して元の方向に戻し、すべて足す操作はどんなベクトルもそのまま返す。</p>
+<div class="equation">\[|v\rangle=\sum_j |e_j\rangle\langle e_j|v\rangle,\qquad \sum_j |e_j\rangle\langle e_j|=1 .\]</div>
+<p>右辺の1は恒等演算子で、この式を基底の<strong>完全性関係</strong>という。無限個の成分を使う際には、近似列の極限を取っても状態空間の外へ出ないことが要る。厳密には、列の後ろの任意の二項の距離がいくらでも小さくなる列が必ず空間内の一点に収束する性質を<strong>完備性</strong>という。この性質を備えた内積空間が<strong>ヒルベルト空間</strong>である。例えば二乗絶対値の和が有限の列は、最初の数成分で打ち切っても、打ち切り位置を延ばせば残りのノルムがゼロに近づく。</p>
+<h2 id="summary">まとめ</h2>
+<ul><li>同方向・逆方向のモードを選ぶと、連成方程式は角振動数の異なる二つの単振動に分かれる。</li><li>正規直交基底では内積で成分を取り出せる。すべての成分から同じベクトルが復元でき、第3章ではこの成分を測定の予測に使う。</li></ul>
+<h2 id="exercises">確認問題</h2>
+<section class="exercise"><h3>逆向きに引いた場合</h3>
+<p>初めの変位が \((A,-A)^{\mathsf T}\)、初速度がともにゼロなら、右のおもりはどんな周期で動くか。</p>
+<details><summary>考え方と解答</summary><p>和の成分はゼロで、差の成分は \(\sqrt2 A\)。したがって \(x_2=-A\cos(\sqrt{3k/m}\,t)\)、周期は \(2\pi\sqrt{m/(3k)}\) である。</p></details></section>
+<section class="exercise"><h3>位相のある成分を取り出す</h3>
+<p>\(|v\rangle=(1,i)^{\mathsf T}/\sqrt2\) を \(\mathbf u_\pm\) 基底で表し、長さを確かめよう。</p>
+<details><summary>考え方と解答</summary><p>内積は \(c_\pm=(1\pm i)/2\)。長さの二乗は \(1/2+1/2=1\)。和と差から成分を戻すと \((c_++c_-)/\sqrt2=1/\sqrt2\)、\((c_+-c_-)/\sqrt2=i/\sqrt2\) となる。同じ状態を別の方向から読み取ったことがわかる。</p></details></section>
+<p><a href="chapter-01.html">第1章　古典力学と解析力学</a>　<a href="./">目次に戻る</a>　<a href="chapter-03.html">第3章　量子力学</a></p>

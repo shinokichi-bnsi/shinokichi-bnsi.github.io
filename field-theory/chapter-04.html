@@ -1,0 +1,44 @@
+---
+layout: default
+title: 経路積分
+lang: ja
+---
+
+<h1>第4章　経路積分</h1>
+<p><a href="./">参考書の目次へ</a></p>
+<p>粒子が出発点から検出器まで届く振幅を求めたい。途中で位置を測らなくても、途中にあり得る位置ごとの寄与を足して計算できる。<a href="chapter-03.html#measurement">第3章の確率振幅</a>を短い時間ごとにつなぐと、<a href="chapter-01.html#force-action">第1章の作用</a>がどこに現れるかを追う。</p>
+<ul><li>途中の位置について振幅を合成し、時間分割した経路積分を書く。</li><li>自由粒子について二つの短時間の伝播を合成し、時間幅と規格化を検算する。</li></ul>
+<h2 id="slices">4.1　途中の位置で振幅を合成する</h2>
+<p>まず直線上の位置を幅 \(\Delta x\) の格子で近似する。規格化した格子状態 \(|j\rangle\) は \(\sum_j|j\rangle\langle j|=1\) を満たす。位置 \(x_j\) に対し \(|x_j\rangle=|j\rangle/\sqrt{\Delta x}\) と置くと、この和は \(\sum_j\Delta x\,|x_j\rangle\langle x_j|\) となる。間隔をゼロにし、範囲を全直線に広げると次の規約になる。</p>
+<div class="equation">\[\int dx\,|x\rangle\langle x|=1,\qquad \langle x|y\rangle=\delta(x-y).\]</div>
+<p>デルタ関数は積分の中で \(\int dy\,\delta(x-y)f(y)=f(x)\) と働く。格子上での \(\delta_{jk}/\Delta x\) に相当し、単位は長さの逆数である。位置表示の波動関数 \(\psi(x)=\langle x|\psi\rangle\) は、区間に見つかる確率を \(\int_{\rm 区間}|\psi(x)|^2dx\) で与える。</p>
+<p>時間幅 \(T\) だけ状態を進める演算子を \(U(T)\) とする。時間によらないハミルトニアンでは第3章の時間発展から \(U(T)=e^{-i\hat H T/\hbar}\)。始点 \(x_a\)、終点 \(x_b\) の<strong>伝播核</strong> \(K_T(x_b,x_a)=\langle x_b|U(T)|x_a\rangle\) は、初期波動関数に掛けて始点について積分すると最終波動関数になる。時間幅 \(s,t&gt;0\) の間に位置の完全性関係を挟むと</p>
+<div class="equation">\[K_{s+t}(b,a)=\int dy\,K_t(b,y)K_s(y,a).\]</div>
+<p>ここで \(a,b\) は始点と終点の座標の略記である。途中を測定する操作は挿入していない。同じ最終結果に至る寄与どうしは干渉するので、各項の絶対値を二乗する前に積分する。</p>
+<h3>短い時間幅に現れる作用</h3>
+<p>質量 \(m\) の粒子が滑らかな位置エネルギー \(V(q)\) のもとで動く場合を扱う。\(\hat H=\hat p^2/(2m)+V(\hat q)\) の時間発展を、時間幅 \(\epsilon=T/N\) ごとに運動項と位置項の指数の積で近似する。各指数を一次まで展開すれば両者の和が戻る。順序の差は二次以上に現れる。ここではこの分割の極限が存在する系を考え、位置項を先に作用させる。</p>
+<p>運動量で区別した状態 \(|p\rangle\) を間に挟む。位置表示で \(-i\hbar\,d/dx\) の固有値が \(p\) の関数は \(e^{ipx/\hbar}\) に比例する。長さ \(\ell\) の周期的な箱では、端点で位相が一致するので \(p=2\pi\hbar n/\ell\)、波の規格化係数は \(1/\sqrt\ell\)。箱を広げると \(\sum_p/\ell\) は \(\int dp/(2\pi\hbar)\) に移る。このため隣の点 \(q,q'\) を結ぶ一歩の式は</p>
+<div class="equation">\[K_\epsilon(q&#x27;,q)\simeq\int\frac{dp}{2\pi\hbar}\exp\!\left[\frac{i}{\hbar}\left(p(q&#x27;-q)-\epsilon\frac{p^2}{2m}-\epsilon V(q)\right)\right].\]</div>
+<p>\(\Delta q=q'-q\) と書く。指数の運動量部分を平方完成すると \(-\epsilon(p-m\Delta q/\epsilon)^2/(2m)+m(\Delta q)^2/(2\epsilon)\)。次節で確かめるガウス積分で前の二乗を積分すると、位置に依存しない係数 \(C_\epsilon=\sqrt{m/(2\pi i\hbar\epsilon)}\) が残る。</p>
+<div class="equation">\[K_\epsilon(q&#x27;,q)\simeq C_\epsilon \exp\!\left[\frac{i\epsilon}{\hbar}\left(\frac m2\left(\frac{\Delta q}{\epsilon}\right)^2-V(q)\right)\right].\]</div>
+<p>全区間をつなぎ、\(q_0=a,q_N=b\) を固定する。ラグランジアンの離散和を \(S_N\) とすると、指数を掛けるたびに作用が足される。</p>
+<div class="equation">\[\begin{aligned}S_N&amp;=\sum_{j=0}^{N-1}\left[\frac{m(q_{j+1}-q_j)^2}{2\epsilon}-\epsilon V(q_j)\right],\\ K_T(b,a)&amp;=\lim_{N\to\infty}C_\epsilon^N\int dq_1\cdots dq_{N-1}\,e^{iS_N/\hbar}.\end{aligned}\]</div>
+<p>これを \(K=\int\mathcal Dq\,e^{iS[q]/\hbar}\) と略記する。積分する中間点は \(N-1\) 個、短時間核は \(N\) 個である。滑らかな経路なら和は古典作用に近づくが、経路積分の定義には各候補の微分可能性を仮定せず、上の時間分割を使う。作用がジュール秒なので位相 \(S_N/\hbar\) は無次元である。</p>
+<h2 id="free">4.2　自由伝播を計算する</h2>
+<p>\(V=0\) なら運動項だけなので一歩の式は任意の時間幅で厳密になる。規格化には \(\int dp\,e^{-zp^2}=\sqrt{\pi/z}\) を使う。実数 \(z&gt;0\) では積分を二乗し、二次元の極座標で \(2\pi\int_0^\infty r e^{-zr^2}dr=\pi/z\) を得る。複素数への拡張では正の実部をもつ側から続ける。運動量積分に小さな減衰 \(e^{-\delta p^2}\) を入れ、\(z=\delta+iT/(2m\hbar)\) として積分後に \(\delta\to0^+\) とする。平方根は正の実軸から連続な枝を取るので \(1/\sqrt i=e^{-i\pi/4}\) である。</p>
+<div class="equation">\[K_T(b,a)=\sqrt{\frac{m}{2\pi i\hbar T}}\exp\!\left(\frac{im(b-a)^2}{2\hbar T}\right).\]</div>
+<p>指数に現れる \(m(b-a)^2/(2T)\) は、両端を等速で結ぶ古典経路の作用である。係数は長さの逆数なので、波動関数に掛けて始点を積分すると元の波動関数と同じ単位に戻る。</p>
+<h3>例題　二つの半区間をつなぐ</h3>
+<p>各区間の長さを \(s=T/2\) とする。中間点 \(y\) を通る二つの指数を足し、中央の位置 \(\bar x=(a+b)/2\) からのずれでまとめると</p>
+<div class="equation">\[(b-y)^2+(y-a)^2=2(y-\bar x)^2+(b-a)^2/2.\]</div>
+<p>したがって積分による係数は \(\int dy\,e^{im(y-\bar x)^2/(\hbar s)}=\sqrt{\pi i\hbar s/m}\)。二つの核の係数 \(C_s^2\) と掛けると \(C_{2s}\) になる。残る位相は \(m(b-a)^2/(4\hbar s)\) で、時間幅 \(2s\) の核を再現する。短時間核の係数まで含めて初めて合成が合う。</p>
+<h2 id="summary">まとめ</h2>
+<ul><li>完全性関係を時間の切れ目に挟むと、中間位置は積分変数になり、各区間の振幅の積を足す計算になる。</li><li>自由核の位相は古典作用を \(\hbar\) で割った値で、係数はガウス積分で決まる。同じ時間分割の考えを第16章で場に広げる。</li></ul>
+<h2 id="exercises">確認問題</h2>
+<section class="exercise"><h3>三分割では何を積分するか</h3>
+<p>始点と終点を固定し、幅 \(\epsilon\) の三つの区間をつなぐ式を書こう。途中の位置に確率を割り当てて足すと何が失われるか。</p>
+<details><summary>考え方と解答</summary><p>\(\int dq_1dq_2\,K_\epsilon(b,q_2)K_\epsilon(q_2,q_1)K_\epsilon(q_1,a)\) である。中間点の組ごとの寄与を先に二乗すると、異なる組の間の位相差が最終確率に与える干渉項が消える。</p></details></section>
+<section class="exercise"><h3>ゼロ時間の極限</h3>
+<p>自由核の運動量積分で \(T\to0^+\) とした極限は、初期波動関数にどう作用するか。</p>
+<details><summary>考え方と解答</summary><p>運動量ごとの時間位相は1に近づく。残る \(\int dp\,e^{ip(b-a)/\hbar}/(2\pi\hbar)=\delta(b-a)\) は、運動量基底の完全性関係を位置表示で書いたものである。滑らかな初期波動関数に積分すると \(\psi(b)\) を返し、時間を進める前の状態が得られる。この極限は積分の中で読む。</p></details></section>
+<p><a href="chapter-03.html">第3章　量子力学</a>　<a href="./">目次に戻る</a>　<a href="chapter-05.html">第5章　多粒子系の量子力学</a></p>
