@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.chapter %}<meta name="color-scheme" content="only light">{% endif %}
   <title>{% if page.chapter %}第{{ page.chapter }}章　{% endif %}{{ page.title | escape }}</title>
   <link rel="stylesheet" href="{{ '/assets/textbook.css' | relative_url }}">
   {% if page.chapter %}

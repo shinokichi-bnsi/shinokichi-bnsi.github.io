@@ -12,23 +12,24 @@ def plot(name, title, xmax, ymax, xticks, yticks, xlabel, ylabel, curves, marks)
 
     items = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 244">',
              f'<title>{title}</title>',
-             '<style>svg{background:white;color:#233344}text{font:13px system-ui,sans-serif;fill:currentColor}</style>',
-             '<path d="M44 43V195H276" stroke="currentColor" fill="none"/>',
+             '<style>svg{color-scheme:only light;background:white;color:#203c4a}text{font:13px system-ui,sans-serif;fill:currentColor}</style>',
+             '<path d="M44 43V195H276" stroke="#647986" fill="none"/>',
              label(44, 28, ylabel), label(262, 234, xlabel)]
     for x in xticks:
         px, _ = position(x, 0)
-        items.extend([f'<path d="M{px} 195v4" stroke="currentColor"/>', label(px, 217, x)])
+        items.extend([f'<path d="M{px} 195v4" stroke="#647986"/>', label(px, 217, x)])
     for y in yticks:
         _, py = position(0, y)
-        items.extend([f'<path d="M40 {py}h4" stroke="currentColor"/>', label(34, py+4, y, "end")])
+        items.extend([f'<path d="M40 {py}h4" stroke="#647986"/>', label(34, py+4, y, "end")])
     for function, end, dashed in curves:
+        color = "#a74732" if dashed else "#216b83"
         points = []
         for i in range(241):
             x = end*i/240
             px, py = position(x, function(x))
             points.append(f"{px:.2f},{py:.2f}")
         pattern = ' stroke-dasharray="5 4"' if dashed else ""
-        items.append(f'<polyline points="{" ".join(points)}" fill="none" stroke="currentColor" stroke-width="2"{pattern}/>')
+        items.append(f'<polyline points="{" ".join(points)}" fill="none" stroke="{color}" stroke-width="2"{pattern}/>')
     for x, y, caption, dx, dy in marks:
         px, py = position(x, y)
         items.extend([f'<circle cx="{px}" cy="{py}" r="3" fill="currentColor"/>',

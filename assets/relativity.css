@@ -9,5 +9,13 @@
 }
 .relativity-figure svg {
   font: 14px system-ui, sans-serif;
+  color: #203c4a;
   fill: currentColor;
 }
+.relativity-figure path { color: #647986; }
+.relativity-figure rect {
+  color: #426c7c;
+  fill: #c7e4ea;
+}
+.relativity-figure .primary { color: #216b83; }
+.relativity-figure .comparison { color: #a74732; }

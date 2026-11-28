@@ -5,7 +5,7 @@ chapter: 6
 lang: ja
 ---
 
-<link rel="stylesheet" href="{{ '/assets/relativity.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/relativity.css' | relative_url }}?v=2">
 <header>
 <div class="eyebrow">{% include chapter-label.html %}</div>
 <h1>第6章　特殊相対性理論</h1>
@@ -25,8 +25,8 @@ lang: ja
 <svg viewBox="0 0 320 168" role="img" aria-labelledby="title-speeds desc-speeds">
 <title id="title-speeds">ボールと光の速度をどう予測するか</title><desc id="desc-speeds">上段は1秒間の変位を地上の向きに足す。下段では同じ足し算を光に試すと、電磁気学を両系で使った予測と食い違う。</desc>
 <text x="12" y="24" text-anchor="start">ボール　地上での1秒間</text>
-<path d="M18 54 L218 54" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<path d="M218 54 L268 54" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path class="primary" d="M18 54 L218 54" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path class="comparison" d="M218 54 L268 54" fill="none" stroke="currentColor" stroke-width="1.8"/>
 <circle cx="18" cy="54" r="3" fill="currentColor"/>
 <circle cx="218" cy="54" r="3" fill="currentColor"/>
 <circle cx="268" cy="54" r="3" fill="currentColor"/>
@@ -127,11 +127,11 @@ lang: ja
 <text x="148" y="24" text-anchor="start">地上 S</text>
 <path d="M40 59 L89 59" fill="none" stroke="currentColor" stroke-width="1.8"/>
 <path d="M40 125 L89 125" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<path d="M60 60 L60 124" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path class="comparison" d="M60 60 L60 124" fill="none" stroke="currentColor" stroke-width="1.8"/>
 <text x="12" y="100" text-anchor="start">h</text>
 <text x="70" y="100" text-anchor="start">↑↓</text>
-<path d="M144 125 L201 59" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<path d="M201 59 L258 125" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path class="comparison" d="M144 125 L201 59" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path class="comparison" d="M201 59 L258 125" fill="none" stroke="currentColor" stroke-width="1.8"/>
 <path d="M201 59 L201 125" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
 <path d="M144 125 L258 125" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
 <text x="204" y="104" text-anchor="start">h</text>
@@ -152,7 +152,7 @@ lang: ja
 <p>地上の時計で一定の時間が経つ間に、動く時計が刻む時間はその \(1/\gamma\) 倍になる。これが<strong>時間の遅れ</strong>である。同乗する他の理想時計も同じ時間を刻む。もし光時計だけがずれれば、車内の二種類の時計を比べるだけで特別な運動状態を識別できてしまう。</p>
 <p><a href="#fig-gamma">図6-5</a>で、速度を同じ幅だけ増やしたとき、時計の倍率はどの範囲で大きく変わるだろう。</p>
 <figure class="relativity-figure" id="fig-gamma">
-<img src="../assets/figures/field-theory/chapter-06/lorentz-factor.svg" alt="速度とローレンツ因子。横軸は相対速度を光速で割った値、縦軸は時計の倍率で、ともに無次元。静止時は1で、光速に近づくほど急に大きくなる。">
+<img src="../assets/figures/field-theory/chapter-06/lorentz-factor.svg?v=2" alt="速度とローレンツ因子。横軸は相対速度を光速で割った値、縦軸は時計の倍率で、ともに無次元。静止時は1で、光速に近づくほど急に大きくなる。">
 <figcaption>図6-5　速度とローレンツ因子。横軸は相対速度を光速で割った値、縦軸は時計の倍率で、ともに無次元。静止時は1で、光速に近づくほど急に大きくなる。</figcaption>
 </figure>
 <h3>例題　移動する時計が3秒を刻む間</h3>
@@ -167,25 +167,25 @@ lang: ja
 <text x="10" y="22" text-anchor="start">車内 S′　左右対称に進む</text>
 <text x="10" y="54" text-anchor="start">発射</text>
 <rect x="100" y="41" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
-<circle cx="160" cy="50" r="3" fill="currentColor"/>
+<circle class="comparison" cx="160" cy="50" r="3" fill="currentColor"/>
 <text x="10" y="86" text-anchor="start">途中</text>
 <rect x="100" y="73" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
-<circle cx="130" cy="82" r="3" fill="currentColor"/>
-<circle cx="190" cy="82" r="3" fill="currentColor"/>
+<circle class="comparison" cx="130" cy="82" r="3" fill="currentColor"/>
+<circle class="comparison" cx="190" cy="82" r="3" fill="currentColor"/>
 <text x="10" y="118" text-anchor="start">両端着</text>
 <rect x="100" y="105" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
-<circle cx="100" cy="114" r="3" fill="currentColor"/>
-<circle cx="220" cy="114" r="3" fill="currentColor"/>
+<circle class="comparison" cx="100" cy="114" r="3" fill="currentColor"/>
+<circle class="comparison" cx="220" cy="114" r="3" fill="currentColor"/>
 <text x="10" y="188" text-anchor="start">発射</text>
 <rect x="100" y="175" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
-<circle cx="160" cy="184" r="3" fill="currentColor"/>
+<circle class="comparison" cx="160" cy="184" r="3" fill="currentColor"/>
 <text x="10" y="220" text-anchor="start">後端着</text>
 <rect x="120" y="207" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
-<circle cx="120" cy="216" r="3" fill="currentColor"/>
-<circle cx="200" cy="216" r="3" fill="currentColor"/>
+<circle class="comparison" cx="120" cy="216" r="3" fill="currentColor"/>
+<circle class="comparison" cx="200" cy="216" r="3" fill="currentColor"/>
 <text x="10" y="252" text-anchor="start">前端着</text>
 <rect x="160" y="239" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
-<circle cx="280" cy="248" r="3" fill="currentColor"/>
+<circle class="comparison" cx="280" cy="248" r="3" fill="currentColor"/>
 <text x="10" y="149" text-anchor="start">地上 S　右へ進む両端を追う</text>
 </svg>
 <figcaption>図6-6　中央から出た二つの光と列車の両端（模式図）。各段の枠は列車、丸印は光。上の三コマは車内時刻順、下は地上時刻順（v=c/2）。受け取った光はその端で止める。到着の印を各系の時計で比較する。</figcaption>
@@ -267,8 +267,8 @@ lang: ja
 <text x="274" y="171" text-anchor="start">x</text>
 <path d="M61 175 L61 24" fill="none" stroke="currentColor" stroke-width="1.8"/>
 <text x="47" y="18" text-anchor="start">ct</text>
-<path d="M61 166 L126 36" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<path d="M61 166 L191 36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<path class="primary" d="M61 166 L126 36" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path class="comparison" d="M61 166 L191 36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
 <circle cx="61" cy="166" r="3" fill="currentColor"/>
 <text x="47" y="189" text-anchor="start">O</text>
 <text x="11" y="85" text-anchor="start">静止</text>
@@ -287,8 +287,8 @@ lang: ja
 <text x="302" y="134" text-anchor="start">x</text>
 <path d="M151 241 L151 17" fill="none" stroke="currentColor" stroke-width="1.8"/>
 <text x="157" y="20" text-anchor="start">ct</text>
-<path d="M49 232 L253 28" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<path d="M49 28 L253 232" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path class="comparison" d="M49 232 L253 28" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path class="comparison" d="M49 28 L253 232" fill="none" stroke="currentColor" stroke-width="1.8"/>
 <text x="81" y="54" text-anchor="start">未来</text>
 <text x="81" y="218" text-anchor="start">過去</text>
 <circle cx="151" cy="130" r="3" fill="currentColor"/>
@@ -314,7 +314,7 @@ lang: ja
 <text x="181" y="28" text-anchor="start">a′</text>
 <path d="M77 163 L18 119" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
 <text x="10" y="112" text-anchor="start">b′</text>
-<path d="M77 163 L149 67" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path class="primary" d="M77 163 L149 67" fill="none" stroke="currentColor" stroke-width="1.8"/>
 <circle cx="149" cy="67" r="3" fill="currentColor"/>
 <path d="M149 67 L149 163" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
 <path d="M77 67 L149 67" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
@@ -350,7 +350,7 @@ lang: ja
 <path d="M28 133 L28 36" fill="none" stroke="currentColor" stroke-width="1.8"/>
 <path d="M183 133 L289 133" fill="none" stroke="currentColor" stroke-width="1.8"/>
 <path d="M183 133 L183 36" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<path d="M28 133 L76 53" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path class="primary" d="M28 133 L76 53" fill="none" stroke="currentColor" stroke-width="1.8"/>
 <path d="M76 53 L76 133" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
 <circle cx="76" cy="53" r="3" fill="currentColor"/>
 <circle cx="183" cy="69" r="3" fill="currentColor"/>
@@ -490,7 +490,7 @@ z\end{pmatrix}.\]</div>
 <p>静止した有質量粒子なら \(\mathbf p=0\) で、正のエネルギーを選ぶと \(E=mc^2\)。運動すると \(E>mc^2\) で、その増加分が運動エネルギーだ。つまり質量が決まっていれば、エネルギーと運動量を独立には選べない。</p>
 <p><a href="#fig-energy">図6-13</a>ではエネルギーの単位を ε とした。実線と破線の縦軸の切片を比べよう。</p>
 <figure class="relativity-figure" id="fig-energy">
-<img src="../assets/figures/field-theory/chapter-06/energy-momentum.svg" alt="質量によるエネルギー曲線の違い。横軸は運動量の大きさに c を掛けた値、縦軸は全エネルギー。両軸を同じエネルギー ε で割った。実線は静止時に1、質量ゼロの破線は原点から直線状に伸びる。">
+<img src="../assets/figures/field-theory/chapter-06/energy-momentum.svg?v=2" alt="質量によるエネルギー曲線の違い。横軸は運動量の大きさに c を掛けた値、縦軸は全エネルギー。両軸を同じエネルギー ε で割った。実線は静止時に1、質量ゼロの破線は原点から直線状に伸びる。">
 <figcaption>図6-13　質量によるエネルギー曲線の違い。横軸は運動量の大きさに c を掛けた値、縦軸は全エネルギー。両軸を同じエネルギー ε で割った。実線は静止時に1、質量ゼロの破線は原点から直線状に伸びる。</figcaption>
 </figure>
 <p>光子の四元運動量は光的である。例えば量子論で光の角振動数 \(\omega\) と波数ベクトル \(\mathbf k\) に対応するエネルギー・運動量は \(E=\hbar\omega,\ \mathbf p=\hbar\mathbf k\)（\(\hbar\) は換算プランク定数）。真空中で波の速さは \(\omega/|\mathbf k|=c\) なので \(E=c|\mathbf p|\) となる。この組は上の関係式で \(m=0\) としたものを満たす。静止系や四元速度を経由する必要はない。自由粒子が取りうる四元運動量をこのように制限する式を<strong>質量殻条件</strong>という。</p>
