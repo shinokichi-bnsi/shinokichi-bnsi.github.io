@@ -269,30 +269,29 @@ m\ddot d &amp;= -kx_1+kx_2+2k(x_2-x_1)\\
  \ \longrightarrow\ \frac1{\sqrt2}\begin{pmatrix}1\\-i\end{pmatrix}
  \ \longrightarrow\ \langle v|=\frac1{\sqrt2}(1,\,-i).
 \]</div>
-<p>ブラとケットには掛ける順序が二通りある。<a href="#fig-products">図2-8</a>を上から読み、どの成分を掛けたところで足し算が要るか比べよう。</p>
-<figure id="fig-products">
-<svg viewBox="0 0 320 161" role="img" aria-labelledby="products-title products-desc">
-<title id="products-title">掛ける順序と結果の形</title><desc id="products-desc">行と列の順では二つの積を足して一つの数が残る。列と行の順では四つの積を二行二列に並べる。</desc>
-<text x="8" y="22" font-size="13" fill="#24303a">ブラ × ケット</text>
-<text x="12" y="56" font-size="13" fill="#24303a">[ a*　b* ]</text>
-<text x="102" y="54" font-size="13" fill="#24303a">×</text>
-<text x="128" y="43" font-size="13" fill="#24303a">⎡ a ⎤</text>
-<text x="128" y="63" font-size="13" fill="#24303a">⎣ b ⎦</text>
-<text x="176" y="55" font-size="13" fill="#24303a">→　|a|² + |b|²</text>
-<text x="8" y="103" font-size="13" fill="#24303a">ケット × ブラ</text>
-<text x="13" y="131" font-size="13" fill="#24303a">⎡ a ⎤</text>
-<text x="13" y="151" font-size="13" fill="#24303a">⎣ b ⎦</text>
-<text x="55" y="143" font-size="13" fill="#24303a">×　[ a*　b* ]</text>
-<text x="162" y="141" font-size="13" fill="#24303a">→</text>
-<text x="191" y="129" font-size="13" fill="#24303a">⎡ aa*　ab* ⎤</text>
-<text x="191" y="150" font-size="13" fill="#24303a">⎣ ba*　bb* ⎦</text>
-</svg>
-<figcaption>図2-8　上段は内積、下段は外積。下段の右上の成分は、列の上の a と行の右の b* を掛けて得る。</figcaption></figure>
-
-<p>この例の<strong>内積</strong>は行×列、形は \((1\times2)(2\times1)\) で、\(\langle v|v\rangle=(1+(-i)i)/2=1\) という一つの数になる。逆順の<strong>外積</strong>（ここでは列×行を指す）は \((2\times1)(1\times2)\) で、列に作用する行列になる。</p>
+<p id="fig-products">同じブラとケットでも、掛ける順序で結果の形が変わる。ケットの二つの成分を \(a,b\) として、順に計算してみよう。</p>
+<p><strong>内積（行 × 列）</strong>では、対応する成分を掛けて足す。結果は一つの数になる。</p>
+<div class="equation">\[
+\begin{aligned}
+\langle v|v\rangle
+ &amp;=\begin{pmatrix}a^* &amp; b^*\end{pmatrix}
+     \begin{pmatrix}a\\b\end{pmatrix}\\
+ &amp;=|a|^2+|b|^2 .
+\end{aligned}
+\]</div>
+<p><strong>外積（列 × 行）</strong>では、列の各成分を行全体に掛けて一行ずつ作る。例えば右上の成分は \(a b^*\) である。結果は2行2列の行列になる。</p>
+<div class="equation">\[
+\begin{aligned}
+|v\rangle\langle v|
+ &amp;=\begin{pmatrix}a\\b\end{pmatrix}
+     \begin{pmatrix}a^* &amp; b^*\end{pmatrix}\\
+ &amp;=\begin{pmatrix}a a^* &amp; a b^*\\ b a^* &amp; b b^*\end{pmatrix}.
+\end{aligned}
+\]</div>
+<p>先ほどの例は \(a=1/\sqrt2,\ b=i/\sqrt2\) だった。内積は \(\langle v|v\rangle=(1+(-i)i)/2=1\) で、外積は次の行列になる。</p>
 <div class="equation">\[
  |v\rangle\langle v|=\tfrac12
- \begin{pmatrix}1\\i\end{pmatrix}(1,\,-i)
+ \begin{pmatrix}1\\i\end{pmatrix}\begin{pmatrix}1 &amp; -i\end{pmatrix}
  =\tfrac12\begin{pmatrix}1&amp;-i\\i&amp;1\end{pmatrix}.
 \]</div>
 <p>この行列を \((1,0)^{\mathsf T}\) に掛けると、第一列 \((1,i)^{\mathsf T}/2\) を得る。右から順に読んでも同じだ。まずブラとの内積で係数 \(1/\sqrt2\) を読み、それをケットに掛けると、入力のうち \(|v\rangle\) 方向の部分だけが残る。正規化したケットでこの働きをする外積を<strong>射影演算子</strong>という。</p>
@@ -303,7 +302,7 @@ m\ddot d &amp;= -kx_1+kx_2+2k(x_2-x_1)\\
 <details><summary>考え方と解答</summary><p>一回目で \((a,b)\) が \((a,0)\) になる。二回目では取り除く縦成分がもうないので、同じ \((a,0)\) が戻る。</p></details>
 
 <h2 id="continuum">2.10　無限次元のベクトル空間</h2>
-<p>今度は、張った弦に沿って横一列に並ぶ多数のおもりを考える。両端は固定し、各おもりが上下に少しだけ動けるとする。ある時刻に内部の \(N\) 個の高さを左から順に測れば、形の記録は \(N\) 成分の列になる。<a href="#fig-string">図2-9</a>で点の間にある短い波を見分けたいとき、どこを追加して測ればよいだろう。</p>
+<p>今度は、張った弦に沿って横一列に並ぶ多数のおもりを考える。両端は固定し、各おもりが上下に少しだけ動けるとする。ある時刻に内部の \(N\) 個の高さを左から順に測れば、形の記録は \(N\) 成分の列になる。<a href="#fig-string">図2-8</a>で点の間にある短い波を見分けたいとき、どこを追加して測ればよいだろう。</p>
 <figure id="fig-string">
 <svg viewBox="0 0 320 232" role="img" aria-labelledby="string-title string-desc">
 <title id="string-title">点の変位から弦の形へ</title><desc id="string-desc">同じ両端固定の山形を、粗い間隔の点、細かな間隔の点、連続する曲線で示す。</desc>
@@ -338,7 +337,7 @@ m\ddot d &amp;= -kx_1+kx_2+2k(x_2-x_1)\\
 <text x="275" y="224" font-size="13" fill="#24303a">L</text>
 <text x="181" y="225" font-size="13" fill="#24303a">位置 x</text>
 </svg>
-<figcaption>図2-9　両端を固定した弦の変位を同じ時刻に記録する模式図。各段で横位置をそろえて高さを比べる。</figcaption></figure>
+<figcaption>図2-8　両端を固定した弦の変位を同じ時刻に記録する模式図。各段で横位置をそろえて高さを比べる。</figcaption></figure>
 
 <p>弦の長さ \(L\) を保って間隔を細かくすると、記録する位置が増える。連続な弦のモデルでは、区間の各位置 \(x\) に高さを割り当てる関数 \(f(x)\) 一つが、その瞬間の配置である。どれだけ有限個の点を選んでも、その点では高さが同じで間のふくらみだけが異なる形を作れる。任意の形を区別するには、固定した有限個の自由度では足りない。</p>
 <p>二つの形 \(f,g\) を足すとは、各位置で高さを足して \((f+g)(x)=f(x)+g(x)\) とすること。数倍も \((cf)(x)=cf(x)\) と点ごとに決まる。両端がゼロの形どうしなら和も数倍も両端がゼロである。関数もこの演算に関してベクトルとして扱える。</p>
