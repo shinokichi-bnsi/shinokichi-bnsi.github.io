@@ -5,14 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }}</title>
   <style>
-    body { margin: auto; max-width: 42rem; padding: 2rem 1.25rem 5rem; color: #24303a; line-height: 1.9; font-family: system-ui, sans-serif; }
+    body { margin: auto; max-width: 85rem; padding: 2rem 1.25rem 5rem; color: #24303a; line-height: 1.9; font-family: system-ui, sans-serif; }
     h1, h2 { line-height: 1.45; }
     h2 { margin-top: 2em; }
     a { color: #15558b; }
     blockquote, details { margin: 1rem 0; padding: .5rem 1rem; background: #f2f6f8; }
     blockquote { border-left: .2rem solid #658999; overflow-wrap: anywhere; }
     summary { cursor: pointer; }
+    body { display: grid; grid-template-columns: 15rem minmax(0, 42rem) minmax(10rem, 15rem); gap: 2rem; }
+    nav { align-self: start; position: sticky; top: 2rem; font-size: .94rem; }
+    nav a { display: block; padding: .3rem .6rem; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { text-decoration: underline; }
+    nav strong { display: block; padding: .4rem .6rem; }
+    nav [aria-current] { border-left: 3px solid #15558b; background: #eef4f7; font-weight: bold; }
+    @media (max-width: 68rem) {
+      body { grid-template-columns: 14rem minmax(0, 42rem); }
+      .sections { position: static; grid-column: 2; grid-row: 1; }
+      main { grid-column: 2; }
+      .chapters { grid-row: 1 / span 2; }
+    }
+    @media (max-width: 48rem) {
+      body { display: flex; flex-direction: column; gap: 1rem; padding-top: 1rem; }
+      nav { position: static; }
+      .sections { order: -1; }
+      .chapters { order: -2; }
+    }
   </style>
 </head>
-<body><main>{{ content }}</main></body>
+<body>
+  <nav class="chapters" aria-label="章一覧">
+    <strong><a href="{{ '/field-theory/' | relative_url }}">場の量子論入門</a></strong>
+    {% assign chapters = site.pages | sort: 'path' %}
+    {% assign number = 0 %}
+    {% for chapter in chapters %}
+      {% if chapter.path contains 'field-theory/chapter-' %}
+        {% assign number = number | plus: 1 %}
+        <a href="{{ chapter.url | relative_url }}"{% if page.url == chapter.url %} aria-current="page"{% endif %}>第{{ number }}章　{{ chapter.title | escape }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+  <main>{{ content }}</main>
+  {% if page.path contains 'field-theory/chapter-' %}
+  <nav class="sections" aria-label="この章の目次" hidden>
+    <strong>この章の目次</strong>
+  </nav>
+  <script>
+    const sections = document.querySelector('.sections');
+    for (const heading of document.querySelectorAll('main h2[id]')) {
+      const link = document.createElement('a');
+      link.href = '#' + encodeURIComponent(heading.id);
+      link.textContent = heading.textContent;
+      sections.append(link);
+      sections.hidden = false;
+    }
+  </script>
+  {% endif %}
+</body>
 </html>
