@@ -5,48 +5,540 @@ chapter: 6
 lang: ja
 ---
 
+<link rel="stylesheet" href="{{ '/assets/relativity.css' | relative_url }}">
 <header>
 <div class="eyebrow">{% include chapter-label.html %}</div>
 <h1>第6章　特殊相対性理論</h1>
-<p>列車の中央から光を左右へ送る。車内では両端に同時に届く。地上から見ると、後端は光に近づき、前端は光から遠ざかるので、後端に先に届く。同じ二つの到着について、どちらの記録も使える運動の法則を作りたい。</p>
+<p>走る列車で投げたボールを、乗客と駅員がそれぞれの時計と物差しで追う。ボールを光に替えたとき、二人の記録をどう結べばよいだろう。</p>
 </header>
-<div class="note"><strong>この章のゴール</strong>
-<ul><li>光時計と二つの慣性系の座標変換から、同時性・固有時・時空間隔を区別する。</li><li>第1章の運動量を四成分に拡張し、観測系を変えても同じ質量が得られることを計算する。</li></ul>
-</div>
+<div class="note"><strong>この章で学ぶこと</strong>
+<ul><li>列車と地上の測定手順から、位置と時刻を結ぶ変換を導く。</li>
+<li>光円錐と時空間隔を使って、二事象を結ぶ信号と時計の経路を区別する。</li>
+<li>エネルギーと運動量を別の系に変換し、変換前後で同じ質量が得られることを確かめる。</li></ul>
+<p>三平方の定理、微分の積・連鎖の規則、行列と列ベクトルの積を使う。仕事と運動量は<a href="chapter-01.html">第1章</a>、行列の計算は<a href="chapter-02.html">第2章</a>で復習できる。</p></div>
 {% include chapter-toc.html %}
-<h2 id="simultaneity">6.1　光時計と同時性</h2>
-<p>力を受けない物体が等速直線運動を続けるような座標系を<strong>慣性系</strong>という。特殊相対論は、どの慣性系でも物理法則が同じ形を取り、真空中の光速 \(c\)（メートル毎秒）が同じ値をもつことを原理とする。各系では離れた時計を光信号で同期し、出来事（時空の一点）の座標時を、その場所の時計で読む。</p>
-<p>上下に距離 \(h\) だけ離れた鏡の間を光が往復する時計を列車に置く。下の鏡から出発して同じ鏡に戻るまで、その鏡と共に進む時計が刻む時間を<strong>固有時</strong> \(\Delta\tau=2h/c\) という。列車が地上に対して水平に速さ \(v\) で進むと、地上系では片道の間にも鏡が横に動く。上下の間隔は運動に垂直で両系で同じである。地上の座標時で往復 \(\Delta t\) とすれば、片道の光路は斜辺となり、</p>
-<div class="equation">\[\left(\frac{c\Delta t}{2}\right)^2=h^2+\left(\frac{v\Delta t}{2}\right)^2,\qquad \Delta t=\gamma\Delta\tau,\quad \gamma=\frac1{\sqrt{1-v^2/c^2}} .\]</div>
-<p>地上での出発と帰着は場所が異なるため、その時間差には地上の同期した時計を使う。列車の下の鏡なら、一個の時計を二度読めばよい。</p>
-<h3>座標を結ぶ式を作る</h3>
-<p>地上を無印、右向きに速度 \(v\) で走る列車をプライム付きで表す。原点が重なった瞬間を両系の時刻ゼロとする。空間と時間のどこでも同じ換算ができ、等速運動を等速運動に写す線形変換を考える。列車の原点は \(x=vt\) にあるので \(x'=B(x-vt)\) と書ける。\(t'=Dt+Fx\) と置き、原点から右・左へ走る光 \(x=\pm ct\) が \(x'=\pm ct'\) を満たす条件を足し引きすると \(D=B,\ F=-Bv/c^2\) となる。列車の原点で \(t'=t/\gamma\) だから \(B(1-v^2/c^2)=1/\gamma\)、すなわち \(B=\gamma\) である。これが<strong>ローレンツ変換</strong>である。</p>
-<div class="equation">\[x&#x27;=\gamma(x-vt),\qquad t&#x27;=\gamma(t-vx/c^2),\qquad y&#x27;=y,\quad z&#x27;=z .\]</div>
-<p>逆変換では \(v\) の符号を反転する。地上で同時の二事象でも位置差 \(\Delta x\) があれば、列車での時間差は \(-\gamma v\Delta x/c^2\) となる。列車内で同時の到着を地上で比べる冒頭の例には逆変換を使う。</p>
-<h3>変換しても同じ間隔</h3>
-<p>\(\beta=v/c\) と置くと、時間・空間成分は \(c\Delta t'=\gamma(c\Delta t-\beta\Delta x)\)、\(\Delta x'=\gamma(\Delta x-\beta c\Delta t)\) である。二乗の差を作れば混合項が消え、</p>
-<div class="equation">\[c^2\Delta t&#x27;^2-\Delta x&#x27;^2=\gamma^2(1-\beta^2)(c^2\Delta t^2-\Delta x^2)=c^2\Delta t^2-\Delta x^2 .\]</div>
-<p>横方向の変位の二乗も引いた量 \(\Delta s^2=c^2\Delta t^2-|\Delta\mathbf x|^2\) を<strong>時空間隔の二乗</strong>という。光ならゼロ、光より遅い等速時計の二事象なら時計の静止系で \(c^2\Delta\tau^2&gt;0\) である。同じ時刻に離れた場所で起こる事象なら負にもなる。<a href="chapter-02.html#space">第2章の長さの二乗</a>とは符号の性質が異なる。</p>
-<h2 id="momentum">6.2　四元速度・四元運動量と保存量</h2>
-<p>時刻に \(c\) を掛ければ、すべての成分をメートルでそろえられる。時間を先頭に \(x^\mu=(ct,x,y,z)\) と並べる。これと同じ変換を受ける四成分の量を<strong>四元ベクトル</strong>という。右肩の \(\mu=0,1,2,3\) は成分番号である。間隔の符号を表す行列（計量）を \(\eta=\mathrm{diag}(1,-1,-1,-1)\) とする。添字を下げるとは、具体的には</p>
-<div class="equation">\[A_\mu=\sum_{\nu=0}^3\eta_{\mu\nu}A^\nu=(A^0,-A^1,-A^2,-A^3)_\mu\]</div>
-<p>と成分を作る操作である。逆に上げるには逆行列を掛ける。この計量では逆行列も同じである。内積 \(\sum_{\mu=0}^3 A_\mu B^\mu\) は、以後、上下に繰り返した添字の和を省略して \(A_\mu B^\mu\) と書く。</p>
-<p>質量 \(m&gt;0\) の粒子が速度 \(\mathbf u=d\mathbf x/dt\) で動く。粒子に沿う微小間隔から \(d\tau=dt\sqrt{1-|\mathbf u|^2/c^2}\) を得る。固有時は観測系によらないので、座標をこれで微分した<strong>四元速度</strong>も四元ベクトルになる。\(\gamma_u=1/\sqrt{1-|\mathbf u|^2/c^2}\) とすれば \(U^\mu=dx^\mu/d\tau=\gamma_u(c,\mathbf u)\)。質量を掛けた<strong>四元運動量</strong>の成分を</p>
-<div class="equation">\[p^\mu=mU^\mu=(E/c,\mathbf p),\qquad E=\gamma_u mc^2,\quad \mathbf p=\gamma_u m\mathbf u\]</div>
-<p>と書く。運動量の単位はキログラム・メートル毎秒、エネルギーはジュールである。低速では \(\gamma_u\simeq1+|\mathbf u|^2/(2c^2)\) なので、\(E\) は静止エネルギー \(mc^2\) に古典的運動エネルギーを加えた値に近づく。</p>
-<p>静止系で \(p_\mu p^\mu=m^2c^2\)。どの系でも同じ内積を成分で書けば \(E^2/c^2-|\mathbf p|^2=m^2c^2\) なので、</p>
-<div class="equation">\[E^2=|\mathbf p|^2c^2+m^2c^4 .\]</div>
-<p>この制約を<strong>質量殻条件</strong>という。孤立した衝突で全エネルギーと全運動量が保存されるという法則は、入射と出射の四元運動量の和が等しいという一式で書ける。変換が線形なので一つの系で成り立つ等式は別の系でも成り立つ。光子には静止系がなく、\(mU^\mu\) の導出は使えない。光子の四元運動量は質量ゼロの条件 \(E=c|\mathbf p|\) を満たす。</p>
-<h3>例題　静止粒子を列車から見る</h3>
-<p>地上に静止する質量 \(m\) の粒子を、\(v=3c/5\) の列車から見る。\(\gamma=5/4\)。座標と同じ変換で、時間成分 \(E/c\) と空間成分 \(p_x\) を組にすると</p>
-<div class="equation">\[\begin{aligned} E&#x27;/c&amp;=\gamma(E/c-\beta p_x)=5mc/4,\\ p&#x27;_x&amp;=\gamma(p_x-\beta E/c)=-3mc/4.\end{aligned}\]</div>
-<p>負号は粒子が列車に対して左へ動くことを表す。二乗の差は \((25-9)m^2c^2/16=m^2c^2\)。エネルギーの読みは変わっても、粒子の質量は同じである。</p>
+<h2 id="motivation">6.1　なぜ特殊相対性理論が必要なのか</h2>
+<p>駅を通過する列車で、乗客が進行方向にボールを投げる。列車は地上に対して毎秒20 m、ボールは車内で毎秒5 m進むとしよう。投げてから1秒後、投げた場所の床板は駅から20 m先にあり、ボールはさらに5 m先にある。地上での速度は毎秒25 mだ。この足し算には、乗客のいう「1秒後」と駅員のいう「1秒後」が同じだという約束が隠れている。ニュートン力学では、どこで誰が測っても同じ時間が流れると考える。</p>
+<p>ボールを懐中電灯の光に替えよう。光は電場と磁場の変化が伝わる波である。マクスウェルの電磁気学では、真空の性質からその伝播速度 \(c\) が決まる。値はおよそ \(3.00\times10^8\,\mathrm{m/s}\) で、式に光源の速度は入らない。車内で測った光速に列車の速度を足すと、駅では違う値になるはずだ。ところが、地上でも同じ電磁気の法則を使えるなら、その法則は同じ光速を与える。どちらの計算を使えばよいのだろう。</p>
+<p><a href="#fig-speeds">図6-1</a>の列車の速度を \(v\) として、ボールで使った足し算を光にも使うと、地上の予測はどうなるだろう。</p>
+<figure class="relativity-figure" id="fig-speeds">
+<svg viewBox="0 0 320 168" role="img" aria-labelledby="title-speeds desc-speeds">
+<title id="title-speeds">ボールと光の速度をどう予測するか</title><desc id="desc-speeds">上段は1秒間の変位を地上の向きに足す。下段では同じ足し算を光に試すと、電磁気学を両系で使った予測と食い違う。</desc>
+<text x="12" y="24" text-anchor="start">ボール　地上での1秒間</text>
+<path d="M18 54 L218 54" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M218 54 L268 54" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="18" cy="54" r="3" fill="currentColor"/>
+<circle cx="218" cy="54" r="3" fill="currentColor"/>
+<circle cx="268" cy="54" r="3" fill="currentColor"/>
+<text x="86" y="47" text-anchor="start">列車 20 m</text>
+<text x="220" y="47" text-anchor="start">5 m</text>
+<text x="12" y="81" text-anchor="start">地上での速度　25 m/s →</text>
+<text x="12" y="117" text-anchor="start">真空の光　車内での速さ c</text>
+<text x="12" y="143" text-anchor="start">足し算なら c + v　／　両系で同じなら c</text>
+</svg>
+<figcaption>図6-1　ボールと光の速度をどう予測するか（模式図）。上段は1秒間の変位を地上の向きに足す。下段では同じ足し算を光に試すと、電磁気学を両系で使った予測と食い違う。</figcaption>
+</figure>
+<p>この食い違いは近似の精度だけの問題ではない。どれほど小さな差でも、同じ実験に二つの予測が出てしまう。まず、ボールの足し算で「位置」と「時刻」をどう使ったかを確かめよう。</p>
+<h2 id="frames">6.2　慣性系とガリレイ変換</h2>
+<p>駅のホームに目盛りを振り、各目盛りに時刻を合わせた時計を置く。乗客も車内に同じ装置を用意する。物理でいう<strong>観測者</strong>は、このような装置で測定記録を取る人や仕組みを指す。原点、軸の向き、物差し、時計を指定して位置と時刻を割り当てる仕組みが<strong>座標系</strong>である。「ボールが乗客の手を離れる」のように一つの場所、一つの瞬間を指定できる出来事を<strong>事象</strong>という。二人が異なる数値を書いても、記録した事象は一つだ。</p>
+<p><a href="#fig-train">図6-2</a>で、列車が動くとき、車内のどの目盛りが地上に対して動くかを見よう。</p>
+<figure class="relativity-figure" id="fig-train">
+<svg viewBox="0 0 320 138" role="img" aria-labelledby="title-train desc-train">
+<title id="title-train">地上と列車に固定した目盛り</title><desc id="desc-train">車内の物差しと時計は乗客とともに動く。同じ床の点が、時間とともに異なるホームの目盛りを通る。</desc>
+<rect x="61" y="24" width="175" height="52" rx="3" fill="none" stroke="currentColor"/>
+<text x="69" y="48" text-anchor="start">車内 S′</text>
+<text x="248" y="52" text-anchor="start">v →</text>
+<path d="M72 62 L220 62" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M72 58 L72 66" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M93 58 L93 66" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M114 58 L114 66" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M135 58 L135 66" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M156 58 L156 66" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M177 58 L177 66" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M198 58 L198 66" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M219 58 L219 66" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="87" cy="82" r="3" fill="currentColor"/>
+<circle cx="209" cy="82" r="3" fill="currentColor"/>
+<path d="M10 96 L302 96" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M18 94 L18 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M38 94 L38 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M58 94 L58 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M78 94 L78 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M98 94 L98 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M118 94 L118 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M138 94 L138 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M158 94 L158 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M178 94 L178 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M198 94 L198 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M218 94 L218 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M238 94 L238 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M258 94 L258 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M278 94 L278 103" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="12" y="126" text-anchor="start">地上 S　　ホームに固定した目盛り</text>
+</svg>
+<figcaption>図6-2　地上と列車に固定した目盛り（模式図）。車内の物差しと時計は乗客とともに動く。同じ床の点が、時間とともに異なるホームの目盛りを通る。</figcaption>
+</figure>
+<p>合力がゼロの物体が静止または等速直線運動を続ける座標系を<strong>慣性系</strong>という。急ブレーキをかけた車内で床に対して球が前へ加速する場合はこの条件から外れる。ここでは地球の自転などの影響を無視できる区間を選び、地上の系 \(S\) と、右向きに一定速度 \(v\) で走る列車の系 \(S'\) をともに慣性系として扱う。両系の軸は平行で右を正とする。列車で測る量にはプライムを付ける。</p>
+<p><a href="#fig-origins">図6-3</a>で、原点から原点までと、原点から事象までを分けてたどろう。</p>
+<figure class="relativity-figure" id="fig-origins">
+<svg viewBox="0 0 320 154" role="img" aria-labelledby="title-origins desc-origins">
+<title id="title-origins">時刻 t における二つの原点</title><desc id="desc-origins">上の列車軸のゼロから事象までが x′、下の地上軸のゼロから事象までが x。原点間の変位 vt が差になる。</desc>
+<text x="12" y="22" text-anchor="start">同じ事象を二つの目盛りで読む</text>
+<path d="M124 58 L294 58" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="112" y="49" text-anchor="start">O′</text>
+<text x="282" y="50" text-anchor="start">x′</text>
+<path d="M24 116 L294 116" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="15" y="137" text-anchor="start">O</text>
+<text x="288" y="137" text-anchor="start">x</text>
+<path d="M124 53 L124 116" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M245 53 L245 116" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="245" cy="58" r="3" fill="currentColor"/>
+<text x="222" y="48" text-anchor="start">事象</text>
+<circle cx="24" cy="116" r="3" fill="currentColor"/>
+<circle cx="124" cy="58" r="3" fill="currentColor"/>
+<text x="56" y="105" text-anchor="start">vt</text>
+<text x="174" y="80" text-anchor="start">x′</text>
+<text x="133" y="142" text-anchor="start">←　x　→</text>
+</svg>
+<figcaption>図6-3　時刻 t における二つの原点（模式図）。上の列車軸のゼロから事象までが x′、下の地上軸のゼロから事象までが x。原点間の変位 vt が差になる。</figcaption>
+</figure>
+<p>両原点がすれ違うときに時計をゼロにする。地上の時刻 \(t\) に列車の原点は \(vt\) にある。地上の原点から事象までの座標 \(x\) は、列車原点までの変位と、そこからの座標 \(x'\) の和である。ここで両系に共通の物差しと絶対時間を仮定すると、</p>
+<div class="equation">\[x=vt+x',\qquad x'=x-vt,\qquad t'=t .\]</div>
+<p>これが<strong>ガリレイ変換</strong>である。第一の引き算は測り始める場所の変更、最後の等式は離れた場所でも共通の「今」が使えるという仮定を表す。例えば \(v=20\,\mathrm{m/s}\) で2秒後、ホームの目盛り55 mで光ったランプは、車内では \(55-20\times2=15\) m、すなわち列車原点の前方で光った。</p>
+<p>粒子の速度は、近接する二つの事象の位置差を時間差で割った極限である。地上での速度を \(u\)、車内での速度を \(u'\) と書く。\(dt'=dt\) と一定の \(v\) を使って微分すると、</p>
+<div class="equation">\[\begin{aligned}u'&amp;=\frac{dx'}{dt'}=\frac{d(x-vt)}{dt}\\
+ &amp;=\frac{dx}{dt}-v=u-v,\\
+ u&amp;=u'+v.\end{aligned}\]</div>
+<p>これがボールで使った速度の合成則である。系の速度 \(v\) と、その系で追跡する粒子の速度 \(u\) は以後も区別する。</p>
+<h2 id="principles">6.3　特殊相対性理論の二つの原理</h2>
+<p>ある慣性系だけが電磁気学にとって特別なのだろうか。マイケルソンとモーリーは、光を直交する二つの道に分け、往復させてから重ねた。二つの光の波の山がどれだけずれて戻るかは、重ねたときにできる明暗の縞から読める。光を伝える媒質の中を地球が進むという当時の単純な模型では、装置の向きを変えると縞が移るはずだった。報告された移動は予測値の20分の1にも満たなかった。これは二方向での光の往復を比較した<strong>実験結果</strong>である。<a href="https://ajsonline.org/article/62505-on-the-relative-motion-of-the-earth-and-the-luminiferous-ether">実験の原論文（1887年、341頁）</a></p>
+<p>あらゆる慣性系の測定を結ぶ次の二つは、個々の測定結果を越えて理論の出発点に採用する<strong>原理</strong>である。</p>
+<h3>特殊相対性原理</h3>
+<p>すべての慣性系で物理法則は同じ形を取る。車内で静止している球は地上では動くから、速度の測定値は異なる。それでも、力を受けない球が一定速度で動く法則は両者に成り立つ。法則の形を比較することと、ある球の測定値を比較することは区別しよう。</p>
+<h3>光速不変の原理</h3>
+<p>どの慣性系でも、真空中の光をその系の物差しと同期した時計で測ると、光源の運動や進む向きによらず速さは \(c\) である。右向きの光に先の変換を使えば \(u'=c-v\) になり、\(v\ne0\) で原理に反する。左向きなら \(u'=-c-v\) となる。空間の目盛りを一定倍するだけでは、大小が逆にずれた二つの速さをともに \(c\) に戻せない。時刻の対応も調べ直す必要がある。</p>
+<h2 id="dilation">6.4　時間の遅れ</h2>
+<p>鏡を上下に平行に固定し、その間で光を往復させる。下の鏡に光が戻るたびにカウンターを一つ進めれば時計になる。一往復を選ぶのは、出発と帰着を車内の同じ場所で記録できるからだ。鏡の間隔を \(h\)、この時計自身の一往復の経過時間を \(\Delta\tau\) とする。\(\Delta\) は終わりの値から始めの値を引いた差を表す。</p>
+<p><a href="#fig-clock">図6-4</a>で、同じ二回の反射を、車内では縦の往復、地上では二本の斜線として追おう。</p>
+<figure class="relativity-figure" id="fig-clock">
+<svg viewBox="0 0 320 184" role="img" aria-labelledby="title-clock desc-clock">
+<title id="title-clock">車内と地上から記録した光の一往復</title><desc id="desc-clock">左は同じ鏡への帰着、右は横に移動した鏡への帰着である。右の片道の斜辺と底辺にそれぞれ光と列車の速さを掛けた時間が対応する。</desc>
+<text x="12" y="24" text-anchor="start">車内 S′</text>
+<text x="148" y="24" text-anchor="start">地上 S</text>
+<path d="M40 59 L89 59" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M40 125 L89 125" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M60 60 L60 124" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="12" y="100" text-anchor="start">h</text>
+<text x="70" y="100" text-anchor="start">↑↓</text>
+<path d="M144 125 L201 59" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M201 59 L258 125" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M201 59 L201 125" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M144 125 L258 125" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="204" y="104" text-anchor="start">h</text>
+<text x="136" y="72" text-anchor="start">cΔt/2</text>
+<text x="146" y="145" text-anchor="start">vΔt/2</text>
+<text x="16" y="167" text-anchor="start">往復 Δτ = 2h/c</text>
+<text x="201" y="167" text-anchor="start">往復 Δt</text>
+</svg>
+<figcaption>図6-4　車内と地上から記録した光の一往復（模式図）。左は同じ鏡への帰着、右は横に移動した鏡への帰着である。右の片道の斜辺と底辺にそれぞれ光と列車の速さを掛けた時間が対応する。</figcaption>
+</figure>
+<p>車内の光路長は \(2h\) なので \(\Delta\tau=2h/c\)。地上では下の鏡の出発地点と帰着地点にある二つの同期時計で往復時間 \(\Delta t\) を読む。水平移動に垂直な鏡の間隔は両系で等しい（横方向に倍率があれば、運動の向きを反転しても同じ倍率になり、逆変換で元の長さに戻れない）。上下の片道は対称で、それぞれ \(\Delta t/2\) かかる。水平な列車の移動と鉛直な高さが直角を作るので、光の斜めの道のりを三平方の定理で求められる。</p>
+<div class="equation">\[\begin{aligned}(c\Delta t/2)^2&amp;=h^2+(v\Delta t/2)^2,\\
+ c^2\Delta t^2&amp;=4h^2+v^2\Delta t^2,\\
+ (c^2-v^2)\Delta t^2&amp;=c^2\Delta\tau^2,\\
+ \Delta t^2&amp;=\frac{\Delta\tau^2}{1-v^2/c^2}.\end{aligned}\]</div>
+<p>経過時間は正なので正の平方根を取る。地上の経過時間が、移動する時計の読みの何倍かを表す倍率を<strong>ローレンツ因子</strong> \(\gamma\) と呼ぶ。</p>
+<div class="equation">\[\gamma=\frac{1}{\sqrt{1-v^2/c^2}},\qquad \Delta t=\gamma\Delta\tau .\]</div>
+<p>地上の時計で一定の時間が経つ間に、動く時計が刻む時間はその \(1/\gamma\) 倍になる。これが<strong>時間の遅れ</strong>である。同乗する他の理想時計も同じ時間を刻む。もし光時計だけがずれれば、車内の二種類の時計を比べるだけで特別な運動状態を識別できてしまう。</p>
+<p><a href="#fig-gamma">図6-5</a>で、速度を同じ幅だけ増やしたとき、時計の倍率はどの範囲で大きく変わるだろう。</p>
+<figure class="relativity-figure" id="fig-gamma">
+<img src="../assets/figures/field-theory/chapter-06/lorentz-factor.svg" alt="速度とローレンツ因子。横軸は相対速度を光速で割った値、縦軸は時計の倍率で、ともに無次元。静止時は1で、光速に近づくほど急に大きくなる。">
+<figcaption>図6-5　速度とローレンツ因子。横軸は相対速度を光速で割った値、縦軸は時計の倍率で、ともに無次元。静止時は1で、光速に近づくほど急に大きくなる。</figcaption>
+</figure>
+<h3>例題　移動する時計が3秒を刻む間</h3>
+<p>静止時は \(\gamma=1\) で地上でも3秒。\(v=0.6c\) では \(1-0.6^2=0.64\) より \(\gamma=1/0.8=1.25\)、地上で3.75秒。\(v=0.8c\) では \(\gamma=1/0.6=5/3\)、地上で5秒になる。毎秒30 mの列車なら \(v/c\) はおよそ \(10^{-7}\)、平方は \(10^{-14}\) で、日常の時計でこの差に気づくのは難しい。</p>
+<p>この比較には、遠方から光景が目に届くまでの時間は含まれない。各事象のすぐそばで時計を読んでから記録を持ち寄れる。列車側から調べれば、動く地上の時計も遅れる。その場合には「地上の一個の時計」と「車内の二個の同期時計」を比較する。役割を交換すると、比較する時計の組も変わるのだ。</p>
+<h2 id="simultaneity">6.5　同時性の相対性</h2>
+<p>離れた二つの時計を「合わせる」とは、どんな手順だろう。同じ系で静止する時計A、Bを置き、Aから時刻 \(t_1\) に送った光をBですぐ折り返し、Aの時刻 \(t_2\) に受け取る。往復とも同じ距離を同じ光速で進むので、Bでの反射に割り当てる時刻は往復の中点 \(t_1+(t_2-t_1)/2\) である。Bの反射時の記録がこれに一致するよう時計のずれを補正する。これが光による同期である。地上と車内では、それぞれ自分の系に静止した時計をこの方法で合わせる。</p>
+<p><a href="#fig-sync">図6-6</a>で、各コマの光の印が車体の端と重なる位置を探そう。</p>
+<figure class="relativity-figure" id="fig-sync">
+<svg viewBox="0 0 320 265" role="img" aria-labelledby="title-sync desc-sync">
+<title id="title-sync">中央から出た二つの光と列車の両端</title><desc id="desc-sync">各段の枠は列車、丸印は光。上の三コマは車内時刻順、下は地上時刻順（v=c/2）。受け取った光はその端で止める。到着の印を各系の時計で比較する。</desc>
+<text x="10" y="22" text-anchor="start">車内 S′　左右対称に進む</text>
+<text x="10" y="54" text-anchor="start">発射</text>
+<rect x="100" y="41" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
+<circle cx="160" cy="50" r="3" fill="currentColor"/>
+<text x="10" y="86" text-anchor="start">途中</text>
+<rect x="100" y="73" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
+<circle cx="130" cy="82" r="3" fill="currentColor"/>
+<circle cx="190" cy="82" r="3" fill="currentColor"/>
+<text x="10" y="118" text-anchor="start">両端着</text>
+<rect x="100" y="105" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
+<circle cx="100" cy="114" r="3" fill="currentColor"/>
+<circle cx="220" cy="114" r="3" fill="currentColor"/>
+<text x="10" y="188" text-anchor="start">発射</text>
+<rect x="100" y="175" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
+<circle cx="160" cy="184" r="3" fill="currentColor"/>
+<text x="10" y="220" text-anchor="start">後端着</text>
+<rect x="120" y="207" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
+<circle cx="120" cy="216" r="3" fill="currentColor"/>
+<circle cx="200" cy="216" r="3" fill="currentColor"/>
+<text x="10" y="252" text-anchor="start">前端着</text>
+<rect x="160" y="239" width="120" height="18" rx="3" fill="none" stroke="currentColor"/>
+<circle cx="280" cy="248" r="3" fill="currentColor"/>
+<text x="10" y="149" text-anchor="start">地上 S　右へ進む両端を追う</text>
+</svg>
+<figcaption>図6-6　中央から出た二つの光と列車の両端（模式図）。各段の枠は列車、丸印は光。上の三コマは車内時刻順、下は地上時刻順（v=c/2）。受け取った光はその端で止める。到着の印を各系の時計で比較する。</figcaption>
+</figure>
+<p>列車の中央から一度に左右へ光を出す。車内では光が等しい距離を \(c\) で進むので、前後端で同期時計の記録が一致する。地上では発射時に中央から各端までの距離を \(d\) とすると、後端との距離は毎秒 \(c+v\) ずつ縮み、前端との距離は毎秒 \(c-v\) ずつ縮む。これは地上で測った二つの位置の差の変化率で、どちらの光の速さも \(c\) である。</p>
+<div class="equation">\[t_{\rm 後}=\frac{d}{c+v},\qquad t_{\rm 前}=\frac{d}{c-v}.\]</div>
+<p>例えば \(v=c/2\) なら前端到着までの地上時間は後端到着までの3倍だ。後端到着の地点と前端到着の地点に置いた地上時計は、異なる時刻を記録する。同じ二つの到着事象に対して車内時計は同時、地上時計は後端が先と記録する。後から写真を見る人の位置を変えても、これらの記録は変わらない。</p>
+<h2 id="lorentz">6.6　ローレンツ変換の導出</h2>
+<p>ランプの点灯を地上で \((t,x)\) と記録したとき、車内のどの時計が何時を指したのか。二つの原理と、すでに求めた時計の倍率を使って、記録を翻訳する式を作ろう。</p>
+<h3>原点と一様性が決める形</h3>
+<p>6.2節と同じ平行な軸を使い、原点が重なる事象を両系の時刻ゼロとする。どこでいつ実験を始めても、同じ時間差・位置差には同じ換算を使えると仮定する（空間と時間の一様性）。同じ変位を二度つなげば、換算した変位も二倍になる。さらに座標を連続的に変えれば測定値も連続的に変わると仮定すると、変位の足し算と定数倍を保つ<strong>線形変換</strong>になる。共通の原点を選んだので定数のずれもない。</p>
+<p>未知の比例係数を \(A,B,D,F\) と書く。これらは系の速度には依存しうるが、事象の場所や時刻には依存しない。進行方向の位置と時刻について最も一般の一次式は</p>
+<div class="equation">\[x'=Ax+Bt,\qquad t'=Dt+Fx .\]</div>
+<p>列車原点の記録に限れば、常に \(x'=0\)、地上では \(x=vt\)。第一式は \(0=(Av+B)t\) だから、あらゆる \(t\) について成り立つには \(B=-Av\)。したがって \(x'=A(x-vt)\) まで形が決まる。</p>
+<h3>左右の光が決める二つの係数</h3>
+<p>共通原点から右向きに出した光には \(x=ct\) と \(x'=ct'\) が同時に成り立つ。代入し、発射後の \(t\) で割る。左向きの光には両辺で符号を反転する。</p>
+<div class="equation">\[\begin{aligned}A(c-v)t &amp;=c(Dt+Fct),\\
+ A(c-v)&amp;=cD+c^2F,\qquad (\mathrm R)\\
+ A(-c-v)t &amp;=-c(Dt-Fct),\\
+ A(c+v)&amp;=cD-c^2F.\qquad (\mathrm L)\end{aligned}\]</div>
+<p>二式を加えれば位置の係数 \(F\) が消える。上から下を引けば \(D\) が消える。</p>
+<div class="equation">\[\begin{aligned}(\mathrm R)+(\mathrm L):\quad 2Ac&amp;=2cD,\\
+ D&amp;=A,\\
+ (\mathrm R)-(\mathrm L):\quad -2Av&amp;=2c^2F,\\
+ F&amp;=-Av/c^2.\end{aligned}\]</div>
+<p>よって時間の式は \(t'=A(t-vx/c^2)\) となる。光の軌跡だけを合わせても、位置と時刻に共通に掛かる倍率 \(A\) はまだ決まらない。</p>
+<h3>列車原点の時計が決める倍率</h3>
+<p>原点で始動した車載時計を再び読む。車内での位置は常に \(x'=0\) だから、この時計の経過時間は \(t'\) そのものだ。地上では \(x=vt\)、光時計の結果より \(t'=t/\gamma\)。時間の式に代入すると、</p>
+<div class="equation">\[\begin{aligned}t/\gamma&amp;=A(t-v^2t/c^2),\\
+ A&amp;=\frac{1}{\gamma(1-v^2/c^2)}\\
+ &amp;=\frac{1}{\gamma(1/\gamma^2)}=\gamma.\end{aligned}\]</div>
+<p>こうして得た<strong>ローレンツ変換</strong>は、同じ事象につけた二通りの座標を結ぶ。運動に垂直な位置 \(y,z\) は変化しない。</p>
+<div class="equation">\[\begin{aligned}x'&amp;=\gamma(x-vt),\\
+ t'&amp;=\gamma(t-vx/c^2),\\
+ y'&amp;=y,\qquad z'=z.\end{aligned}\]</div>
+<p>とりわけ \(t'\) の中の \(x\) に注目しよう。地上で同時（\(\Delta t=0\)）でも、\(\Delta t'=-\gamma v\Delta x/c^2\) である。右方ほど車内の時計が点灯に割り当てる時刻は早い。これが同時性の相対性を表す項だ。</p>
+<h3>四つの検算</h3>
+<p>静止系どうしなら \(v=0,\ \gamma=1\) なので全成分が一致する。低速なら \(\gamma\simeq1\)。さらに対象の位置・時刻で \(vx/c^2\) が必要な時間精度に比べ無視できるとき、\(x'\simeq x-vt,\ t'\simeq t\) を回復する。</p>
+<p>右向きの光 \(x=ct\) なら \(x'=\gamma(c-v)t\)、\(ct'=\gamma(c-v)t\)。左向きの光 \(x=-ct\) なら \(x'=-\gamma(c+v)t\)、\(ct'=\gamma(c+v)t\)。どちらも速さは \(c\) だ。</p>
+<p>逆に車内から見た地上の速度は \(-v\) で、\(\gamma\) は同じである。実際、変換後の二式の和を組み替えると、</p>
+<div class="equation">\[\begin{aligned}x'+vt'&amp;=\gamma(x-vt+vt-v^2x/c^2)=x/\gamma,\\
+ t'+vx'/c^2&amp;=\gamma(t-vx/c^2+vx/c^2-v^2t/c^2)=t/\gamma.\end{aligned}\]</div>
+<p>両辺に \(\gamma\) を掛ければ、逆変換は順変換でプライムを入れ替え、\(v\) の符号を反転したものになる。</p>
+<h3>例題　点灯を記録したのはどの時計か</h3>
+<p>\(v=0.6c\) とし、地上で \(ct=5\,\mathrm m,\ x=3\,\mathrm m\) の点灯を考える。\(ct\) は光が時間 \(t\) に進める長さである。位置は \(x'=1.25(3-0.6\times5)\,\mathrm m=0\)。時刻は \(ct'=1.25(5-0.6\times3)\,\mathrm m=4\,\mathrm m\)、つまり \(t'=4\,\mathrm m/c\)。車内原点の時計で読めるので、地上時間との比 \(5/4\) は光時計の倍率に一致する。</p>
+<h2 id="length">6.7　長さの収縮</h2>
+<p>棒の後端を朝、前端を昼に測ったら、その間に棒が移動した分も差に入る。動く棒の長さを得るには、測定する系で<strong>同じ時刻</strong>に両端の位置を記録する。棒を列車に固定し、車内での長さ（固有長）を \(L_0\)、地上での長さを \(L\) とする。</p>
+<p><a href="#fig-rod">図6-7</a>で、二つの端を読む目盛りと、その読みを採用する時刻に注目しよう。</p>
+<figure class="relativity-figure" id="fig-rod">
+<svg viewBox="0 0 320 159" role="img" aria-labelledby="title-rod desc-rod">
+<title id="title-rod">静止する棒と通過する棒の測り方</title><desc id="desc-rod">上は棒に固定した物差し、下は地上の物差し。下の二つの印は同じ地上時刻の記録で、その差が通過中の棒の長さになる。</desc>
+<text x="10" y="23" text-anchor="start">車内　両端は固定</text>
+<rect x="39" y="36" width="200" height="10" rx="3" fill="none" stroke="currentColor"/>
+<circle cx="39" cy="46" r="3" fill="currentColor"/>
+<circle cx="239" cy="46" r="3" fill="currentColor"/>
+<text x="31" y="70" text-anchor="start">0</text>
+<text x="219" y="70" text-anchor="start">10 m</text>
+<text x="10" y="98" text-anchor="start">地上　同じ t に両端を記録</text>
+<rect x="59" y="111" width="160" height="10" rx="3" fill="none" stroke="currentColor"/>
+<circle cx="59" cy="121" r="3" fill="currentColor"/>
+<circle cx="219" cy="121" r="3" fill="currentColor"/>
+<text x="53" y="146" text-anchor="start">1 m</text>
+<text x="208" y="146" text-anchor="start">9 m</text>
+</svg>
+<figcaption>図6-7　静止する棒と通過する棒の測り方（模式図）。上は棒に固定した物差し、下は地上の物差し。下の二つの印は同じ地上時刻の記録で、その差が通過中の棒の長さになる。</figcaption>
+</figure>
+<p>地上で同時に選んだ後端と前端の事象について、前端から後端の座標を引く。\(\Delta t=0\)、\(\Delta x=L\) である。車内ではこれらの事象の時刻が異なっても、棒が静止していて端の座標が変わらないため \(\Delta x'=L_0\) である。位置の変換から</p>
+<div class="equation">\[\begin{aligned}L_0=\Delta x'&amp;=\gamma(\Delta x-v\Delta t)\\
+ &amp;=\gamma L,\\
+ L&amp;=L_0/\gamma.\end{aligned}\]</div>
+<p>例えば長さ10 mの棒が \(0.6c\) で通過すると、地上の同時記録では \(10/1.25=8\) mを占める。棒を変形させる力は必要ない。各系が長さを測るために選ぶ二つの端の事象が異なる。垂直方向にはこの収縮は起こらない。</p>
+<h2 id="worldlines">6.8　時空図と光円錐</h2>
+<p>何時にどこを通ったかを、一枚の図に残したい。横軸に \(x\)、縦軸に \(ct\) を取ると、両軸の単位をメートルにそろえられる。両軸の目盛りを同じ長さに描けば、光が1 m進む間に縦にも1 m進むので、その線は45度に傾く。</p>
+<p><a href="#fig-lines">図6-8</a>で、原点で同時に出発した三つの物体を、同じ高さで読み比べよう。</p>
+<figure class="relativity-figure" id="fig-lines">
+<svg viewBox="0 0 320 198" role="img" aria-labelledby="title-lines desc-lines">
+<title id="title-lines">原点を通る三本の世界線</title><desc id="desc-lines">原点から上へ時刻を進め、同じ高さで各線の位置を比べる。静止なら横の変位はゼロ、速度 c/2 なら光の半分である。</desc>
+<path d="M30 166 L270 166" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="274" y="171" text-anchor="start">x</text>
+<path d="M61 175 L61 24" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="47" y="18" text-anchor="start">ct</text>
+<path d="M61 166 L126 36" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M61 166 L191 36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="61" cy="166" r="3" fill="currentColor"/>
+<text x="47" y="189" text-anchor="start">O</text>
+<text x="11" y="85" text-anchor="start">静止</text>
+<text x="100" y="28" text-anchor="start">u = c/2</text>
+<text x="191" y="39" text-anchor="start">光  u = c</text>
+<path d="M63 99 L131 99" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+</svg>
+<figcaption>図6-8　原点を通る三本の世界線（模式図）。原点から上へ時刻を進め、同じ高さで各線の位置を比べる。静止なら横の変位はゼロ、速度 c/2 なら光の半分である。</figcaption>
+</figure>
+<p>図の一点は一事象で、物体の記録を時刻順につないだ線を<strong>世界線</strong>という。机の上に置いた球の空間内の軌跡は一点だが、時空図では縦に伸びる直線になる。横の変化を縦の変化で割った値が \(\Delta x/(c\Delta t)=u/c\)。したがって同じ高さまで進んだとき、速い物体ほど横へ大きくずれる。</p>
+<p><a href="#fig-cone">図6-9</a>で、原点で発した信号が点Pまでに進むべき距離を、光の進める距離と比べよう。</p>
+<figure class="relativity-figure" id="fig-cone">
+<svg viewBox="0 0 320 259" role="img" aria-labelledby="title-cone desc-cone">
+<title id="title-cone">原点を頂点に持つ光円錐の断面</title><desc id="desc-cone">斜線は左右へ走る光。上の二本の間は原点から届く未来、下の二本の間は原点へ届く過去。右の点Pはそのどちらにも入らない。</desc>
+<path d="M15 130 L299 130" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="302" y="134" text-anchor="start">x</text>
+<path d="M151 241 L151 17" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="157" y="20" text-anchor="start">ct</text>
+<path d="M49 232 L253 28" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M49 28 L253 232" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="81" y="54" text-anchor="start">未来</text>
+<text x="81" y="218" text-anchor="start">過去</text>
+<circle cx="151" cy="130" r="3" fill="currentColor"/>
+<text x="133" y="147" text-anchor="start">O</text>
+<circle cx="248" cy="105" r="3" fill="currentColor"/>
+<text x="255" y="111" text-anchor="start">P</text>
+<text x="207" y="170" text-anchor="start">円錐の外</text>
+</svg>
+<figcaption>図6-9　原点を頂点に持つ光円錐の断面（模式図）。斜線は左右へ走る光。上の二本の間は原点から届く未来、下の二本の間は原点へ届く過去。右の点Pはそのどちらにも入らない。</figcaption>
+</figure>
+<p>原点から出した光が時刻 \(t\) に届く範囲の境界は、三次元空間では半径 \(ct\) の球面である。各時刻の境界を重ねたものを<strong>未来光円錐</strong>と呼ぶ。過去にさかのぼり、原点に到達できた光について描いた境界が<strong>過去光円錐</strong>である。図は空間を一方向に限った断面である。原点から光速以下で信号を送れるのは未来側の境界と内部だけだ。外側の点までには光でも間に合わない。どの場所の操作が別の場所の測定に影響できるかという制約を、場の理論も守る必要がある。</p>
+<h2 id="interval">6.9　時空間隔とローレンツ不変性</h2>
+<p>紙の上で矢印の向きと長さを固定し、方眼だけを回す。矢印の先がどの目盛りに当たるかは変わるが、物差しで測った長さは同じだ。まずこの身近な不変量を成分から作ろう。</p>
+<p><a href="#fig-rotation">図6-10</a>で、破線の軸に沿った矢印の成分を読み取ってみよう。</p>
+<figure class="relativity-figure" id="fig-rotation">
+<svg viewBox="0 0 320 209" role="img" aria-labelledby="title-rotation desc-rotation">
+<title id="title-rotation">同じ矢印を二組の軸で測る</title><desc id="desc-rotation">実線の軸で成分 (3,4) の矢印に、破線の横軸を合わせると成分は (5,0)。どちらの物差しでも矢印の長さは5である。</desc>
+<path d="M77 163 L257 163" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="260" y="167" text-anchor="start">a</text>
+<path d="M77 181 L77 23" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="67" y="19" text-anchor="start">b</text>
+<path d="M77 163 L178 28" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="181" y="28" text-anchor="start">a′</text>
+<path d="M77 163 L18 119" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="10" y="112" text-anchor="start">b′</text>
+<path d="M77 163 L149 67" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="149" cy="67" r="3" fill="currentColor"/>
+<path d="M149 67 L149 163" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M77 67 L149 67" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="150" y="61" text-anchor="start">先端 (3, 4)</text>
+<text x="98" y="123" text-anchor="start">5</text>
+<text x="106" y="184" text-anchor="start">3</text>
+<text x="59" y="117" text-anchor="start">4</text>
+</svg>
+<figcaption>図6-10　同じ矢印を二組の軸で測る（模式図）。実線の軸で成分 (3,4) の矢印に、破線の横軸を合わせると成分は (5,0)。どちらの物差しでも矢印の長さは5である。</figcaption>
+</figure>
+<p>元の成分を \((a,b)\)、軸を角度 \(\theta\) だけ回したときの成分を \((a',b')\) とする。新しい横軸の方向は \((\cos\theta,\sin\theta)\)、縦軸の方向は \((-\sin\theta,\cos\theta)\)。矢印を各方向に投影した値が新しい成分である。\(C=\cos\theta,\ H=\sin\theta\) と短く書くと、</p>
+<div class="equation">\[\begin{aligned}a'&amp;=aC+bH,\quad b'=-aH+bC,\\
+ a'^2+b'^2&amp;=a^2C^2+2abCH+b^2H^2\\
+ &amp;\quad+a^2H^2-2abHC+b^2C^2\\
+ &amp;=(a^2+b^2)(C^2+H^2)=a^2+b^2.\end{aligned}\]</div>
+<p>時空でも、座標の読みが変わっても同じ値を返す組み合わせはあるだろうか。手がかりは光である。光で結ばれた二事象では時間を長さに直した \(c\Delta t\) と空間距離が等しい。この二つの二乗の<strong>差</strong>なら、光に対してどの系でもゼロになる。光以外でも同じ値が残るかを調べよう。</p>
+<p>計算中だけ \(T=c\Delta t,\ X=\Delta x,\ \beta=v/c\) と略す。変換は \(T'=\gamma(T-\beta X),\ X'=\gamma(X-\beta T)\)。平方を別々に開くと、</p>
+<div class="equation">\[\begin{aligned}T'^2&amp;=\gamma^2(T^2-2\beta TX+\beta^2X^2),\\
+ X'^2&amp;=\gamma^2(X^2-2\beta XT+\beta^2T^2),\\
+ T'^2-X'^2&amp;=\gamma^2[(1-\beta^2)T^2-(1-\beta^2)X^2]\\
+ &amp;=\gamma^2(1-\beta^2)(T^2-X^2)\\
+ &amp;=T^2-X^2.\end{aligned}\]</div>
+<p>混合項が消え、時間と空間に残る倍率も打ち消し合った。\(y,z\) 方向は変換で変化しないので、全方向を含む<strong>時空間隔の二乗</strong>を次で表す。</p>
+<div class="equation">\[\Delta s^2=c^2(\Delta t)^2-(\Delta x)^2-(\Delta y)^2-(\Delta z)^2 .\]</div>
+<p>\(\Delta s^2\) は二事象の組に付ける符号付きの量で、単位は面積である。普通の距離の二乗と違い、異なる二点でもゼロになり、負にもなる。時間と空間の相対的な負号が光円錐を表す。本書は時間を正、空間を負とする規約を使う。全体の符号を逆にする本もあるが、光で結べる事象や因果関係の判定は同じになる。</p>
+<p><a href="#fig-invariant">図6-11</a>で、6.6節の点灯と原点の組を、二組の時間差・位置差から照合しよう。</p>
+<figure class="relativity-figure" id="fig-invariant">
+<svg viewBox="0 0 320 174" role="img" aria-labelledby="title-invariant desc-invariant">
+<title id="title-invariant">同じ二事象の座標差</title><desc id="desc-invariant">どちらの小図も縦は時間差に光速を掛けた長さ、横は位置差。地上で (5,3) m の変位は車内で (4,0) m。各図で縦の二乗から横の二乗を引く。</desc>
+<text x="13" y="20" text-anchor="start">地上 S</text>
+<text x="178" y="20" text-anchor="start">車内 S′</text>
+<path d="M28 133 L134 133" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M28 133 L28 36" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M183 133 L289 133" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M183 133 L183 36" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M28 133 L76 53" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M76 53 L76 133" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="76" cy="53" r="3" fill="currentColor"/>
+<circle cx="183" cy="69" r="3" fill="currentColor"/>
+<text x="79" y="59" text-anchor="start">(5, 3)</text>
+<text x="190" y="74" text-anchor="start">(4, 0)</text>
+<text x="34" y="43" text-anchor="start">ct</text>
+<text x="189" y="43" text-anchor="start">ct′</text>
+<text x="132" y="148" text-anchor="start">x</text>
+<text x="284" y="148" text-anchor="start">x′</text>
+<text x="8" y="167" text-anchor="start">25 − 9 = 16</text>
+<text x="169" y="167" text-anchor="start">16 − 0 = 16</text>
+</svg>
+<figcaption>図6-11　同じ二事象の座標差（模式図）。どちらの小図も縦は時間差に光速を掛けた長さ、横は位置差。地上で (5,3) m の変位は車内で (4,0) m。各図で縦の二乗から横の二乗を引く。</figcaption>
+</figure>
+<h3>例題　原点からの隔たりを分類する</h3>
+<p>\(c\Delta t=5\,\mathrm m\) とし、横方向だけを変える。\(\Delta x=3\,\mathrm m\) なら \(25-9=16\,\mathrm{m^2}>0\) で<strong>時間的</strong>。光より遅い物体がこの二点を通れる。6.6節の車内系では \(4^2-0^2=16\) と一致する。\(\Delta x=5\,\mathrm m\) ならゼロで<strong>光的</strong>、ちょうど光が届く。\(\Delta x=6\,\mathrm m\) なら \(-11\,\mathrm{m^2}\) で<strong>空間的</strong>、信号は届かない。符号が保存されるため、分類は観測者によらない。この間隔を幾何学の基準とする平坦な時空を<strong>ミンコフスキー時空</strong>と呼ぶ。</p>
+<h2 id="proper-time">6.10　固有時とは何か</h2>
+<p>腕時計を持って駅を出発し、別の駅に到着する。出発駅と到着駅の同期時計の読みの差は地上の<strong>座標時</strong>の差である。腕時計が道中で刻んだ時間は、その時計の<strong>固有時</strong>である。一方は座標系に並べた時計で事象に時刻を付け、他方は時間的な世界線に沿って実際に経過した時間を足す。</p>
+<p><a href="#fig-wrist">図6-12</a>で、地上の二つの時計と、移動する一つの時計の読みをたどろう。</p>
+<figure class="relativity-figure" id="fig-wrist">
+<svg viewBox="0 0 320 147" role="img" aria-labelledby="title-wrist desc-wrist">
+<title id="title-wrist">駅の時計と旅をする時計</title><desc id="desc-wrist">地上時計の読みは出発駅と到着駅で取得する。腕時計は出発から到着まで同じ粒子に沿って進む。速度は 0.6c。</desc>
+<text x="12" y="24" text-anchor="start">地上の同期時計</text>
+<text x="23" y="53" text-anchor="start">駅 A　0 秒</text>
+<text x="180" y="53" text-anchor="start">駅 B　5 秒</text>
+<path d="M35 67 L241 67" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="35" cy="67" r="3" fill="currentColor"/>
+<circle cx="241" cy="67" r="3" fill="currentColor"/>
+<text x="78" y="96" text-anchor="start">腕時計とともに移動 →</text>
+<text x="26" y="124" text-anchor="start">0 秒</text>
+<text x="218" y="124" text-anchor="start">4 秒</text>
+</svg>
+<figcaption>図6-12　駅の時計と旅をする時計（模式図）。地上時計の読みは出発駅と到着駅で取得する。腕時計は出発から到着まで同じ粒子に沿って進む。速度は 0.6c。</figcaption>
+</figure>
+<p>ごく短い区間で腕時計と同じ速度で走る慣性系を選ぶ。その瞬間、時計の空間変位は一次までゼロであり、微小な間隔は \(ds^2=c^2d\tau^2\) となる。同じ微小間隔を地上で書く。粒子の三次元速度を \(\mathbf u=d\mathbf x/dt\)、その大きさを \(u\) とする。</p>
+<div class="equation">\[\begin{aligned}c^2d\tau^2&amp;=c^2dt^2-|d\mathbf x|^2\\
+ &amp;=(c^2-u^2)dt^2,\\
+ d\tau&amp;=dt\sqrt{1-u^2/c^2}.\end{aligned}\]</div>
+<p>時間は未来向きに測るので正の根を選んだ。速さが変わるなら、時刻 \(t_a\) から \(t_b\) までの各小区間の時計の読みを足し合わせる。</p>
+<div class="equation">\[\Delta\tau=\int_{t_a}^{t_b}\sqrt{1-u(t)^2/c^2}\,dt .\]</div>
+<p>等速直線運動なら被積分関数は一定で、\(\Delta\tau=\Delta t/\gamma_u\)。ここで \(\gamma_u\) は、列車の速度の代わりに粒子の速さ \(u\) を使って計算したローレンツ因子である。この場合だけ一直線の両端の間隔から \(c^2(\Delta\tau)^2=\Delta s^2\) と読める。曲がった世界線には経路に沿った積分を使う。</p>
+<h3>例題　途中で向きを変える時計</h3>
+<p>地上で各5秒ずつ、往路も復路も速さ \(0.6c\) で走り、出発駅に戻るとする。折り返し時間を無視した極限では、腕時計は \(5\sqrt{1-0.6^2}=4\) 秒を二度刻み、計8秒。駅に置いた時計は10秒を刻む。同じ出発事象と再会事象の間でも、たどった世界線で固有時は変わる。光的な経路では \(ds^2=0\)。光を静止させる慣性系は存在せず、光子が携える時計を考える必要はない。</p>
+<h2 id="vectors">6.11　四元ベクトル</h2>
+<p>机上の矢印を別の方角から記述すると、東向き成分と北向き成分は変わる。それでも矢印の両端は同じ二点だ。三次元ベクトルはこのような向きと大きさを持つ対象で、成分は選んだ軸に依存する。成分を列に並べれば、軸の変更を一つの行列で書けた（<a href="chapter-02.html#space">第2章のベクトル空間</a>）。</p>
+<p>時空では系を替えると位置の式に時刻が、時刻の式に位置が入る。一つの事象を指定する四つの座標を、時間を先頭に \(x^\mu=(ct,x,y,z)\) とまとめる。右肩のギリシャ文字 \(\mu\) は0から3までの成分番号である。共通原点からの変位としてこれらを縦に並べると、先の変換は次の掛け算になる。</p>
+<div class="equation">\[\begin{pmatrix}ct'\\
+x'\\
+y'\\
+z'\end{pmatrix}=\underbrace{\begin{pmatrix}\gamma&amp;-\gamma\beta&amp;0&amp;0\\
+-\gamma\beta&amp;\gamma&amp;0&amp;0\\
+0&amp;0&amp;1&amp;0\\
+0&amp;0&amp;0&amp;1\end{pmatrix}}_{\Lambda}\begin{pmatrix}ct\\
+x\\
+y\\
+z\end{pmatrix}.\]</div>
+<p>変換行列を \(\Lambda\)（ラムダ）と書いた。第1行は \(ct'=\gamma ct-\gamma\beta x\)。\(c\) で割ると6.6節の時刻の式になる。第2行は \(x'=-\gamma\beta ct+\gamma x=\gamma(x-vt)\)、残る行は \(y,z\) をそのまま返す。行列は同じ物理を四行で整理する道具だ。</p>
+<p>四元座標の差と同じ規則で、どの慣性系への変更でも変換される量を<strong>四元ベクトル</strong>という。例えば二事象間の変位は、変換した終点から変換した始点を引けば \(\Lambda\) がくくれるので条件を満たす。一方、温度を四地点で測って並べただけではこの変換則は導かれない。成分数だけからは判定できない。</p>
+<h2 id="metric">6.12　計量テンソルと添字の記法</h2>
+<h3>二本の矢印から一つの数を作る</h3>
+<p>力を進行方向に投影して仕事を求めるとき、三次元ベクトルの内積を使う。直交座標で二本の矢印を \(\mathbf a,\mathbf b\) とし、それぞれの成分を \(a_x,b_x\) などと書けば、内積は \(a_xb_x+a_yb_y+a_zb_z\)。行列で同じ計算をするには、最初の列を転置して行にし、間に単位行列を置く。</p>
+<div class="equation">\[\mathbf a^{\mathsf T}\begin{pmatrix}1&amp;0&amp;0\\
+0&amp;1&amp;0\\
+0&amp;0&amp;1\end{pmatrix}\mathbf b=\mathbf a\cdot\mathbf b .\]</div>
+<p>中央の行列の各要素が、どの成分の組をどの重みで足すかを指定する。時空でも二つの四元ベクトル \(A,B\) に対し、一つの数を作りたい。両方を同じ変位に取ったとき、既知の時空間隔を返すように空間の積に負号を付ける。</p>
+<div class="equation">\[A\cdot B=A^0B^0-A^1B^1-A^2B^2-A^3B^3 .\]</div>
+<p>これはローレンツ不変である。実際、\((A+B)\cdot(A+B)\) を開いて \(A\cdot A\) と \(B\cdot B\) を引くと \(2A\cdot B\) が残る。左側で使った三つの二乗はすべて6.9節と同じ変換で不変だから、その差も不変だ。</p>
+<h3>計量は内積を指定する</h3>
+<p>時空の内積の係数をまとめたものが<strong>計量テンソル</strong>である。ここでのテンソルとは、軸を替えても同じ幾何学的な操作を表せる量である。現在の座標でその成分を表す行列を \(\eta\)（イータ）、その第 \(\mu\) 行、第 \(\nu\) 列を \(\eta_{\mu\nu}\) と書く。</p>
+<div class="equation">\[\eta=\begin{pmatrix}1&amp;0&amp;0&amp;0\\
+0&amp;-1&amp;0&amp;0\\
+0&amp;0&amp;-1&amp;0\\
+0&amp;0&amp;0&amp;-1\end{pmatrix},\qquad A\cdot B=A^{\mathsf T}\eta B .\]</div>
+<p>例えば二事象の変位を二度入力すれば、異なる成分の組は係数ゼロで消え、対角の符号だけが残る。</p>
+<div class="equation">\[\Delta s^2=\sum_{\mu=0}^3\sum_{\nu=0}^3\eta_{\mu\nu}\Delta x^\mu\Delta x^\nu .\]</div>
+<h3>ベクトルと、ベクトルを数に変える規則</h3>
+<p>\(A\) を固定し、別のベクトル \(B\) を入力するたびに \(A\cdot B\) を返す規則を考える。入力の和には出力の和を、定数倍には同じ定数倍を返す。このようにベクトルを一つの数に写す線形な規則を<strong>双対ベクトル</strong>という。内積を使えば、各ベクトルにこの規則を対応させられる。</p>
+<p>入力 \(B\) の各成分に掛ける係数を取り出したい。上付きの \(A^\nu\) を<strong>反変成分</strong>、対応する規則の係数を下付きの \(A_\mu\) と書いて<strong>共変成分</strong>と呼ぶ。右肩の番号はべき乗ではない。例えば \(A^2\) は第2空間軸の成分で、その平方は \((A^2)^2\) と書く。</p>
+<div class="equation">\[A_\mu=\sum_{\nu=0}^3\eta_{\mu\nu}A^\nu,\qquad A\cdot B=\sum_{\mu=0}^3 A_\mu B^\mu .\]</div>
+<p>左の操作が<strong>添字を下げる</strong>ことである。ベクトルが \(B'=\Lambda B\) と変換されるとき、数を返す規則の行は右から \(\Lambda^{-1}\) を掛けて変換される。そうすれば行と列の積で逆行列と元の行列が消え、同じ数が出る。添字の位置はこの役割の違いを記録する。元に戻す<strong>添字を上げる</strong>操作には逆行列の成分 \(\eta^{\mu\nu}\) を使う。</p>
+<div class="equation">\[A^\mu=\sum_{\nu=0}^3\eta^{\mu\nu}A_\nu .\]</div>
+<p>本書の直交慣性座標では計量を二度掛けると単位行列になる。したがって逆行列も同じ対角成分を持つ。空間成分の符号が変わるのは、この座標で計量を適用した結果である。</p>
+<h3>総和記号を省く手順</h3>
+<p>これから内積を何度も書くので、一つの項で同じ添字が上と下に一度ずつ現れたらその範囲で和を取る、と約束する。これが<strong>アインシュタインの縮約記法</strong>である。</p>
+<div class="equation">\[\begin{aligned}\sum_{\nu=0}^3\eta_{\mu\nu}A^\nu&amp;\longrightarrow\eta_{\mu\nu}A^\nu=A_\mu,\\
+ \sum_{\mu=0}^3 A_\mu B^\mu&amp;\longrightarrow A_\mu B^\mu=A\cdot B.\end{aligned}\]</div>
+<p>第1行では \(\nu\) が和を取る<strong>ダミー添字</strong>で、未使用の別名に替えても値は同じ。\(\mu\) は成分を指定する<strong>自由添字</strong>で、等号の両辺に同じ位置で残る。第2行は自由添字がゼロなので結果は一つの数である。本書で時空のギリシャ添字は0〜3、空間だけを指す \(i,j\) は1〜3を走る。</p>
+<h3>例題　内積の入力と出力を追う</h3>
+<p>上付き成分が順に \(A=(5,3,0,0),\ B=(2,1,0,0)\) であるとする。例えば \(A_1=\eta_{10}5+\eta_{11}3=-3\)。全体を下げると \((5,-3,0,0)\)、上げ直せば \(A^1=(-1)(-3)=3\)。この規則に \(B\) を入力すると \(A_\mu B^\mu=5\times2+(-3)\times1=7\)。入力を \(A\) 自身に替えると \(25-9=16\) で、間隔の計算と同じ符号を再現する。</p>
+<h3>なぜ座標による微分の添字は下にあるのか</h3>
+<p>時空の各点に一つの数 \(f\) を割り当てる。微小変位を与えて \(f\) の変化量を知りたいなら、各方向の変化率にその方向の変位を掛けて足せばよい。この規則も変位を一つの数に写す。そこで \(\partial_\mu=\partial/\partial x^\mu\) と書く。\(x^0=ct\) だから \(\partial_0=(1/c)\partial/\partial t\) である。</p>
+<p>同じ事象で同じ値を持つ関数を新しい座標で \(f'(x')=f(x)\) と書こう。一つの新座標を変えると複数の旧座標が変わるため、微分の連鎖律は</p>
+<div class="equation">\[\frac{\partial f'}{\partial x'^\mu}=\sum_{\nu=0}^3\frac{\partial x^\nu}{\partial x'^\mu}\frac{\partial f}{\partial x^\nu}.\]</div>
+<p>右辺の係数は<strong>新座標から旧座標へ</strong>戻す変換の係数である。これが下付き添字の変換性だ。したがって \(df=(\partial_\mu f)\,dx^\mu\) では系を替えても同じ変化量が得られる。</p>
+<h2 id="velocity">6.13　四元速度</h2>
+<p>通常の速度 \(\mathbf u\) は座標時1秒当たりの位置の変化である。四元座標をそのまま \(t\) で微分したらどうか。分子の変位は四元ベクトルだが、分母も \(dt'=\gamma(dt-v\,dx/c^2)\) に変わる。変換後には分子への行列のほかに分母の倍率まで入る。例えば \(d(ct)/dt\) はどの系でも常に \(c\) であり、四元変位の時間成分のようには混ざらない。</p>
+<p>同じ区間に沿う時計の読み \(d\tau\) はどの系で計算しても等しい。時間的な世界線を進む粒子の運動を四元ベクトルにするため、これを分母に選ぶ。\(dt/d\tau=\gamma_u\) を使い、<strong>四元速度</strong> \(U^\mu\) の各成分を求めると、</p>
+<div class="equation">\[\begin{aligned}U^0=\frac{d(ct)}{d\tau}&amp;=c\frac{dt}{d\tau}=\gamma_u c,\\
+ U^i=\frac{dx^i}{d\tau}&amp;=\frac{dx^i}{dt}\frac{dt}{d\tau}=\gamma_u u^i,\\
+ U^\mu&amp;=(\gamma_u c,\gamma_u\mathbf u).\end{aligned}\]</div>
+<p>空間成分は腕時計の1秒当たりの座標変位だ。その大きさは普通の速さ \(u\) と異なる。自己内積を取ると、</p>
+<div class="equation">\[\begin{aligned}U_\mu U^\mu&amp;=\gamma_u^2(c^2-u^2)\\
+ &amp;=c^2\frac{1-u^2/c^2}{1-u^2/c^2}=c^2.\end{aligned}\]</div>
+<h3>例題　速度が変わると何が一定か</h3>
+<p>右へ \(u=0.6c\) の粒子なら \(U^0=1.25c,\ U^1=0.75c\)。自己内積は \((1.25^2-0.75^2)c^2=c^2\)。静止時には \((c,0,0,0)\) でやはり \(c^2\)。三次元速度の大きさが系によって変わっても、四元速度のこの組み合わせは一定である。光的な世界線では分母がゼロとなり、この構成は使えない。</p>
+<h2 id="momentum">6.14　四元運動量と相対論的エネルギー</h2>
+<p>ニュートン力学で一個の粒子の運動量は \(\mathbf p=m\mathbf u\) だった。ここで \(m\) は粒子に固有の質量で、系を替えても等しい。速く動く粒子にも使え、異なる系の衝突記録を互いに変換できる量を作りたい。質量を四元速度に掛ければその変換性を保ち、空間成分は低速で元の運動量に戻る。この組を質量のある粒子の<strong>四元運動量</strong>とする。</p>
+<div class="equation">\[p^\mu=mU^\mu=(\gamma_u mc,\mathbf p),\qquad \mathbf p=\gamma_u m\mathbf u .\]</div>
+<p>\(u/c\) が小さいと \(\gamma_u\to1\) なので空間成分は \(m\mathbf u\) に近づく。では時間成分は何を測るのか。\(c\) 倍した候補 \(\gamma_u mc^2\) が、粒子にした仕事の分だけ増えるかを調べよう。</p>
+<h3>仕事によって増える量を追う</h3>
+<p>質量が一定の粒子に働く力を運動量の変化率 \(\mathbf F=d\mathbf p/dt\) で表す。力が微小変位 \(d\mathbf x\) の間にする仕事は \(dW=\mathbf F\cdot d\mathbf x\)。したがって \(dW=\mathbf u\cdot d\mathbf p\) である。速さが変わるときの \(\gamma_u\) の変化を連鎖律で求める。\(d(u^2)=2\mathbf u\cdot d\mathbf u\) は成分の二乗を一つずつ微分した式だ。</p>
+<div class="equation">\[\begin{aligned}d\gamma_u&amp;=-\tfrac12(1-u^2/c^2)^{-3/2}\,d(1-u^2/c^2)\\
+ &amp;=\gamma_u^3\,\mathbf u\cdot d\mathbf u/c^2.\end{aligned}\]</div>
+<p>次に \(\mathbf p=m\gamma_u\mathbf u\) の積を微分し、今得た関係を使う。</p>
+<div class="equation">\[\begin{aligned}d\mathbf p&amp;=m\gamma_u\,d\mathbf u+m\mathbf u\,d\gamma_u,\\
+ dW&amp;=m\gamma_u\,\mathbf u\cdot d\mathbf u+mu^2d\gamma_u\\
+ &amp;=m(c^2/\gamma_u^2+u^2)d\gamma_u\\
+ &amp;=m[(c^2-u^2)+u^2]d\gamma_u\\
+ &amp;=d(\gamma_u mc^2).\end{aligned}\]</div>
+<p>これで時間成分の \(c\) 倍が仕事と同じだけ増えると分かった。仕事で測れるのはエネルギーの差である。静止から加速したときの運動エネルギーは \(K=(\gamma_u-1)mc^2\)。さらに運動量と組になって四元ベクトルとして変換される全エネルギーを選ぶと、\(E=cp^0=\gamma_u mc^2\) となる。時間成分だけに任意の定数を足すと、系を替えたとき空間成分にもその定数が混ざり、先に決めた運動量との対応が崩れる。静止していても \(E=mc^2\) が残る。</p>
+<h3>低速でニュートン力学に戻るか</h3>
+<p>小さな数 \(q=u^2/c^2\) に対し、\(f(q)=(1-q)^{-1/2}\) の原点での値と傾きを求める。テイラー展開の一次近似は、その点の接線で関数を近似する操作である。</p>
+<div class="equation">\[\begin{aligned}f(0)&amp;=1,\\
+ f'(q)&amp;=(-1/2)(1-q)^{-3/2}(-1),\\
+ f'(0)&amp;=1/2,\\
+ f(q)&amp;=1+q/2+O(q^2),\\
+ E&amp;=mc^2+\tfrac12mu^2+O(mu^4/c^2).\end{aligned}\]</div>
+<p>\(O(q^2)\) は小さい \(q\) で二乗程度以下になる補正をまとめた記号だ。エネルギーのうち速度に依存する最初の項が古典的な運動エネルギーに一致する。</p>
+<h3>例題　静止粒子の運動量を別の系で読む</h3>
+<p>地上で静止する粒子は \(p^\mu=(mc,0,0,0)\)。右へ \(0.6c\) で走る車内では座標と同じ変換を使う。\(p'^0=1.25(mc-0)=1.25mc\)、\(p'^1=1.25(0-0.6mc)=-0.75mc\)。車内で測るエネルギーは \(1.25mc^2\)、運動量は左向きである。車内から見た粒子の速度 \(-0.6c\) から直接求めても一致する。</p>
+<h2 id="mass-shell">6.15　エネルギーと運動量の関係式</h2>
+<p>衝突の前後に検出器が記録するのは運動量やエネルギーである。観測者ごとにその値が変わっても、その粒子の質量を読み取れないだろうか。四元速度で一定だった内積を、今度は四元運動量について計算する。</p>
+<div class="equation">\[\begin{aligned}p_\mu p^\mu&amp;=m^2U_\mu U^\mu=m^2c^2,\\
+ p_\mu p^\mu&amp;=(E/c)^2-|\mathbf p|^2,\\
+ E^2/c^2&amp;=|\mathbf p|^2+m^2c^2,\\
+ E^2&amp;=|\mathbf p|^2c^2+m^2c^4.\end{aligned}\]</div>
+<p>静止した有質量粒子なら \(\mathbf p=0\) で、正のエネルギーを選ぶと \(E=mc^2\)。運動すると \(E>mc^2\) で、その増加分が運動エネルギーだ。つまり質量が決まっていれば、エネルギーと運動量を独立には選べない。</p>
+<p><a href="#fig-energy">図6-13</a>ではエネルギーの単位を ε とした。実線と破線の縦軸の切片を比べよう。</p>
+<figure class="relativity-figure" id="fig-energy">
+<img src="../assets/figures/field-theory/chapter-06/energy-momentum.svg" alt="質量によるエネルギー曲線の違い。横軸は運動量の大きさに c を掛けた値、縦軸は全エネルギー。両軸を同じエネルギー ε で割った。実線は静止時に1、質量ゼロの破線は原点から直線状に伸びる。">
+<figcaption>図6-13　質量によるエネルギー曲線の違い。横軸は運動量の大きさに c を掛けた値、縦軸は全エネルギー。両軸を同じエネルギー ε で割った。実線は静止時に1、質量ゼロの破線は原点から直線状に伸びる。</figcaption>
+</figure>
+<p>光子の四元運動量は光的である。例えば量子論で光の角振動数 \(\omega\) と波数ベクトル \(\mathbf k\) に対応するエネルギー・運動量は \(E=\hbar\omega,\ \mathbf p=\hbar\mathbf k\)（\(\hbar\) は換算プランク定数）。真空中で波の速さは \(\omega/|\mathbf k|=c\) なので \(E=c|\mathbf p|\) となる。この組は上の関係式で \(m=0\) としたものを満たす。静止系や四元速度を経由する必要はない。自由粒子が取りうる四元運動量をこのように制限する式を<strong>質量殻条件</strong>という。</p>
+<h3>例題　検出器の記録から質量を求める</h3>
+<p>エネルギーの単位を \(\varepsilon\) とし、\(E=5\varepsilon\) と \(|\mathbf p|c=3\varepsilon\) を測ったとする。質量は二乗の差に残る。まず \(25-9=16\) の平方根を取ると \(mc^2=4\varepsilon\)。したがって \(m=4\varepsilon/c^2\)。観測系を替えて二つの入力が変わっても同じ質量が得られる。</p>
+<p>孤立した反応でのエネルギー保存と運動量保存をまとめると、各粒子の四元運動量の和が入射側と出射側で等しい、すなわち \(\sum_{\rm 入射}p^\mu=\sum_{\rm 出射}p^\mu\) となる。時間成分を c 倍すれば全エネルギー、三つの空間成分を読めば全運動量の保存だ。変換は線形なので、一つの系で成立した等式は別の系でも成立する。第7章で衝突を考えるとき、測りやすい系で得たデータから反応全体の不変量を計算できる。</p>
+<h2 id="units">6.16　自然単位系</h2>
+<p>「光が1秒で進む距離」を長さの単位に選べば、光速の数値は1になる。物理的な速さを変更したわけではない。同様に \(E=\hbar\omega\) でエネルギーと逆時間の換算を決める定数も、単位の選び方で数値を1にできる。場の量子論でよく使う \(c=\hbar=1\) という<strong>自然単位系</strong>を、この節で先に試してみよう。</p>
+<div class="equation">\[\begin{aligned}\Delta s^2&amp;=(\Delta t)^2-|\Delta\mathbf x|^2,\\
+ p^\mu&amp;=(E,\mathbf p),\\
+ E^2&amp;=|\mathbf p|^2+m^2.\end{aligned}\]</div>
+<p>この単位では質量・運動量・エネルギーは同じ次元で、長さと時間はエネルギーの逆数の次元を持つ。例えば \(1/m\) を時間に戻すには静止エネルギー \(mc^2\) で \(\hbar\) を割って \(\hbar/(mc^2)\)、長さならさらに \(c\) を掛けて \(\hbar/(mc)\) とする。単位を戻すときは、その量を何で測るのかを確かめよう。</p>
+<h2 id="fields">6.17　場の量子論における特殊相対性理論</h2>
+<p>粒子の軌跡を指定する代わりに、空間の各点に温度を記録した地図を思い浮かべよう。それを時刻ごとに用意すれば、各事象に値を対応させられる。場もこの意味で時空の各点に量を割り当てる。量子場では、その点に対応する量を量子力学の演算子として扱う。</p>
+<p>例えばスカラー場 \(\phi\) は、同じ事象なら \(\phi'(x')=\phi(x)\) と変換される。一方、四元ベクトルの場なら同じ事象でも四成分が混ざる。場がいくつの成分を持ち、回転や運動する系への変更でそれらがどう混ざるかは、場が表せる向きや偏りなどの自由度を理解する手がかりになる。</p>
+<p>第1章で運動の法則を作用にまとめた。第11章では時空各点の場とその変化からラグランジアン密度（作用を時空全体で足し合わせる前の量）を作る。例えば \(\partial_\mu\phi\,\partial^\mu\phi\) は計量で添字を上げ、縮約した数である。時空座標の選び方に依存しない項を組み合わせれば、作用に由来する場の運動方程式もすべての慣性系で同じ形を取れる。</p>
+<p>もう一つの入口は質量殻条件である。波のエネルギーを時間方向の振動、運動量を空間方向の振動と結び付けると、\(E^2-c^2|\mathbf p|^2=m^2c^4\) は時間変化と空間変化を結ぶ波動方程式の手がかりになる。これが後のクライン・ゴルドン方程式への道筋である。まず次の散乱理論では、粒子がどの方向へどれだけの運動量をもって出てくるかを問う。</p>
 <h2 id="summary">まとめ</h2>
-<ul><li>座標時は各系の同期時計で、固有時は物体とともに動く時計で測る。時空間隔はどの慣性系から計算しても同じである。</li><li>四元運動量は座標と同じ規則で変換され、その内積から質量殻条件が得られる。第7章では衝突の測定量、第10章では相対論的な粒子状態を扱う。</li></ul>
+<ul>
+<li>地上と列車は、同じ点灯に異なる位置と時刻を付ける。光の速さが両系で等しくなる変換を作ると、時計の遅れ、同時性の相対性、同時測定した棒の長さの違いが同じ式から説明できる。</li>
+<li>光円錐は信号が届く範囲を、時空間隔は二事象の隔たりを表す。固有時は、その間を時計が実際にたどった世界線に沿って積算する。</li>
+<li>四元ベクトルの成分は観測系に応じて変わる。計量で作った内積は変わらない。この二つを区別すると、観測系に依存する測定値から粒子固有の質量を求められる。</li>
+</ul>
 <h2 id="exercises">確認問題</h2>
-<section class="exercise"><h3>同時に点灯した二つのランプ</h3>
-<p>地上で右へ3メートル離れた二つのランプが同時に点灯する。例題の列車系で右の点灯から左の点灯を引いた時間差と位置差を求め、間隔を検算せよ。</p>
-<details><summary>考え方と解答</summary><p>\(c\Delta t'=-(5/4)(3/5)\times3\,\mathrm m=-9\,\mathrm m/4\)、\(\Delta x'=15\,\mathrm m/4\)。時間差は \(-9\,\mathrm m/(4c)\) で右が先。二乗の差は \((81-225)\,\mathrm m^2/16=-9\,\mathrm m^2\) と地上の値に一致する。</p></details></section>
-<section class="exercise"><h3>光子を追いかけると何が変わるか</h3>
-<p>エネルギー \(E\) の光子が地上で右へ飛ぶ。例題と同じ列車でのエネルギーと運動量を求めよう。</p>
-<details><summary>考え方と解答</summary><p>\(p_x=E/c\) を代入すると \(E'=\gamma E(1-\beta)=E/2\)、\(p'_x=E/(2c)\)。観測するエネルギーは小さくなるが、\(E'^2-c^2p_x'^2=0\) を保っている。</p></details></section>
+<section class="exercise"><h3>基礎　どの時計を二度読んだか</h3>
+<p>地上で6秒の間、列車が \(0.8c\) で進む。車内の同じ腕時計が刻む時間と、地上で使う時計の配置を答えよ。</p>
+<details><summary>考え方と解答</summary>
+<p>出発と到着は車内では同じ位置、地上では別の位置である。したがって地上で同期させた二つの時計の差が \(\Delta t=6\) 秒。腕時計の差は \(\Delta\tau=6\sqrt{1-0.8^2}=3.6\) 秒である。</p>
+</details></section>
+<section class="exercise"><h3>標準　同時に点灯した二つのランプ</h3>
+<p>地上で右へ3 m離れた二灯が同時に光る。右へ \(0.6c\) の車内で、右の点灯から左の点灯を引いた時間差と位置差を求め、二事象の分類を検算せよ。</p>
+<details><summary>考え方と解答</summary>
+<p>地上での同時性は \(\Delta t=0\) を意味する。時刻の変換より \(c\Delta t'=1.25(0-0.6\times3)=-2.25\) m。位置の変換より \(\Delta x'=1.25(3-0)=3.75\) m。負の時間差は車内では右が先という意味だ。間隔は \((2.25^2-3.75^2)\,\mathrm{m^2}=-9\,\mathrm{m^2}\)。地上でも \(0-3^2=-9\) で、順序は変わっても空間的な分類は変わらない。</p>
+</details></section>
+<section class="exercise"><h3>応用　光子を追いかけると何が変わるか</h3>
+<p>地上で右向きに進むエネルギー \(E\) の光子を、右へ \(0.6c\) で走る列車から測る。エネルギーと運動量を求めよ。</p>
+<details><summary>考え方と解答</summary>
+<p>光子では \(p_x=E/c\)。四元運動量の変換を時間、空間の順に適用する。</p>
+<div class="equation">\[\begin{aligned}
+ E'/c &amp;=1.25(E/c-0.6p_x)\\
+      &amp;=E/(2c),\\
+ p'_x &amp;=1.25(p_x-0.6E/c)\\
+      &amp;=E/(2c).
+\end{aligned}\]</div>
+<p>エネルギーは半分になり、運動量も同じ比で小さくなる。したがって \(E'=c|p'_x|\) の関係を保つ。</p>
+</details></section>
+<section class="exercise"><h3>総合　二つの光が運ぶエネルギー</h3>
+<p>エネルギーがともに \(\varepsilon\) の二光子が正面から衝突する。全四元運動量の内積から、この系全体の不変質量 \(M\) を求めよ。二光子が同じ向きならどう変わるか。</p>
+<details><summary>考え方と解答</summary>
+<p>まず保存される全四元運動量を足す。逆向きなら運動量は \(+\varepsilon/c\) と \(-\varepsilon/c\) で打ち消し合い、全エネルギーは \(2\varepsilon\)。全体に質量の式を使うと \(M^2c^4=(2\varepsilon)^2-0\)、よって \(M=2\varepsilon/c^2\)。各光子は質量ゼロでも、全体には静止エネルギーがある。同じ向きなら全運動量は \(2\varepsilon/c\) で \(M^2c^4=4\varepsilon^2-4\varepsilon^2=0\)。衝突で生成できる粒子の質量を考えるには、エネルギーと運動量の両方が必要になる。</p>
+</details></section>
