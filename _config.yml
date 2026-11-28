@@ -1,0 +1,5 @@
+title: 場の量子論入門
+lang: ja
+exclude:
+  - README.md
+  - field-theory/reference.md
