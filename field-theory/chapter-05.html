@@ -1,13 +1,19 @@
 ---
 layout: default
 title: 多粒子系の量子力学
+chapter: 5
 lang: ja
 ---
 
+<header>
+<div class="eyebrow">{% include chapter-label.html %}</div>
 <h1>第5章　多粒子系の量子力学</h1>
-<p><a href="./">参考書の目次へ</a></p>
 <p>二つの検出器が一個ずつ電子を検出した。二個の電子を入れ替えても検出結果に新しい区別は生まれない。では、二粒子の状態を書くとき、どの区別を残せばよいだろうか。<a href="chapter-02.html#space">基底と内積</a>、<a href="chapter-03.html#measurement">振幅の重ね合わせ</a>を使って考える。</p>
+</header>
+<div class="note"><strong>この章のゴール</strong>
 <ul><li>一粒子状態の番号と粒子を記述する枠の番号を区別し、交換に対して対称・反対称な状態を作る。</li><li>粒子を一個加えたり取り除いたりした後の占有数と係数を求める。</li></ul>
+</div>
+{% include chapter-toc.html %}
 <h2 id="exchange">5.1　二粒子を交換する</h2>
 <p>まず見分けられる二粒子を考える。一方の状態を \(u\)、他方を \(v\) と指定した状態を \(|u\rangle\otimes|v\rangle\) と書く。左の枠は第一粒子、右の枠は第二粒子である。こうした組を基底にして重ね合わせを作る空間が<strong>テンソル積空間</strong>である。組どうしの内積は各枠の内積の積で定める。例えば互いに直交する軌道 \(u,v\) に対して \(|uv\rangle\) と \(|vu\rangle\) の内積はゼロである。ここでは二枠の積を続けて書いた。</p>
 <p>同種粒子では枠の番号を観測で識別できない。三次元空間の通常のボース粒子・フェルミ粒子については、同じ種類の粒子を交換すると状態がそれぞれ同符号・逆符号になるという<strong>対称化の要請</strong>を用いる。交換演算子 \(P\) は \(P|uv\rangle=|vu\rangle\) と作用する。二度交換すれば元に戻るので、交換の固有値は二乗して1となる。この性質だけで粒子がどちらの種類かまでは決まらない。光子はボース粒子、電子はフェルミ粒子である。</p>
@@ -36,4 +42,3 @@ lang: ja
 <section class="exercise"><h3>二個のフェルミ粒子から取り除く</h3>
 <p>本文の順序で \(a_2|1,1\rangle\) と \(a_2^\dagger|1,1\rangle\) を求めよう。</p>
 <details><summary>考え方と解答</summary><p>\(a_2a_1^\dagger a_2^\dagger|0\rangle=-a_1^\dagger(1-a_2^\dagger a_2)|0\rangle=-|1,0\rangle\)。一方、加える場合は並べ替えた積に \((a_2^\dagger)^2\) が現れるのでゼロである。</p></details></section>
-<p><a href="chapter-04.html">第4章　経路積分</a>　<a href="./">目次に戻る</a>　<a href="chapter-06.html">第6章　特殊相対性理論</a></p>

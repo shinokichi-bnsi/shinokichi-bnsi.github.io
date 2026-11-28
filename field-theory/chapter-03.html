@@ -1,13 +1,19 @@
 ---
 layout: default
 title: 量子力学
+chapter: 3
 lang: ja
 ---
 
+<header>
+<div class="eyebrow">{% include chapter-label.html %}</div>
 <h1>第3章　量子力学</h1>
-<p><a href="./">参考書の目次へ</a></p>
 <p>同じ手順で粒子を用意しても、測定値は試行ごとに異なることがある。予測したいのは、繰り返すうちに各結果がどの割合で現れるかである。<a href="chapter-02.html#space">第2章の複素内積</a>を使い、まず結果が二通りだけの測定を考える。</p>
+</header>
+<div class="note"><strong>この章のゴール</strong>
 <ul><li>状態の成分から測定確率を計算し、相対位相を読める測定を選ぶ。</li><li>第1章のばねを量子化し、許されるエネルギーの間隔と最低値を求める。</li></ul>
+</div>
+{% include chapter-toc.html %}
 <h2 id="measurement">3.1　測定と時間発展</h2>
 <p>二つの識別できる出力をもつ装置を考える。その測定で必ず結果0、必ず結果1を与える状態を、それぞれ正規直交する \(|0\rangle,|1\rangle\) で表す。量子力学では純粋状態を長さ1のケットで指定する。状態 \(|\psi\rangle=\alpha|0\rangle+\beta|1\rangle\) の成分は複素数であり、\(|\alpha|^2+|\beta|^2=1\) である。</p>
 <section class="definition"><h3>ボルンの規則</h3><p>正規直交基底を区別する理想測定で、結果 \(j\) の<strong>確率振幅</strong>は内積 \(\langle j|\psi\rangle\)、その確率は絶対値の二乗 \(P(j)=|\langle j|\psi\rangle|^2\) である。これは状態を測定統計につなぐ物理的な仮定である。</p></section>
@@ -38,4 +44,3 @@ lang: ja
 <section class="exercise"><h3>振動子を二段上げる</h3>
 <p>最低状態に \(a^\dagger\) を二度掛けた列の長さと、規格化後のエネルギーは何か。</p>
 <details><summary>考え方と解答</summary><p>一段目の長さは1、二段目で \(\sqrt{1+1}=\sqrt2\) 倍になる。\((a^\dagger)^2|0\rangle/\sqrt2\) は \(n=2\) の状態で、測定値は \(5\hbar\omega/2\)。加えたエネルギーは最低値から二段分である。</p></details></section>
-<p><a href="chapter-02.html">第2章　線形代数とヒルベルト空間</a>　<a href="./">目次に戻る</a>　<a href="chapter-04.html">第4章　経路積分</a></p>
