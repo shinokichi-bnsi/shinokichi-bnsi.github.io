@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 246" role="img" aria-labelledby="counts-title counts-desc">
+<title id="counts-title">予測と観測をそろえる</title>
+<desc id="counts-desc">振幅から計算した断面積に積分ルミノシティーを掛けて100件。効率60%と背景5件を考慮した65件を、検出信号を再構成して選別した実測件数と比べる。</desc>
+<style>
+#counts-drawing text {font:15px sans-serif;fill:#182f36}
+#counts-drawing .axis, #counts-drawing .data, #counts-drawing .guide {fill:none;stroke:#697c80;stroke-width:1.3}
+#counts-drawing .data {stroke:#205950;stroke-width:2.8}
+#counts-drawing .guide {stroke-dasharray:4 3}
+</style>
+<g id="counts-drawing">
+<text x="8" y="20">理論の予測</text>
+<text x="8" y="48">散乱振幅 → 断面積 × 積分ルミノシティー</text>
+<text x="8" y="76">反応100件 × 選別までの効率0.60</text>
+<text x="8" y="104">信号60件 ＋ 背景5件</text>
+<path class="data" d="M60 109v18m-4 -7 4 7 4 -7"/>
+<text x="8" y="142">期待値65件　 ⇄　 選別後の実測件数</text>
+<path class="data" d="M238 179L238 152m-4.00 8.00L238 152l4.00 8.00" />
+<text x="8" y="200">再構成した事象を同じ条件で選別</text>
+<text x="8" y="228">検出信号 → 方向・エネルギーを再構成</text></g>
+</svg>

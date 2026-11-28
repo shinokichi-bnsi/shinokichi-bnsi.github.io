@@ -1,0 +1,18 @@
+.chapter-diagram {
+  margin: 1.5em auto;
+  max-width: 38em;
+}
+.chapter-diagram > img, .chapter-diagram > svg {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  margin: 0 auto .65em;
+  background: white;
+}
+#mode-control {
+  max-width: 24rem;
+  margin: .5em auto;
+}
+#mode-control label { display: block; }
+#mode-weight { width: 70%; vertical-align: middle; }

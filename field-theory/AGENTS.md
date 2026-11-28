@@ -42,6 +42,7 @@
 |---|---|
 | `_planning/table-of-contents.md` | 章立て・学習目標・前提知識 |
 | `_planning/writing-guidelines.md` | 詳細な執筆方針 |
+| [図解制作ガイドライン](_planning/figure-guidelines.md) | 図解の設計・制作・レビュー時に参照 |
 | `_planning/notation.md` | 数式・記号の表記規約 |
 | `_planning/review-checklist.md` | 品質確認基準 |
 | `_planning/progress.md` | 制作進捗 |
