@@ -11,11 +11,3 @@
   font: 14px system-ui, sans-serif;
   fill: currentColor;
 }
-@media (prefers-color-scheme: dark) {
-  body { background: #14212a; color: #e3ebee; }
-  a { color: #91d7e9; }
-  .eyebrow, figcaption, small { color: #b6cbd3; }
-  .note, details, figure, nav.toc { background: #1b2b35; border-color: #49606d; }
-  .note { border-left-color: #7abdc9; }
-  header, h2 { border-color: #49606d; }
-}

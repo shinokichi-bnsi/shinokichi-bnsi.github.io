@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 244">
 <title>系の相対速度と時計の倍率</title>
-<style>svg{background:white;color:#233344}text{font:13px system-ui,sans-serif;fill:currentColor}@media(prefers-color-scheme:dark){svg{background:#17252c;color:#edf5f7}}</style>
+<style>svg{background:white;color:#233344}text{font:13px system-ui,sans-serif;fill:currentColor}</style>
 <path d="M44 43V195H276" stroke="currentColor" fill="none"/>
 <text x="44" y="28" text-anchor="middle">γ</text>
 <text x="262" y="234" text-anchor="middle">v/c</text>

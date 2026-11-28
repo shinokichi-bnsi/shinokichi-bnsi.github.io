@@ -12,8 +12,7 @@ def plot(name, title, xmax, ymax, xticks, yticks, xlabel, ylabel, curves, marks)
 
     items = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 244">',
              f'<title>{title}</title>',
-             '<style>svg{background:white;color:#233344}text{font:13px system-ui,sans-serif;fill:currentColor}'
-             '@media(prefers-color-scheme:dark){svg{background:#17252c;color:#edf5f7}}</style>',
+             '<style>svg{background:white;color:#233344}text{font:13px system-ui,sans-serif;fill:currentColor}</style>',
              '<path d="M44 43V195H276" stroke="currentColor" fill="none"/>',
              label(44, 28, ylabel), label(262, 234, xlabel)]
     for x in xticks:
