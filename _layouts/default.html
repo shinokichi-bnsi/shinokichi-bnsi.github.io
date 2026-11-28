@@ -48,10 +48,9 @@
   <nav class="chapters" aria-label="章一覧">
     <strong><a href="{{ '/field-theory/' | relative_url }}">場の量子論入門</a></strong>
     {% assign chapters = site.pages | sort: 'path' %}
-    {% assign number = 0 %}
     {% for chapter in chapters %}
       {% if chapter.path contains 'field-theory/chapter-' %}
-        {% assign number = number | plus: 1 %}
+        {% assign number = chapter.path | split: 'chapter-' | last | split: '.' | first | plus: 0 %}
         <a href="{{ chapter.url | relative_url }}"{% if page.url == chapter.url %} aria-current="page"{% endif %}>第{{ number }}章　{{ chapter.title | escape }}</a>
       {% endif %}
     {% endfor %}

@@ -3,3 +3,5 @@ lang: ja
 exclude:
   - README.md
   - field-theory/reference.md
+  - AGENTS.md
+  - field-theory/AGENTS.md
