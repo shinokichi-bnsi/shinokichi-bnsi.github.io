@@ -1,0 +1,1 @@
+# shinokichi-bnsi.github.io
