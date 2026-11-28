@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 201" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">鉛筆と机を上から見た模式図</title>
+<desc id="desc">真上から見た机。左では倒れうる等価な方向が中心から放射状に並び、右では倒れた一本の鉛筆が一方を指す。</desc>
+<text x="90" y="28" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">倒れる前</text>
+<text x="268" y="28" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">倒れたあと</text>
+<circle cx="90" cy="105" r="58" fill="#e6f2ee"/>
+<circle cx="268" cy="105" r="58" fill="#e6f2ee"/>
+<path d="M90 105 l47.00 0.00" fill="none" stroke="#205950" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M90 105 l33.23 33.23" fill="none" stroke="#205950" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M90 105 l0.00 47.00" fill="none" stroke="#205950" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M90 105 l-33.23 33.23" fill="none" stroke="#205950" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M90 105 l-47.00 0.00" fill="none" stroke="#205950" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M90 105 l-33.23 -33.23" fill="none" stroke="#205950" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M90 105 l-0.00 -47.00" fill="none" stroke="#205950" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M90 105 l33.23 -33.23" fill="none" stroke="#205950" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="90" cy="105" r="6" fill="#205950"/>
+<path d="M268 105 l33 -33" fill="none" stroke="#875320" stroke-width="6" />
+<circle cx="268" cy="105" r="4" fill="#205950"/>
+<text x="90" y="189" text-anchor="middle" font-size="15" font-weight="400" fill="#203b39">どの方角も等価</text>
+<text x="268" y="189" text-anchor="middle" font-size="15" font-weight="400" fill="#203b39">一本の向きが決まる</text>
+</svg>

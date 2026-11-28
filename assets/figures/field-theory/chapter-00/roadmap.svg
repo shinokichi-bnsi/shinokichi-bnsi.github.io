@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 403" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">本書の目次と物理の問いとの対応（模式図）</title>
+<desc id="desc">力学と波から光子を数え、反応の確率を求める第I〜IV部。第V〜VIII部では、強い力、質量、標準模型の検証、ニュートリノと未解決問題へ進む。</desc>
+<text x="16" y="25" text-anchor="start" font-size="16" font-weight="700" fill="#203b39">学ぶ道具</text>
+<text x="182" y="25" text-anchor="start" font-size="16" font-weight="700" fill="#203b39">結びつく現象・問い</text>
+<rect x="6" y="39" width="348" height="38" rx="6" fill="#e6f2ee"/>
+<text x="14" y="64" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">Ⅰ　力学と量子状態</text>
+<text x="168" y="64" text-anchor="middle" font-size="15" font-weight="400" fill="#203b39">→</text>
+<text x="184" y="64" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">ばねの振動・電子配置</text>
+<rect x="6" y="84" width="348" height="38" rx="6" fill="#f1f4f2"/>
+<text x="14" y="109" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">Ⅱ　散乱と対称性</text>
+<text x="168" y="109" text-anchor="middle" font-size="15" font-weight="400" fill="#203b39">→</text>
+<text x="184" y="109" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">衝突で粒子を見分ける</text>
+<rect x="6" y="129" width="348" height="38" rx="6" fill="#f1f4f2"/>
+<text x="14" y="154" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">Ⅲ　自由場の量子化</text>
+<text x="168" y="154" text-anchor="middle" font-size="15" font-weight="400" fill="#203b39">→</text>
+<text x="184" y="154" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">光を一個ずつ数える</text>
+<rect x="6" y="174" width="348" height="38" rx="6" fill="#f1f4f2"/>
+<text x="14" y="199" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">Ⅳ　相互作用の計算</text>
+<text x="168" y="199" text-anchor="middle" font-size="15" font-weight="400" fill="#203b39">→</text>
+<text x="184" y="199" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">反応の確率を求める</text>
+<rect x="6" y="219" width="348" height="38" rx="6" fill="#f1f4f2"/>
+<text x="14" y="244" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">Ⅴ　ゲージ理論</text>
+<text x="168" y="244" text-anchor="middle" font-size="15" font-weight="400" fill="#203b39">→</text>
+<text x="184" y="244" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">クォークの閉じ込め</text>
+<rect x="6" y="264" width="348" height="38" rx="6" fill="#f1f4f2"/>
+<text x="14" y="289" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">Ⅵ　対称性と真空</text>
+<text x="168" y="289" text-anchor="middle" font-size="15" font-weight="400" fill="#203b39">→</text>
+<text x="184" y="289" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">質量をもつ仕組み</text>
+<rect x="6" y="309" width="348" height="38" rx="6" fill="#f1f4f2"/>
+<text x="14" y="334" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">Ⅶ　標準模型</text>
+<text x="168" y="334" text-anchor="middle" font-size="15" font-weight="400" fill="#203b39">→</text>
+<text x="184" y="334" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">予測を実験と比べる</text>
+<rect x="6" y="354" width="348" height="38" rx="6" fill="#f1f4f2"/>
+<text x="14" y="379" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">Ⅷ　標準模型を超えて</text>
+<text x="168" y="379" text-anchor="middle" font-size="15" font-weight="400" fill="#203b39">→</text>
+<text x="184" y="379" text-anchor="start" font-size="14" font-weight="400" fill="#203b39">振動から質量を探る</text>
+</svg>

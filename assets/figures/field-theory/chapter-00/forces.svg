@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 294" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">現象から担い手をたどる対応図（模式図）</title>
+<desc id="desc">電磁相互作用と光子は原子の形成、強い相互作用とグルーオンは核を結ぶ力の起源、弱い相互作用とW・Zは粒子の反応に対応する。重力は太陽をまとめる。</desc>
+<rect x="12" y="8" width="336" height="65" rx="6" fill="#e6f2ee"/>
+<text x="25" y="32" text-anchor="start" font-size="16" font-weight="700" fill="#203b39">電磁相互作用</text>
+<text x="329" y="32" text-anchor="end" font-size="16" font-weight="400" fill="#203b39">光子</text>
+<text x="25" y="57" text-anchor="start" font-size="15" font-weight="400" fill="#203b39">電子が原子核に結びつく</text>
+<rect x="12" y="79" width="336" height="65" rx="6" fill="#e6f2ee"/>
+<text x="25" y="103" text-anchor="start" font-size="16" font-weight="700" fill="#203b39">強い相互作用</text>
+<text x="329" y="103" text-anchor="end" font-size="16" font-weight="400" fill="#203b39">グルーオン</text>
+<text x="25" y="128" text-anchor="start" font-size="15" font-weight="400" fill="#203b39">核を結ぶ力もここに由来</text>
+<rect x="12" y="150" width="336" height="65" rx="6" fill="#e6f2ee"/>
+<text x="25" y="174" text-anchor="start" font-size="16" font-weight="700" fill="#203b39">弱い相互作用</text>
+<text x="329" y="174" text-anchor="end" font-size="16" font-weight="400" fill="#203b39">W・Z</text>
+<text x="25" y="199" text-anchor="start" font-size="15" font-weight="400" fill="#203b39">Wを介してベータ崩壊が起きる</text>
+<rect x="12" y="221" width="336" height="65" rx="6" fill="#faf0dd"/>
+<text x="25" y="245" text-anchor="start" font-size="16" font-weight="700" fill="#203b39">重力</text>
+<text x="329" y="245" text-anchor="end" font-size="16" font-weight="400" fill="#203b39">標準模型の外</text>
+<text x="25" y="270" text-anchor="start" font-size="15" font-weight="400" fill="#203b39">太陽の物質が引き合う</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 202" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">同じ尺度での質量比較</title>
+<desc id="desc">共通のゼロを起点とする棒。アップ二つとダウン一つの質量の和は約9 MeV/c²、陽子全体は約938 MeV/c²。</desc>
+<text x="24" y="25" text-anchor="start" font-size="16" font-weight="400" fill="#203b39">アップ二つ＋ダウン一つ　約9 MeV/c²</text>
+<rect x="24" y="39" width="3" height="18" rx="6" fill="#875320"/>
+<text x="24" y="93" text-anchor="start" font-size="16" font-weight="400" fill="#203b39">陽子全体　約938 MeV/c²</text>
+<rect x="24" y="107" width="300.16" height="18" rx="6" fill="#205950"/>
+<path d="M24 145 H344 M24 140V150 M184 140V150 M344 140V150" fill="none" stroke="#203b39" stroke-width="1" />
+<text x="24" y="169" text-anchor="middle" font-size="14" font-weight="400" fill="#203b39">0</text>
+<text x="184" y="169" text-anchor="middle" font-size="14" font-weight="400" fill="#203b39">500</text>
+<text x="340" y="169" text-anchor="middle" font-size="14" font-weight="400" fill="#203b39">1000</text>
+<text x="180" y="196" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">質量（MeV/c²）</text>
+</svg>

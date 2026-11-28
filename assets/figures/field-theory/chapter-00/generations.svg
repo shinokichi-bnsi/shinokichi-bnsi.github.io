@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 262" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">三世代の対応図（模式図）</title>
+<desc id="desc">第一世代はアップ、ダウン、電子、電子ニュートリノ。第二世代はチャーム、ストレンジ、ミュー粒子、ミューニュートリノ。第三世代はトップ、ボトム、タウ粒子、タウニュートリノ。</desc>
+<rect x="8" y="7" width="111" height="34" rx="6" fill="#e6f2ee"/>
+<text x="63" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#203b39">第一世代</text>
+<text x="63" y="78" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">アップ</text>
+<text x="63" y="110" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">ダウン</text>
+<text x="63" y="169" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">電子</text>
+<text x="63" y="228" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">電子</text>
+<text x="63" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#203b39">ニュートリノ</text>
+<rect x="124" y="7" width="111" height="34" rx="6" fill="#e6f2ee"/>
+<text x="179" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#203b39">第二世代</text>
+<text x="179" y="78" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">チャーム</text>
+<text x="179" y="110" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">ストレンジ</text>
+<text x="179" y="169" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">ミュー粒子</text>
+<text x="179" y="228" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">ミュー</text>
+<text x="179" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#203b39">ニュートリノ</text>
+<rect x="240" y="7" width="111" height="34" rx="6" fill="#e6f2ee"/>
+<text x="295" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#203b39">第三世代</text>
+<text x="295" y="78" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">トップ</text>
+<text x="295" y="110" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">ボトム</text>
+<text x="295" y="169" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">タウ粒子</text>
+<text x="295" y="228" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">タウ</text>
+<text x="295" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#203b39">ニュートリノ</text>
+<path d="M12 127 H348 M12 188 H348" fill="none" stroke="#b9cbc4" stroke-width="1" />
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 179" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">二つの一粒子状態の占有例（模式図）</title>
+<desc id="desc">同じ二粒子に対し、フェルミ粒子は状態AとBに一個ずつ。ボース粒子では状態Aに二個、Bにゼロも可能。</desc>
+<text x="205" y="28" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">状態 A</text>
+<text x="296" y="28" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">状態 B</text>
+<text x="12" y="74" text-anchor="start" font-size="16" font-weight="700" fill="#203b39">フェルミ粒子</text>
+<rect x="166" y="44" width="78" height="48" rx="6" fill="#e6f2ee"/>
+<rect x="257" y="44" width="78" height="48" rx="6" fill="#e6f2ee"/>
+<circle cx="205" cy="68" r="6" fill="#205950"/>
+<circle cx="296" cy="68" r="6" fill="#205950"/>
+<text x="12" y="146" text-anchor="start" font-size="16" font-weight="700" fill="#203b39">ボース粒子</text>
+<rect x="166" y="116" width="78" height="48" rx="6" fill="#e6f2ee"/>
+<rect x="257" y="116" width="78" height="48" rx="6" fill="#e6f2ee"/>
+<circle cx="192" cy="140" r="6" fill="#205950"/>
+<circle cx="218" cy="140" r="6" fill="#205950"/>
+</svg>

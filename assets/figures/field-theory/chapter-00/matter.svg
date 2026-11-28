@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 286" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">水滴の成分をたどる模式図</title>
+<desc id="desc">水滴から水分子、酸素原子へ。電子の枝はそこで止まり、原子核の枝は陽子・中性子を経てクォークに続く。</desc>
+<path d="M180 40V99 M180 133V147 H74 V162 M180 147H240V162 M240 193V252" fill="none" stroke="#205950" stroke-width="2" />
+<rect x="117" y="5" width="126" height="34" rx="6" fill="#e6f2ee"/><text x="180.0" y="28" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">一滴の水</text>
+<rect x="100" y="52" width="160" height="34" rx="6" fill="#e6f2ee"/><text x="180.0" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">水分子</text>
+<rect x="100" y="100" width="160" height="34" rx="6" fill="#e6f2ee"/><text x="180.0" y="123" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">酸素原子</text>
+<rect x="14" y="161" width="120" height="34" rx="6" fill="#e6f2ee"/><text x="74.0" y="184" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">電子</text>
+<rect x="162" y="161" width="154" height="34" rx="6" fill="#e6f2ee"/><text x="239.0" y="184" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">原子核</text>
+<rect x="160" y="205" width="160" height="34" rx="6" fill="#e6f2ee"/><text x="240.0" y="228" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">陽子・中性子</text>
+<rect x="167" y="249" width="146" height="34" rx="6" fill="#e6f2ee"/><text x="240.0" y="272" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">クォーク</text>
+</svg>

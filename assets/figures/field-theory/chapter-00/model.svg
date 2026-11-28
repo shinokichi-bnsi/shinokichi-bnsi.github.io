@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 244" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">標準模型の見取り図（模式図）</title>
+<desc id="desc">標準模型の物質粒子はクォーク6種類とレプトン6種類。相互作用を担う光子・グルーオン・W・Zと、ヒッグス粒子もある。</desc>
+<text x="16" y="23" text-anchor="start" font-size="17" font-weight="700" fill="#203b39">物質を形づくる粒子</text>
+<rect x="12" y="34" width="164" height="73" rx="6" fill="#e6f2ee"/>
+<rect x="184" y="34" width="164" height="73" rx="6" fill="#e6f2ee"/>
+<text x="94" y="62" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">クォーク　6種</text>
+<text x="94" y="89" text-anchor="middle" font-size="14" font-weight="400" fill="#203b39">アップ、ダウン ほか</text>
+<text x="266" y="62" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">レプトン　6種</text>
+<text x="266" y="89" text-anchor="middle" font-size="13" font-weight="400" fill="#203b39">電子、ニュートリノ ほか</text>
+<text x="16" y="143" text-anchor="start" font-size="17" font-weight="700" fill="#203b39">相互作用の担い手</text>
+<text x="288" y="143" text-anchor="middle" font-size="16" font-weight="700" fill="#203b39">ヒッグス場</text>
+<rect x="12" y="155" width="213" height="75" rx="6" fill="#faf0dd"/>
+<rect x="234" y="155" width="114" height="75" rx="6" fill="#faf0dd"/>
+<text x="118" y="185" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">光子・グルーオン</text>
+<text x="118" y="213" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">W・Zボース粒子</text>
+<text x="291" y="196" text-anchor="middle" font-size="16" font-weight="400" fill="#203b39">ヒッグス粒子</text>
+</svg>

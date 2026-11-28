@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 195" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">自由な電磁場の一モードの準位（模式図）</title>
+<desc id="desc">同じ振動数の電磁場の一モードについて、真空から数えたエネルギーが等間隔に上がると光子数は0、1、2と増える。</desc>
+<text x="16" y="24" text-anchor="start" font-size="16" font-weight="700" fill="#203b39">励起エネルギー</text>
+<path d="M48 179V46 l-5 8 M48 46 l5 8" fill="none" stroke="#203b39" stroke-width="2" />
+<path d="M67 166H193" fill="none" stroke="#205950" stroke-width="3" />
+<text x="211" y="171" text-anchor="start" font-size="16" font-weight="400" fill="#203b39">光子 0 個</text>
+<path d="M67 114H193" fill="none" stroke="#205950" stroke-width="3" />
+<text x="211" y="119" text-anchor="start" font-size="16" font-weight="400" fill="#203b39">光子 1 個</text>
+<path d="M67 62H193" fill="none" stroke="#205950" stroke-width="3" />
+<text x="211" y="67" text-anchor="start" font-size="16" font-weight="400" fill="#203b39">光子 2 個</text>
+</svg>
