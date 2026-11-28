@@ -1,0 +1,101 @@
+---
+layout: default
+title: 古典力学と解析力学
+lang: ja
+---
+
+<h1>第1章　古典力学と解析力学</h1>
+<p><a href="./">参考書の目次へ</a></p>
+<p>水平な台の上で、ばねにつないだおもりを少し引いて手を離す。動画の各コマに位置を記せば、折り返し点では一瞬止まり、中央付近では速く動くことがわかる。この記録を予測するには、ばねの力を時々刻々調べる方法がある。もう一つ、動画の最初と最後のコマを決め、その間を結ぶ動き方を比べる方法もある。二つの方法が同じ運動方程式を与えることを確かめよう。</p>
+
+<h2 id="force-action">1.1　力から作用へ</h2>
+<h3>ばねの力から軌道を求める</h3>
+<p>摩擦を無視し、ばねが自然な長さにある位置を原点、右向きを正とする。時刻 \(t\)（秒）におけるおもりの変位を \(q(t)\)（メートル）と書く。位置を指定するために選んだ量を<strong>一般化座標</strong>という。直線上のこの運動には一つで足りる。文字の上の点は時間微分であり、\(\dot q=dq/dt\) は速度、\(\ddot q=d\dot q/dt\) は加速度である。</p>
+<p>小さな伸び縮みでは、ばねが及ぼす力は変位に比例して原点に向かう（フックの法則）。比例係数を \(k&gt;0\)（ニュートン毎メートル）、質量を \(m&gt;0\)（キログラム）とする。ニュートンの運動の第2法則に水平方向の合力 \(F=-kq\) を代入すると、</p>
+<div class="equation" id="eq-spring">\[ m\ddot q=-kq. \tag{1.1} \]</div>
+<p>右へ引いて離した直後は \(q&gt;0\) なので加速度は負になる。実際、振幅 \(A&gt;0\) の位置から静かに離すと、\(q(t)=A\cos(\omega t)\) がこの運動を表す。二度微分すると \(\ddot q=-\omega^2q\) なので、<a href="#eq-spring">式 (1.1)</a> を満たす角振動数は \(\omega=\sqrt{k/m}\)（ラジアン毎秒）である。時刻ゼロで位置は \(A\)、速度はゼロとなり、手を離した条件にも合う。</p>
+
+<h3>経路全体に一つの数を割り当てる</h3>
+<p>次に、二つの時刻の間にどんな経路が運動方程式を満たすかを調べよう。力の情報は、ばねに蓄えた位置エネルギー \(V\) にも含まれる。自然長で \(V=0\) と決めると、変位 \(q\) までゆっくり引くのに必要な仕事は \(V(q)=\int_0^q kx\,dx=kq^2/2\) である。ここで \(x\) は積分の途中の変位を表す。したがって \(F=-dV/dq\) で元の力を読み出せる。</p>
+<p>運動エネルギーを \(T=m\dot q^2/2\) と書く。この系の<strong>ラグランジアン</strong>として差 \(L=T-V\)（ジュール）を採用する。ある経路に沿ってこの差を時間で積分した量を<strong>作用</strong>と定義する。</p>
+<div class="equation">\[ S[q]=\int_{t_a}^{t_b} L(q(t),\dot q(t),t)\,dt. \]</div>
+<p>角括弧の \(q\) は、始めの時刻 \(t_a\) から終わりの時刻 \(t_b\) までの位置の記録全体を指す。作用の単位はジュール秒である。<strong>停留作用の原理</strong>は、実際の経路の両端を保って途中をわずかに変えたとき、作用の一次の変化がゼロになると要請する。なぜこのばねに \(T-V\) を選べるのかは、ここから観測される復元力が出るかで検算できる。</p>
+
+<p><a href="#fig-paths">図1-1</a>の同じ時刻で二本の線を縦に読み比べよう。この差を \(\varepsilon\eta(t)\) と書く。\(\eta(t)\) はずらし方を指定する滑らかな変位、\(\varepsilon\) はずれの大きさを調節する無次元の数である。</p>
+<figure id="fig-paths">
+<svg viewBox="0 0 340 154" width="100%" role="img" aria-labelledby="paths-title paths-desc">
+<title id="paths-title">両端を固定して経路を変える</title>
+<desc id="paths-desc">横軸は時刻、縦軸は変位。実線と破線は両端で重なり、中間では破線が上を通る。</desc>
+<g fill="none" stroke="#475460"><path d="M32 16V126H318"/><path stroke="#205950" stroke-width="3" d="M54 103 Q156 45 278 69"/><path stroke-dasharray="6 4" d="M54 103 Q145 -6 278 69"/></g>
+<g fill="#24303a"><circle cx="54" cy="103" r="4"/><circle cx="278" cy="69" r="4"/><text x="0" y="15">変位</text><text x="40" y="148">始点</text><text x="261" y="148">終点</text><text x="298" y="118">時刻</text><text x="118" y="33">ずらした経路</text><text x="136" y="98">元の経路</text></g>
+</svg>
+<figcaption>図1-1　固定端変分の模式図。左の点から右の点まで、同じ時間をかけて進む。途中で線の高さや傾きが違っても、端点での変位の差はゼロである。</figcaption>
+</figure>
+
+<h3>固定端での変分と運動方程式</h3>
+<p>ずらした経路は \(q_\varepsilon=q+\varepsilon\eta\)、その速度は \(\dot q_\varepsilon=\dot q+\varepsilon\dot\eta\) となる。端点の位置を保つので \(\eta(t_a)=\eta(t_b)=0\) とする。端点の速度まで指定する必要はない。</p>
+<p>\(L\) の位置と速度への依存を別々に数えるには<strong>偏微分</strong>を使う。例えば \(\partial L/\partial q\) は、速度と時刻を一定に保ち、位置だけを変えたときの変化率である。ばねなら \(\partial L/\partial q=-kq\)、逆に速度だけを変えれば \(\partial L/\partial\dot q=m\dot q\) となる。経路をずらすと実際には両方が変わるので、合成関数の微分により二つの寄与を足す。</p>
+<div class="equation">\[
+\left.\frac{dS[q_\varepsilon]}{d\varepsilon}\right|_{0}
+=\int_{t_a}^{t_b}\left(
+\frac{\partial L}{\partial q}\eta+
+\frac{\partial L}{\partial\dot q}\dot\eta\right)dt .
+\]</div>
+<p>二項をともに \(\eta\) に掛かる形にそろえたい。\(P=\partial L/\partial\dot q\) と一時的に書くと、積の微分は \(d(P\eta)/dt=\dot P\eta+P\dot\eta\) である。これを積分して移項すると、部分積分の境界項が現れる。</p>
+<div class="equation">\[
+\int_{t_a}^{t_b}P\dot\eta\,dt
+=[P\eta]_{t_a}^{t_b}-\int_{t_a}^{t_b}\dot P\eta\,dt .
+\]</div>
+<p>角括弧は終点の値から始点の値を引く記号である。両端で \(\eta=0\) だから境界項は消える。停留の条件は、すべての許される \(\eta\) について \(\int_{t_a}^{t_b}(\partial L/\partial q-\dot P)\eta\,dt=0\) となることである。もし括弧内の連続な量がある時刻で正なら、その付近だけで正にふくらむ \(\eta\) を選べば積分も正になる。負の場合も同様である。したがって括弧内は各時刻でゼロであり、<strong>オイラー＝ラグランジュ方程式</strong>を得る。</p>
+<div class="equation" id="eq-el">\[
+\frac{d}{dt}\frac{\partial L}{\partial\dot q}
+=\frac{\partial L}{\partial q}. \tag{1.2}
+\]</div>
+<p>左辺の時間微分は経路に沿って取る。ばねでは \(d(m\dot q)/dt=-kq\) となり、<a href="#eq-spring">式 (1.1)</a> に戻る。位置エネルギーを引いた符号が、原点に向かう力の向きを与えている。</p>
+
+<section class="example"><h3>例題　停留した作用は最小か</h3>
+<p>原点に静止する解と、時間 \(\tau&gt;0\) をかけて原点に戻る候補 \(q_\varepsilon(t)=\varepsilon A\sin(\pi t/\tau)\) を比べよう。速度は \(\varepsilon A(\pi/\tau)\cos(\pi t/\tau)\) である。区間 \(0\le t\le\tau\) で正弦と余弦の二乗の平均はともに \(1/2\) なので、作用の差は</p>
+<div class="equation">\[
+ S[q_\varepsilon]-S[0]
+ =\frac{\varepsilon^2 A^2\tau}{4}
+ \left(\frac{m\pi^2}{\tau^2}-k\right).
+\]</div>
+<p>一次の項はない。それでも \(\tau&gt;\pi\sqrt{m/k}\) なら差は負であり、実際の静止経路より小さな作用をもつ候補がある。長い時間をかけてゆっくり動くと、この候補では積分した位置エネルギーが運動エネルギーを上回るからである。</p></section>
+
+<h2 id="canonical">1.2　正準形式</h2>
+<p>途中の一コマでおもりが原点を通ったとしよう。次に右と左のどちらに動くかを知るには、その瞬間の運動量も記録すればよい。<a href="#eq-el">式 (1.2)</a> の左辺に現れた量を、座標 \(q\) と対にして使う。これが<strong>正準運動量</strong> \(p=\partial L/\partial\dot q\) である。ばねでは \(p=m\dot q\) となり、単位はキログラム・メートル毎秒である。</p>
+<p>位置と運動量から時間変化を読み取れる関数を作ろう。\(L\) の速度を少し変えたときの変化率は \(p\) だから、積 \(p\dot q\) から \(L\) を引くと速度の微小変化に掛かる項が打ち消し合う。そこで \(p\) の定義を速度について解ける場合に、<strong>ハミルトニアン</strong>を \(H=p\dot q-L\) と定義し、右辺の速度を \(q,p,t\) で表す。ばねでは \(\dot q=p/m\) を代入して</p>
+<div class="equation">\[
+ H(q,p)=\frac{p^2}{m}
+ -\left(\frac{p^2}{2m}-\frac{kq^2}{2}\right)
+ =\frac{p^2}{2m}+\frac{kq^2}{2}.
+\]</div>
+<p>この系の \(H\) は運動エネルギーと位置エネルギーの和（ジュール）である。時刻を固定して \(q,p\) を微小量 \(dq,dp\) だけ変えると、積の微分から次の関係が成り立つ。</p>
+<div class="equation">\[
+\begin{aligned}
+dH &amp;=\dot q\,dp+p\,d\dot q
+ -\frac{\partial L}{\partial q}dq
+ -\frac{\partial L}{\partial\dot q}d\dot q\\
+ &amp;=\dot q\,dp-\frac{\partial L}{\partial q}dq .
+\end{aligned}
+\]</div>
+<p>\(dp\) の係数は \(\partial H/\partial p\)、\(dq\) の係数は \(\partial H/\partial q\) である。さらに運動する経路では<a href="#eq-el">式 (1.2)</a> より \(\partial L/\partial q=\dot p\) が成り立つ。こうして位置と運動量を一組の変数（<strong>正準変数</strong>）として追う二つの式、<strong>正準方程式</strong>を得る。</p>
+<div class="equation" id="eq-hamilton">\[
+ \dot q=\frac{\partial H}{\partial p},\qquad
+ \dot p=-\frac{\partial H}{\partial q}. \tag{1.3}
+\]</div>
+<p>ばねでは \(\dot q=p/m,\ \dot p=-kq\) である。最初の式を時間微分し、二番目の式を代入すれば \(m\ddot q=\dot p=-kq\) となる。一つの二階方程式と二つの一階方程式は、同じ運動を記述している。</p>
+
+<h2 id="exercises">確認問題</h2>
+<section class="exercise"><h3>折り返し点から原点まで</h3>
+<p>おもりを \(q=A&gt;0\) で静かに離す。正準方程式を使って \(H\) が保存されることを確かめ、最初に原点を通るときの運動量を求めよう。</p>
+<details><summary>考え方と解答</summary>
+<p>\(H\) を時間微分すると \(dH/dt=(p/m)\dot p+kq\dot q\) である。<a href="#eq-hamilton">式 (1.3)</a> を使えば二項は \(-(p/m)kq+kq(p/m)=0\) と打ち消し合う。初めのエネルギー \(kA^2/2\) は原点ではすべて運動エネルギーなので \(p^2/(2m)=kA^2/2\)。左向きに通過するから \(p=-A\sqrt{mk}\) である。</p></details></section>
+<section class="exercise"><h3>一定の力を加えたばね</h3>
+<p>ばねに加えて一定の力 \(f&gt;0\) が右向きに働く。位置エネルギーが \(V=kq^2/2-fq\) のとき、作用から運動方程式を求め、静止し続ける位置を答えよう。</p>
+<details><summary>考え方と解答</summary>
+<p>\(L=T-V=m\dot q^2/2-kq^2/2+fq\) より、速度で偏微分すると \(m\dot q\)、位置で偏微分すると \(-kq+f\) である。<a href="#eq-el">式 (1.2)</a> により \(m\ddot q=-kq+f\)。\(q=f/k\) で静かに置けば、左向きのばねの力と外力がつり合う。\(f=0\) に戻すと元の平衡位置は原点である。</p></details></section>
+
+<h2 id="summary">章のまとめ</h2>
+<p>ばねの力から得た \(m\ddot q=-kq\) は、固定端で作用の一次の変化をゼロとしても導けた。位置と運動量を指定すれば、同じ運動を \(\dot q=p/m\) と \(\dot p=-kq\) から追える。第2章ではおもりを二つにつなぎ、どんな座標を選べば個々の振動として解けるかを考える。経路に作用を割り当てる考えは第4章の経路積分で、変分から運動方程式を得る手続きは第11章の古典場で再び使う。</p>
+<p><a href="chapter-00.html">前章　場の量子論とは何か</a>　<a href="./">参考書の目次に戻る</a></p>
