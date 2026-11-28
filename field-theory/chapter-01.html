@@ -5,13 +5,217 @@ chapter: 1
 lang: ja
 ---
 <script defer src="../assets/spring-motion.js"></script>
-<header><div class="eyebrow">{% include chapter-label.html %}</div><h1>第1章　古典力学と解析力学</h1><p>力から運動を求める方法を復習し、エネルギーから運動を記述する新しい方法へ進もう。</p><p><small>前提：高校の力学、微分・積分の基本。偏微分と変分は本章で説明する。初読では「発展」と書かれた部分を飛ばしてよい。</small></p></header><div class="note"><strong>この章のゴール</strong><p>ラグランジアンと作用が何を表すかを説明できること。ばねの運動方程式を自分で導けること。そしてハミルトニアンが量子力学への橋渡しになることを知ること。</p></div>{% include chapter-toc.html %}
-<h2 id="s1">1.1　そもそも運動を記述するとは</h2><p>机の上で小さな物体を滑らせることを考えよう。摩擦はないとする。ある時刻に物体がどこにいるかを知りたい。そこで直線上に原点を決め、右向きを正として位置を \(x(t)\) と書く。括弧の \(t\) は、位置が時刻によって変わるという意味だ。</p><figure><svg viewBox="0 0 640 150" role="img" aria-label="直線上の物体と位置、正方向"><path d="M40 106H598l-12 -7m12 7l-12 7" stroke="#526777" fill="none" stroke-width="2"/><path d="M140 96v20M410 96v20" stroke="#526777" stroke-width="2"/><rect x="380" y="49" width="60" height="55" rx="5" fill="#86bdcf"/><path d="M140 132H410" stroke="#267e91" stroke-dasharray="5 4"/><g font-size="15" fill="#233344"><text x="132" y="87">0</text><text x="393" y="38">物体</text><text x="250" y="148">x(t)</text><text x="545" y="90">正方向</text></g></svg><figcaption>図1.1　位置は原点からの符号付き距離として表せる。</figcaption></figure><p>位置がわかれば、どのくらい速く動くかも求められる。短い時間 \(\Delta t\) に位置が \(\Delta x\) だけ変わるとき、平均速度は \(\Delta x/\Delta t\) である。この時間間隔を限りなく短くしたものが瞬間の速度だ。</p>\[v=\frac{dx}{dt}=\dot x,\qquad a=\frac{dv}{dt}=\frac{d^2x}{dt^2}=\ddot x.\]<p>点一つは時間微分、点二つは時間で二回微分することを表す。加速度は速度の変化率であり、速さだけでなく向きの変化も含む。</p><h3>力がわかると、未来の運動がわかる</h3><p>質量を \(m\)、物体に働く合力を \(F\) とすると、ニュートンの運動方程式は</p>\[F=ma=m\ddot x.\]<p>例えば質量 2 kg の物体に右向きに 6 N の一定の力を加えれば、加速度は 3 m/s² となる。初めに静止し、原点にいたなら、1秒後の速度は 3 m/s、位置は 1.5 m だ。</p>\[v(t)=3t,\qquad x(t)=\frac32t^2\]<p>このように力と初期位置・初期速度が与えられれば、適切な条件のもとで運動を予測できる。物理学では、このように時間変化を決める式を<strong>運動方程式</strong>と呼ぶ。</p>
-<h2 id="s2">1.2　ばねの運動を理解する</h2><p>場の量子論を学ぶのに、なぜばねが登場するのだろうか。ばねは、位置に応じて力が変わる系の中でも扱いやすい。また、後に学ぶ自由な場は、適切なモードに分解すると独立した調和振動子の集まりとして扱える。今はその意味がわからなくてもよい。まず一つのばねを理解しよう。</p><figure><svg viewBox="0 0 650 250" role="img" aria-label="ばねの圧縮、自然長、伸長と復元力"><g stroke="#536777" stroke-width="2" fill="none"><path d="M65 20v210M350 10v222" stroke-dasharray="4 5"/><path d="M65 43h20l12 -12 15 24 15 -24 15 24 15 -24 15 24 15 -12h55"/><path d="M65 123h25l22 -12 25 24 25 -24 25 24 25 -24 25 24 25 -12h58"/><path d="M65 203h30l35 -12 35 24 35 -24 35 24 35 -24 35 24 35 -12h70"/></g><g fill="#86bdcf"><rect x="242" y="23" width="60" height="40" rx="4"/><rect x="320" y="103" width="60" height="40" rx="4"/><rect x="410" y="183" width="60" height="40" rx="4"/></g><g stroke="#b34d42" stroke-width="3" fill="none"><path d="M305 43h48l-10 -6m10 6l-10 6M406 203h-48l10 -6m-10 6l10 6"/></g><g font-size="15" fill="#233344"><text x="490" y="47">圧縮：F &gt; 0</text><text x="490" y="127">自然長：F = 0</text><text x="490" y="207">伸長：F &lt; 0</text><text x="330" y="245">x = 0</text></g></svg><figcaption>図1.2　赤い矢印はばねが物体に及ぼす力。力は自然長の位置へ向かう。</figcaption></figure><p>ばねが自然な長さになる位置を \(x=0\) とする。小さな伸び縮みでは、力は変位に比例する（フックの法則）。</p>\[F=-kx\]<p>\(k\) はばね定数で、ばねの硬さを表す正の数である。負号は力が変位と逆向きであることを意味する。運動方程式に代入すると、</p>\[m\ddot x=-kx\quad\Longrightarrow\quad \ddot x=-\frac{k}{m}x.\]<p>位置が正なら加速度は負、位置が負なら加速度は正となる。物体は中心に向かって加速し、中心を通過して反対側へ進む。この繰り返しが単振動である。</p><p>ここで \(x(t)=A\cos(\omega t)\) という候補を考える。\(A\) は振幅、\(\omega\) は振動の速さを決める角振動数だ。微分すると、</p>\[\dot x=-A\omega\sin(\omega t),\qquad \ddot x=-A\omega^2\cos(\omega t)=-\omega^2x.\]<p>運動方程式と一致するには \(\omega^2=k/m\) であればよい。この解は \(t=0\) で \(x=A,\dot x=0\) となる。つまり右へ引いて静かに離した運動を表す。余弦を選んだのは、二回微分すると元の関数の負の定数倍になり、初期条件にも合うからだ。</p><figure><svg id="osc" viewBox="0 0 640 220" role="img" aria-label="単振動の位置の時間変化"><path d="M45 20V180H615M45 100H615" stroke="#a1b2bd" fill="none"/><path id="wave" fill="none" stroke="#267e91" stroke-width="3"/><circle id="dot" r="6" fill="#b34d42"/><g fill="#536777" font-size="14"><text x="10" y="30">A</text><text x="10" y="105">0</text><text x="5" y="173">−A</text><text x="590" y="205">時刻</text></g></svg><label for="phase">時刻を動かす（１周期）</label><input id="phase" type="range" min="0" max="100" value="0"><p id="phaseout" aria-live="polite"></p><figcaption>図1.3　位置の時間変化。折り返し点では速度がゼロになる。</figcaption></figure>
-<h2 id="s3">1.3　力をエネルギーで表す</h2><p>ここまで力を直接使ってきた。しかし、同じ力の情報をエネルギーの形で持つこともできる。</p><h3>運動エネルギー</h3><p>物体が動いていることによるエネルギーを運動エネルギー \(T\) と呼ぶ。</p>\[T=\frac12 m\dot x^2.\]<p>速さが2倍なら運動エネルギーは4倍になる。右向きでも左向きでも同じ速さなら値は同じである。</p><details><summary>なぜ 1/2 が付くのか</summary><p>仕事は力を距離について積分した量である。運動方程式と \(dx= v\,dt\) を用いると、</p>\[W=\int F\,dx=\int m\frac{dv}{dt}v\,dt=\int mv\,dv=\frac12 mv^2-\frac12 mv_0^2.\]<p>したがって仕事による運動エネルギーの増加はこの差に等しい。静止時をゼロとすれば \(T=mv^2/2\) となる。</p></details><h3>位置エネルギー</h3><p>ばねをゆっくり引くには、ばねの力と逆向きに \(kx\) の力を加える必要がある。自然長から位置 \(x\) まで引く仕事は</p>\[V(x)=\int_0^x ku\,du=\frac12 kx^2.\]<p>積分の中の \(u\) は途中の位置を表す仮の変数だ。この仕事は理想的なばねに位置エネルギーとして蓄えられる。逆にエネルギーを位置で微分すれば力が求まる。</p>\[F=-\frac{dV}{dx}=-kx.\]<figure><svg viewBox="0 0 620 235" role="img" aria-label="放物線状の位置エネルギーと力の方向"><path d="M45 190H590M310 210V15" stroke="#8497a3" fill="none"/><path d="M100 30Q310 350 520 30" stroke="#267e91" stroke-width="3" fill="none"/><g stroke="#b34d42" stroke-width="3" fill="none"><path d="M160 110h65l-10 -7m10 7l-10 7M460 110h-65l10 -7m-10 7l10 7"/></g><g fill="#233344" font-size="15"><text x="320" y="25">V(x)</text><text x="575" y="210">x</text><text x="316" y="207">0</text><text x="120" y="98">力</text><text x="475" y="98">力</text></g></svg><figcaption>図1.4　位置エネルギーの坂の下り方向が力の方向。図はエネルギーを描いたもので、実際の物体が坂を滑るわけではない。</figcaption></figure><p>摩擦のないばねでは、運動エネルギーと位置エネルギーが互いに移り変わるが、その合計 \(E=T+V\) は一定である。</p><figure><svg viewBox="0 0 620 145" role="img" aria-label="折り返し点と中心でのエネルギーの分配"><g font-size="15" fill="#233344"><text x="10" y="32">折り返し点</text><text x="10" y="75">途中の例</text><text x="10" y="118">中心</text></g><g fill="#d6a457"><rect x="130" y="12" width="450" height="28"/><rect x="355" y="55" width="225" height="28"/></g><g fill="#66a8c1"><rect x="130" y="55" width="225" height="28"/><rect x="130" y="98" width="450" height="28"/></g></svg><figcaption>図1.5　青：運動エネルギー、黄：位置エネルギー。棒全体の長さは一定。</figcaption></figure><div class="note"><strong>ここまでのポイント</strong><p>力の情報は位置エネルギーにも含まれている。これが、力を直接書かずに運動を記述するための出発点になる。</p></div>
-<h2 id="s4">1.4　なぜ解析力学を学ぶのか</h2><p>ニュートン力学で運動を求められるなら、新しい方法は不要なのではないだろうか。単純な直線運動では確かにそれで十分だ。しかし、系が複雑になると、すべての力を成分ごとに書くのが面倒になる。</p><p>例えば振り子では、おもりは平面内を動くが、糸の長さが一定なので角度一つで位置を指定できる。張力の大きさを逐一求めずに角度の運動を記述できれば便利だ。</p><figure><svg viewBox="0 0 620 235" role="img" aria-label="振り子の角度と座標"><path d="M60 195H300M60 195V20" stroke="#8497a3" fill="none"/><path d="M375 30V205" stroke="#8497a3" stroke-dasharray="5 5"/><path d="M375 30L485 185" stroke="#233344" stroke-width="3"/><circle cx="485" cy="185" r="16" fill="#86bdcf"/><path d="M375 86A56 56 0 0 0 407 76" stroke="#b34d42" fill="none" stroke-width="2"/><circle cx="220" cy="75" r="12" fill="#86bdcf"/><path d="M220 75V195M60 75H220" stroke="#8497a3" stroke-dasharray="4 4"/><g font-size="15" fill="#233344"><text x="205" y="215">x</text><text x="35" y="78">y</text><text x="397" y="104">θ</text><text x="440" y="100">ℓ</text></g></svg><figcaption>図1.6　平面上の位置は通常 x と y で指定するが、長さが固定された振り子なら角度 θ 一つで指定できる。</figcaption></figure><p>このように、系の状態（配置）を指定するのに便利な変数を<strong>一般化座標</strong>と呼び、慣習的に \(q\) と書く。ばねなら \(q=x\)、振り子なら \(q=\theta\) である。新しい物理量を増やしたのではなく、位置の表し方を選び直しただけだ。</p><p>解析力学は、このような座標を使って運動の法則を統一的に表現する枠組みである。これから扱うラグランジュ形式は、理想的な拘束を持つ系にも便利で、後には粒子ではなく場の運動にも拡張できる。</p>
-<h2 id="s5">1.5　ラグランジアンとは何か</h2><p>質量が一定で、一次元を動き、力が位置エネルギー \(V(q)\) から得られる粒子を考える。この範囲では、ニュートンの運動方程式を次のように書き換えられる。</p>\[m\ddot q=-\frac{dV}{dq}.\]<p>ここで左辺を運動エネルギーから作れないか考える。位置と速度を別々の入力とする関数 \(T(q,\dot q)=m\dot q^2/2\) を、速度だけについて微分すると、</p>\[\frac{\partial T}{\partial\dot q}=m\dot q.\]<p>記号 \(\partial\) は偏微分を表す。例えば \(f(a,b)=a^2+b^2\) を \(a\) で偏微分すると \(2a\) になる。もう一方の入力 \(b\) は固定する。ここでも位置を固定して速度だけを変えている。実際の経路では速度は位置の時間微分だが、関数の入力としては区別できる。</p><p>得られた量を実際の運動に沿って時間微分すると、</p>\[\frac{d}{dt}\left(\frac{\partial T}{\partial\dot q}\right)=\frac{d}{dt}(m\dot q)=m\ddot q.\]<p>これで運動方程式の左辺を作れた。右辺は負の位置エネルギーを位置で微分すれば得られる。そこで、二つを一つの関数にまとめよう。</p>\[\boxed{L(q,\dot q)=T-V}\]<p>この関数を<strong>ラグランジアン</strong>と呼ぶ。単位はエネルギーと同じ J だが、全エネルギーそのものではない。この形式の系では、速度で偏微分すれば \(T\) だけが寄与し、位置で偏微分すれば \(-V\) だけが寄与する。</p>\[\frac{\partial L}{\partial\dot q}=m\dot q,\qquad \frac{\partial L}{\partial q}=-\frac{dV}{dq}.\]<p>したがってニュートンの運動方程式は、次の一つの規則で書ける。</p>\[\boxed{\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0}\]<p>これが<strong>オイラー＝ラグランジュ方程式</strong>である。後で作用からも導出する。今は、すでに知っている運動方程式を別の形で表したことが重要だ。</p><div class="note"><strong>なぜ T − V なのか？</strong><p>この単純な系では、位置エネルギーの負の勾配が力になるため、差を選ぶと既知の運動方程式を再現できる。ただし、あらゆる物理系のラグランジアンが必ずこの形になるわけではなく、同じ運動を与えるラグランジアンも一意ではない。ここでは標準的な選択を学んでいる。</p></div><h3>例題：ばねのラグランジアン</h3>\[L=\frac12 m\dot q^2-\frac12 kq^2.\]<p>まず速度で偏微分する。次に位置で偏微分する。最後に第一の結果を時間微分する。</p>\[\begin{aligned}\frac{\partial L}{\partial\dot q}&=m\dot q,\\\frac{\partial L}{\partial q}&=-kq,\\\frac{d}{dt}\frac{\partial L}{\partial\dot q}&=m\ddot q.\end{aligned}\]\[m\ddot q-(-kq)=0\quad\Rightarrow\quad m\ddot q=-kq.\]<p>元の運動方程式が戻ってきた。ばねに新しい力を加えたわけではない。</p>
-<h2 id="s6">1.6　作用：運動の経路全体に数を割り当てる</h2><p>ラグランジアンはある瞬間の位置と速度に対して一つの値を返す関数だった。ここから視点を変え、ある時刻から別の時刻までの運動全体を考える。</p><figure><svg viewBox="0 0 620 220" role="img" aria-label="同一の始点と終点を結ぶ異なる経路"><path d="M50 20V195H590" stroke="#8497a3" fill="none"/><path d="M80 160L550 55" stroke="#267e91" stroke-width="3"/><path d="M80 160Q290 -20 550 55M80 160Q350 240 550 55" stroke="#c58e49" stroke-width="2" fill="none" stroke-dasharray="7 5"/><circle cx="80" cy="160" r="5"/><circle cx="550" cy="55" r="5"/><g fill="#233344" font-size="14"><text x="12" y="25">位置</text><text x="68" y="212">始点</text><text x="530" y="212">終点</text><text x="565" y="185">時刻</text></g></svg><figcaption>図1.7　同じ始点・終点を結ぶ位置の記録。横軸は時間であり、空間内の道の形そのものではない。</figcaption></figure><p>始点と終点が同じでも、途中の動き方は無数に考えられる。これらの候補を区別するため、各経路に沿ってラグランジアンを時間積分した数を定義する。</p>\[\boxed{S[q]=\int_{t_a}^{t_b}L(q(t),\dot q(t),t)\,dt}\]<p>これを<strong>作用（action）</strong>と呼ぶ。単位は J·s である。角括弧 \(S[q]\) は、入力が一つの数ではなく関数 \(q(t)\) 全体であることを表す。このような対応を汎関数という。名前は今は覚えなくてもよい。</p><h3>具体的に作用を計算してみる</h3><p>力のない質量 1 kg の粒子が、0秒に位置0 m、2秒に位置2 m にいるとする。候補Aは一定速度で動く経路 \(q_A(t)=t\)、候補Bは次第に速くなる経路 \(q_B(t)=t^2/2\) とする（数値はSI単位）。位置エネルギーはゼロとする。</p>\[\begin{aligned}S_A&=\int_0^2\frac12(1)^2dt=1\ \mathrm{J\,s},\\ S_B&=\int_0^2\frac12 t^2dt=\frac43\ \mathrm{J\,s}.\end{aligned}\]<p>同じ端点を結んでも作用は異なる。この場合、実際に力が働かない物体の運動は等速運動Aだ。では、一般の系でも作用によって実際の運動を特徴づけられるだろうか。</p>
-<h2 id="s7">1.7　停留作用の原理と変分</h2><p>解析力学では、実際の経路は、両端の位置と時刻を固定して経路をわずかに変えたとき、作用の一次の変化がゼロになるという原理で記述できる。これを<strong>停留作用の原理</strong>と呼ぶ。</p><p>普通の関数 \(f(z)=z^2\) を考えると、\(z=0\) では傾きがゼロである。小さなずれ \(\varepsilon\) による変化は \(\varepsilon^2\) であり、一次の項はない。一方、\(f(z)=-z^2\) でも傾きはゼロだ。つまり停留は必ずしも最小を意味しない。</p><figure><svg viewBox="0 0 620 180" role="img" aria-label="最小点と最大点でともに傾きがゼロ"><g stroke="#a1b2bd" fill="none"><path d="M30 145H290M160 15V155M330 145H590M460 15V155"/></g><g stroke="#267e91" stroke-width="3" fill="none"><path d="M55 25Q160 245 265 25M355 135Q460 -85 565 135"/></g><g stroke="#b34d42" stroke-width="2"><path d="M115 135h90M415 25h90"/></g><g font-size="14" fill="#233344"><text x="130" y="172">最小</text><text x="430" y="172">最大</text></g></svg><figcaption>図1.8　赤い接線は水平。停留条件だけでは最小か最大かは決まらない。</figcaption></figure><h3>経路を少しだけ変えるとは</h3><p>元の経路を \(q(t)\)、ずらし方を表す滑らかな関数を \(\eta(t)\) とする。ずれの大きさを調節する小さな無次元の数を \(\varepsilon\) と書けば、候補の経路は</p>\[q_\varepsilon(t)=q(t)+\varepsilon\eta(t).\]<p>端点を固定するので \(\eta(t_a)=\eta(t_b)=0\) とする。途中を変えれば速度も変わるので、時間微分して</p>\[\dot q_\varepsilon=\dot q+\varepsilon\dot\eta.\]<p>このように関数そのものを変える操作を<strong>変分</strong>という。元の経路が停留している条件は</p>\[\left.\frac{dS[q_\varepsilon]}{d\varepsilon}\right|_{\varepsilon=0}=0\]<p>が許されるすべてのずらし方について成り立つことだ。物体が未来の終点を知り、候補を比較しているという意味ではない。運動の法則を数学的に表現する別の方法である。</p><h3>作用から運動方程式を導く</h3><p>ここでは計算を一段ずつ追う。難しければ結果を確認して次節へ進み、後から戻ってもよい。</p><p><strong>手順1：作用にずらした経路を代入する。</strong></p>\[S[q_\varepsilon]=\int_{t_a}^{t_b}L(q+\varepsilon\eta,\dot q+\varepsilon\dot\eta,t)dt.\]<p><strong>手順2：ずれの大きさで微分する。</strong> ラグランジアンの位置と速度の両方が変わるので、合成関数の微分を使って足し合わせる。</p>\[\left.\frac{dS}{d\varepsilon}\right|_0=\int_{t_a}^{t_b}\left(\frac{\partial L}{\partial q}\eta+\frac{\partial L}{\partial\dot q}\dot\eta\right)dt.\]<p><strong>手順3：二つの項を同じ形にする。</strong> 第一項は \(\eta\)、第二項は \(\dot\eta\) を含む。このままでは一つにまとめにくい。そこで第二項を部分積分する。\(P=\partial L/\partial\dot q\) と一時的に置くと、積の微分から</p>\[\frac{d}{dt}(P\eta)=\dot P\eta+P\dot\eta.\]\[\int_{t_a}^{t_b}P\dot\eta\,dt=[P\eta]_{t_a}^{t_b}-\int_{t_a}^{t_b}\dot P\eta\,dt.\]<p>角括弧は終点での値から始点での値を引くことを表す。両端では \(\eta=0\) なので、この項は消える。結果を手順2へ戻すと</p>\[0=\int_{t_a}^{t_b}\left(\frac{\partial L}{\partial q}-\frac{d}{dt}\frac{\partial L}{\partial\dot q}\right)\eta\,dt.\]<p><strong>手順4：任意のずらし方について成り立つ条件を考える。</strong> 括弧内がある時刻で正で連続なら、その付近だけで正になる滑らかな \(\eta\) を選べば積分は正になる。負の場合も同様だ。どのずらし方でもゼロになるには括弧内が各時刻でゼロでなければならない。</p>\[\boxed{\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0}\]<p>1.5節でニュートン力学から見つけた式と同じだ。作用を出発点にして運動方程式を求められることが確認できた。</p><div class="note"><strong>論理の整理</strong><p>本章では既知のニュートン方程式を再現する L を見つけ、その L について停留作用から同じ式が得られることを確かめた。停留作用の原理をあらゆる物理系に対して証明したわけではない。場の理論では作用を与え、それが予測する運動や対称性を調べるという考え方が重要になる。</p></div>
-<h2 id="s8">1.8　ハミルトニアン：位置と運動量で記述する</h2><p>ばねが中心を通過した瞬間を想像しよう。位置だけでは次に右へ進むのか左へ進むのかわからない。速度も必要だ。これまでは位置と速度で状態を表したが、代わりに位置と運動量を使う方法もある。</p>\[p=\frac{\partial L}{\partial\dot q}\]<p>これを正準運動量と呼ぶ。ばねでは \(p=m\dot q\) となり、よく知っている運動量と一致する。一般の系では必ずしも質量と速度の積ではない。</p><p>ばねでは速度を \(\dot q=p/m\) と書ける。位置と運動量で運動を記述するために次の関数を導入する。</p>\[H(q,p)=p\dot q-L(q,\dot q).\]<p>この関数をハミルトニアンと呼ぶ。ばねの場合、実際に代入すると、</p>\[\begin{aligned}H&=p\dot q-\left(\frac12m\dot q^2-\frac12kq^2\right)\\&=\frac{p^2}{m}-\frac{p^2}{2m}+\frac12kq^2\\&=\frac{p^2}{2m}+\frac12kq^2.\end{aligned}\]<p>この場合は全エネルギーそのものになる。ハミルトニアンから運動を読み取る規則は次の二つだ。</p>\[\boxed{\dot q=\frac{\partial H}{\partial p},\qquad \dot p=-\frac{\partial H}{\partial q}}\]<p>ばねでは \(\dot q=p/m\)、\(\dot p=-kq\) となる。第一式を時間微分して第二式を代入すれば、\(m\ddot q=-kq\) が再び得られる。二階微分の式一つを、一階微分の式二つに書き換えた形だ。</p><details><summary>発展：なぜ H = p q̇ − L と定義するのか</summary><p>時間に陽に依存しない系を考える。速度から運動量への変数の置き換えが可能なとき、H の微小変化を計算する。</p>\[\begin{aligned}dH&=\dot q\,dp+p\,d\dot q-dL\\&=\dot q\,dp+p\,d\dot q-\frac{\partial L}{\partial q}dq-\frac{\partial L}{\partial\dot q}d\dot q\\&=\dot q\,dp-\frac{\partial L}{\partial q}dq.\end{aligned}\]<p>運動量の定義によって速度変化の項が消えた。これが積 \(p\dot q\) を使う理由である。さらにオイラー＝ラグランジュ方程式から \(\partial L/\partial q=\dot p\) なので、</p>\[dH=\dot q\,dp-\dot p\,dq.\]<p>一方、H は q と p の関数なので、その全微分と係数を比較すれば二つの正準方程式を得る。この変数変換をルジャンドル変換という。</p></details><p>量子力学では、ハミルトニアンは状態の時間発展を決める役割を持つ。細部は第3章で学ぶ。今は古典力学にも同じ名前の量があり、運動を決める関数として使えると理解しておこう。</p>
-<h2 id="s9">1.9　場の量子論への橋渡し</h2><p>一つのばねでは一つの座標 \(q(t)\) があればよかった。では、多数のばねで結ばれた物体ならどうだろうか。</p><figure><svg viewBox="0 0 620 140" role="img" aria-label="連結された五つの振動子"><g stroke="#536777" stroke-width="2" fill="none"><path d="M60 65h20l10 -10 15 20 15 -20 15 20 10 -10h20M165 65h20l10 -10 15 20 15 -20 15 20 10 -10h20M270 65h20l10 -10 15 20 15 -20 15 20 10 -10h20M375 65h20l10 -10 15 20 15 -20 15 20 10 -10h20"/></g><g fill="#86bdcf"><circle cx="60" cy="65" r="18"/><circle cx="165" cy="65" r="18"/><circle cx="270" cy="65" r="18"/><circle cx="375" cy="65" r="18"/><circle cx="480" cy="65" r="18"/></g><g font-size="16" fill="#233344"><text x="48" y="110">q₁</text><text x="153" y="110">q₂</text><text x="258" y="110">q₃</text><text x="363" y="110">q₄</text><text x="468" y="110">q₅</text></g></svg><figcaption>図1.9　多数の振動子。それぞれの変位は時間によって変化する。</figcaption></figure><p>それぞれに \(q_1(t),q_2(t),\ldots\) を割り当てる。隣同士の変位の差によってばねの力が生まれる。間隔を小さくし、適切な連続極限を考えると、離散的な番号の代わりに空間の位置 \(x\) を使う変位の関数 \(\phi(x,t)\) が現れる。これが場をイメージする一つの方法だ。</p><p>ただし、素粒子の場が実際に小さなばねでできているという意味ではない。連結振動子は場の数学的構造を理解するための模型である。次章では複数の自由度を扱う数学を学び、第11章で場の作用と運動方程式へ進む。</p><h2 id="s10">1.10　まとめと確認問題</h2><table><thead><tr><th>概念</th><th>本章での意味</th></tr></thead><tbody><tr><td>ニュートン方程式</td><td>合力が加速度を決める。</td></tr><tr><td>ラグランジアン L</td><td>本章の系では T − V。運動方程式を作る関数。</td></tr><tr><td>作用 S</td><td>L を経路に沿って時間積分した値。</td></tr><tr><td>停留作用</td><td>経路の微小変化に対して作用の一次変化がゼロ。</td></tr><tr><td>ハミルトニアン H</td><td>位置と正準運動量から運動を生成する関数。</td></tr></tbody></table><h3>問題1　記号を読む</h3><p>\(q(t)=2t^2\) の速度と加速度を求めよ。また \(q\) が位置なら、速度と加速度の単位は何か。</p><details><summary>解答を見る</summary><p>\(\dot q=4t\)、\(\ddot q=4\)。SI単位では速度は m/s、加速度は m/s²。係数2は m/s² の次元を持つ。</p></details><h3>問題2　自由粒子</h3><p>\(L=m\dot q^2/2\) から運動方程式を導き、その物理的意味を説明せよ。</p><details><summary>ヒントと解答</summary><p>位置で偏微分するとゼロ、速度で偏微分すると \(m\dot q\)。したがって \(m\ddot q=0\)。加速度がゼロなので速度は一定である。</p></details><h3>問題3　重力を受ける粒子</h3><p>鉛直上向きを正とし、位置エネルギーを \(V=mgq\) とする。ラグランジアンを書き、運動方程式を求めよ。</p><details><summary>解答を見る</summary>\[L=\frac12m\dot q^2-mgq,\quad \frac{\partial L}{\partial q}=-mg,\quad \frac{\partial L}{\partial\dot q}=m\dot q.\]<p>よって \(m\ddot q=-mg\)、すなわち \(\ddot q=-g\)。負号は下向きの加速度を意味する。</p></details><h3>問題4　言葉で説明する</h3><p>ラグランジアンと作用は何が違うか。また、停留作用の原理は「作用が必ず最小になる」という意味か。</p><details><summary>解答を見る</summary><p>L は各瞬間に位置と速度から決まる値。S は経路全体を入力とし、L の時間積分で得られる。停留は一次の変化がゼロという条件で、最小とは限らない。</p></details><h3>問題5　発展：ばねのエネルギー保存</h3><p>正準方程式を使い、\(H=p^2/(2m)+kq^2/2\) が時間に依存せず保存されることを示せ。</p><details><summary>解答を見る</summary>\[\frac{dH}{dt}=\frac{p}{m}\dot p+kq\dot q=\frac{p}{m}(-kq)+kq\frac{p}{m}=0.\]<p>したがって運動中に全エネルギーは変化しない。</p></details>
+<header><div class="eyebrow">{% include chapter-label.html %}</div>
+<h1>第1章　古典力学と解析力学</h1>
+<p>力から運動を求める方法を復習し、エネルギーから運動を記述する新しい方法へ進もう。</p>
+<p><small>前提：高校の力学と、一変数の微分・積分（傾き、面積、多項式の計算）。合成関数の微分、偏微分、変分は使うところで説明する。初読では「発展」と書かれた部分を飛ばしてよい。</small></p></header><div class="note"><strong>この章のゴール</strong>
+<p>ばねに働く力から運動を予測し、作用からも同じ運動方程式を導く。ラグランジアンと作用がそれぞれ何を入力に取るかを説明する。最後に、位置と運動量から次の瞬間の運動を読み取る。</p></div>{% include chapter-toc.html %}
+<h2 id="s1">1.1　そもそも運動を記述するとは</h2>
+<p>机の上で小さな物体を滑らせることを考えよう。摩擦はないとする。ある時刻に物体がどこにいるかを知りたい。そこで直線上に原点を決め、右向きを正として位置を \(x(t)\) と書く。括弧の \(t\) は、位置が時刻によって変わるという意味だ。</p>
+<p><a href="#fig-position">図1-1</a>では、原点から物体までを正方向に測る。</p>
+<figure id="fig-position"><svg viewBox="0 0 640 150" role="img" aria-labelledby="title-position desc-position"><title id="title-position">直線上の物体と位置、正方向</title><desc id="desc-position">位置は原点からの符号付き距離として表せる。</desc><path d="M40 106H598l-12 -7m12 7l-12 7" stroke="#526777" fill="none" stroke-width="2"/><path d="M140 96v20M410 96v20" stroke="#526777" stroke-width="2"/><rect x="380" y="49" width="60" height="55" rx="5" fill="#86bdcf"/><path d="M140 132H410" stroke="#267e91" stroke-dasharray="5 4"/><g font-size="15" fill="#233344"><text x="132" y="87">0</text><text x="393" y="38">物体</text><text x="250" y="148">x(t)</text><text x="545" y="90">正方向</text></g></svg>
+<figcaption>図1-1　位置は原点からの符号付き距離として表せる。</figcaption></figure>
+<p>位置がわかれば、どのくらい速く動くかも求められる。短い時間 \(\Delta t\) に位置が \(\Delta x\) だけ変わるとき、平均速度は \(\Delta x/\Delta t\) である。この時間間隔を限りなく短くしたものが瞬間の速度だ。</p>
+<div class="equation">\[v=\frac{dx}{dt}=\dot x,\qquad a=\frac{dv}{dt}=\frac{d^2x}{dt^2}=\ddot x.\]</div>
+<p>点一つは時間微分、点二つは時間で二回微分することを表す。加速度は速度の変化率であり、速さだけでなく向きの変化も含む。</p>
+<h3>力がわかると、未来の運動がわかる</h3>
+<p>質量を \(m\)、物体に働く合力を \(F\) とすると、ニュートンの運動方程式は</p>
+<div class="equation">\[F=ma=m\ddot x.\]</div>
+<p>例えば質量 2 kg の物体に働く合力が右向きに 6 N なら、加速度は 6 ÷ 2 = 3 m/s² となる。この力が一定なら速度は毎秒 3 m/s ずつ増える。初めに静止していれば、1秒後の速度は 3 m/s だ。速度が一定の割合で増えるので、この1秒間の平均速度は最初と最後の平均の 1.5 m/s になる。原点から出発した物体は右へ 1.5 m 進む。時刻を秒、速度と位置をSI単位で表した数値の式は次の通りである。</p>
+<div class="equation">\[v(t)=3t,\qquad x(t)=\frac32t^2\]</div>
+<p>このように力と初期位置・初期速度が与えられれば、適切な条件のもとで運動を予測できる。物理学では、このように時間変化を決める式を<strong>運動方程式</strong>と呼ぶ。</p>
+<h2 id="s2">1.2　ばねの運動を理解する</h2>
+<p>場の量子論を学ぶのに、なぜばねが登場するのだろうか。ばねは、位置に応じて力が変わる系の中でも扱いやすい。また、後に学ぶ自由な場は、適切なモードに分解すると独立した調和振動子の集まりとして扱える。今はその意味がわからなくてもよい。まず一つのばねを理解しよう。</p>
+<p><a href="#fig-restoring-force">図1-2</a>で、圧縮したときと伸ばしたときで、矢印の向きを比べよう。</p>
+<figure id="fig-restoring-force"><svg viewBox="0 0 650 250" role="img" aria-labelledby="title-restoring-force desc-restoring-force"><title id="title-restoring-force">ばねの圧縮、自然長、伸長と復元力</title><desc id="desc-restoring-force">赤い矢印はばねが物体に及ぼす力。力は自然長の位置へ向かう。</desc><g stroke="#536777" stroke-width="2" fill="none"><path d="M65 20v210M350 10v222" stroke-dasharray="4 5"/><path d="M65 43h20l12 -12 15 24 15 -24 15 24 15 -24 15 24 15 -12h55"/><path d="M65 123h25l22 -12 25 24 25 -24 25 24 25 -24 25 24 25 -12h58"/><path d="M65 203h30l35 -12 35 24 35 -24 35 24 35 -24 35 24 35 -12h70"/></g><g fill="#86bdcf"><rect x="242" y="23" width="60" height="40" rx="4"/><rect x="320" y="103" width="60" height="40" rx="4"/><rect x="410" y="183" width="60" height="40" rx="4"/></g><g stroke="#b34d42" stroke-width="3" fill="none"><path d="M305 43h48l-10 -6m10 6l-10 6M406 203h-48l10 -6m-10 6l10 6"/></g><g font-size="15" fill="#233344"><text x="490" y="47">圧縮：F &gt; 0</text><text x="490" y="127">自然長：F = 0</text><text x="490" y="207">伸長：F &lt; 0</text><text x="330" y="245">x = 0</text></g></svg>
+<figcaption>図1-2　赤い矢印はばねが物体に及ぼす力。力は自然長の位置へ向かう。</figcaption></figure>
+<p>ばねが自然な長さになる位置を \(x=0\) とする。小さな伸び縮みでは、力は変位に比例する（フックの法則）。</p>
+<div class="equation">\[F=-kx\]</div>
+<p>\(k\) はばね定数（N/m）で、ばねの硬さを表す正の数である。負号は力が変位と逆向きであることを意味する。運動方程式に代入すると、</p>
+<div class="equation">\[m\ddot x=-kx\quad\Longrightarrow\quad \ddot x=-\frac{k}{m}x.\]</div>
+<p>位置が正なら加速度は負、位置が負なら加速度は正となる。物体は中心に向かって加速し、中心を通過して反対側へ進む。この繰り返しが単振動である。</p>
+<p>ここで \(x(t)=A\cos(\omega t)\) という候補を考える。\(A\) は振幅、\(\omega\) は一秒あたりの位相角の増加量を表す角振動数（rad/s）だ。まず余弦の中の角度を \(u=\omega t\) と置く。角振動数が一定なら、時間が \(\Delta t\) だけ進む間に角度は \(\Delta u=\omega\Delta t\) だけ増える。位置の変化率を知るには、「角度あたりの位置の変化」に「時間あたりの角度の変化」を掛ければよい。実際、平均の変化率を二つに分けてから時間間隔をゼロに近づけると、</p>
+
+<div class="equation">\[
+\frac{\Delta x}{\Delta t}
+=\frac{\Delta x}{\Delta u}\frac{\Delta u}{\Delta t}
+\quad\longrightarrow\quad
+\frac{dx}{dt}=\frac{dx}{du}\frac{du}{dt}.
+\]</div>
+
+<p>これが合成関数の微分である。角度をラジアンで測ると、余弦の傾きは \(-\sin u\)、正弦の傾きは \(\cos u\) になる。\(A\cos u\) の傾きに \(du/dt=\omega\) を掛けると速度が得られる。速度を時間微分するときも角度を経由するので、もう一度 \(\omega\) が掛かる。</p>
+<div class="equation">\[\dot x=-A\omega\sin(\omega t),\qquad \ddot x=-A\omega^2\cos(\omega t)=-\omega^2x.\]</div>
+<p>運動方程式と一致するには \(\omega^2=k/m\) であればよい。この解は \(t=0\) で \(x=A,\dot x=0\) となる。つまり右へ引いて静かに離した運動を表す。余弦を選んだのは、二回微分すると元の関数の負の定数倍になり、初期条件にも合うからだ。</p>
+<p><a href="#fig-oscillation">図1-3</a>で、周期の四分の一では位置はどこか。その点で曲線を右へたどると上るか、下るか。予想してから時刻を25%に動かし、傾きと速度の符号を比べよう。</p>
+<figure id="fig-oscillation"><svg id="osc" viewBox="0 0 640 220" role="img" aria-labelledby="title-oscillation desc-oscillation"><title id="title-oscillation">単振動の位置の時間変化</title><desc id="desc-oscillation">横軸は時刻、縦軸は変位。右端から静かに放すと変位は正の最大値から減少し、四分の一周期でゼロ、半周期で負の最大変位に達する。</desc><path d="M45 20V180H615M45 100H615" stroke="#a1b2bd" fill="none"/><path id="wave" d="M45.00 30.00 L50.65 30.14 L56.30 30.55 L61.95 31.24 L67.60 32.20 L73.25 33.43
+        L78.90 34.92 L84.55 36.66 L90.20 38.66 L95.85 40.90 L101.50 43.37 L107.15 46.06
+        L112.80 48.97 L118.45 52.08 L124.10 55.38 L129.75 58.86 L135.40 62.49 L141.05 66.28
+        L146.70 70.20 L152.35 74.23 L158.00 78.37 L163.65 82.59 L169.30 86.88 L174.95 91.23
+        L180.60 95.60 L186.25 100.00 L191.90 104.40 L197.55 108.77 L203.20 113.12 L208.85 117.41
+        L214.50 121.63 L220.15 125.77 L225.80 129.80 L231.45 133.72 L237.10 137.51 L242.75 141.14
+        L248.40 144.62 L254.05 147.92 L259.70 151.03 L265.35 153.94 L271.00 156.63 L276.65 159.10
+        L282.30 161.34 L287.95 163.34 L293.60 165.08 L299.25 166.57 L304.90 167.80 L310.55 168.76
+        L316.20 169.45 L321.85 169.86 L327.50 170.00 L333.15 169.86 L338.80 169.45 L344.45 168.76
+        L350.10 167.80 L355.75 166.57 L361.40 165.08 L367.05 163.34 L372.70 161.34 L378.35 159.10
+        L384.00 156.63 L389.65 153.94 L395.30 151.03 L400.95 147.92 L406.60 144.62 L412.25 141.14
+        L417.90 137.51 L423.55 133.72 L429.20 129.80 L434.85 125.77 L440.50 121.63 L446.15 117.41
+        L451.80 113.12 L457.45 108.77 L463.10 104.40 L468.75 100.00 L474.40 95.60 L480.05 91.23
+        L485.70 86.88 L491.35 82.59 L497.00 78.37 L502.65 74.23 L508.30 70.20 L513.95 66.28
+        L519.60 62.49 L525.25 58.86 L530.90 55.38 L536.55 52.08 L542.20 48.97 L547.85 46.06
+        L553.50 43.37 L559.15 40.90 L564.80 38.66 L570.45 36.66 L576.10 34.92 L581.75 33.43
+        L587.40 32.20 L593.05 31.24 L598.70 30.55 L604.35 30.14 L610.00 30.00" fill="none" stroke="#267e91" stroke-width="3"/><circle id="dot" cx="45" cy="30" r="6" fill="#b34d42"/><g fill="#536777" font-size="14"><text x="10" y="30">A</text><text x="10" y="105">0</text><text x="5" y="173">−A</text><text x="590" y="205">時刻</text></g></svg><label for="phase">時刻を動かす（１周期）</label><input id="phase" type="range" disabled min="0" max="100" value="0">
+<p id="phaseout" aria-live="polite">周期の 0%：変位 / 振幅 = 1.00、速度 / 最大速さ = 0.00</p>
+<figcaption>図1-3　一周期の位置の時間変化。四分の一周期では位置はゼロ、曲線は右下がりで速度は負になる。折り返し点では接線は水平で速度はゼロになる。</figcaption></figure>
+<h2 id="s3">1.3　力をエネルギーで表す</h2>
+<p>ここまで力を直接使ってきた。しかし、同じ力の情報をエネルギーの形で持つこともできる。</p>
+<h3>運動エネルギー</h3>
+<p>物体が動いていることによるエネルギーを運動エネルギー \(T\) と呼ぶ。</p>
+<div class="equation">\[T=\frac12 m\dot x^2.\]</div>
+<p>速さが2倍なら運動エネルギーは4倍になる。右向きでも左向きでも同じ速さなら値は同じである。</p>
+<details><summary>なぜ 1/2 が付くのか</summary>
+<p>仕事は力を距離について積分した量である。運動方程式と \(dx= v\,dt\) を用いると、</p>
+<div class="equation">\[W=\int F\,dx=\int m\frac{dv}{dt}v\,dt=\int mv\,dv=\frac12 mv^2-\frac12 mv_0^2.\]</div>
+<p>したがって仕事による運動エネルギーの増加はこの差に等しい。静止時をゼロとすれば \(T=mv^2/2\) となる。</p></details>
+<h3>位置エネルギー</h3>
+<p>ばねをゆっくり引くには、ばねの力と逆向きに \(kx\) の力を加える必要がある。自然長から位置 \(x\) まで引く仕事は</p>
+<div class="equation">\[V(x)=\int_0^x ku\,du=\frac12 kx^2.\]</div>
+<p>積分の中の \(u\) は途中の位置を表す仮の変数だ。この仕事は理想的なばねに位置エネルギーとして蓄えられる。逆にエネルギーを位置で微分すれば力が求まる。小さな距離だけ外へ引く間に蓄えるエネルギーをその距離で割ると、ゆっくり引くための外力になる。ばねが物体に及ぼす力は逆向きなので負号が付く。</p>
+<div class="equation">\[F=-\frac{dV}{dx}=-kx.\]</div>
+
+<p><a href="#fig-potential">図1-4</a>で、曲線の右半分で位置を増やすとエネルギーは増える。その場所での力の向きを矢印で確かめよう。</p>
+<figure id="fig-potential"><svg viewBox="0 0 620 235" role="img" aria-labelledby="title-potential desc-potential"><title id="title-potential">放物線状の位置エネルギーと力の方向</title><desc id="desc-potential">位置エネルギーの坂の下り方向が力の方向。図はエネルギーを描いたもので、実際の物体が坂を滑るわけではない。</desc><path d="M45 190H590M310 210V15" stroke="#8497a3" fill="none"/><path d="M100 30Q310 350 520 30" stroke="#267e91" stroke-width="3" fill="none"/><g stroke="#b34d42" stroke-width="3" fill="none"><path d="M160 110h65l-10 -7m10 7l-10 7M460 110h-65l10 -7m-10 7l10 7"/></g><g fill="#233344" font-size="15"><text x="320" y="25">V(x)</text><text x="575" y="210">x</text><text x="316" y="207">0</text><text x="120" y="98">力</text><text x="475" y="98">力</text></g></svg>
+<figcaption>図1-4　位置エネルギーの坂の下り方向が力の方向。図はエネルギーを描いたもので、実際の物体が坂を滑るわけではない。</figcaption></figure>
+<p>摩擦のないばねでは、運動エネルギーと位置エネルギーが互いに移り変わるが、その合計 \(E=T+V\) は一定である。</p>
+<p><a href="#fig-energy">図1-5</a>で、折り返し点から中心まで、どちらのエネルギーが増えるかを棒の内訳で読もう。</p>
+<figure id="fig-energy"><svg viewBox="0 0 620 145" role="img" aria-labelledby="title-energy desc-energy"><title id="title-energy">折り返し点と中心でのエネルギーの分配</title><desc id="desc-energy">青：運動エネルギー、黄：位置エネルギー。棒全体の長さは一定。</desc><g font-size="15" fill="#233344"><text x="10" y="32">折り返し点</text><text x="10" y="75">途中の例</text><text x="10" y="118">中心</text></g><g fill="#d6a457"><rect x="130" y="12" width="450" height="28"/><rect x="355" y="55" width="225" height="28"/></g><g fill="#66a8c1"><rect x="130" y="55" width="225" height="28"/><rect x="130" y="98" width="450" height="28"/></g></svg>
+<figcaption>図1-5　折り返し点では全量が位置エネルギー（黄）、中心では全量が運動エネルギー（青）である。中央の行は両者が等しくなる位置を示す。棒全体の長さは一定である。</figcaption></figure><div class="note"><strong>ここまでのポイント</strong>
+<p>力の情報は位置エネルギーにも含まれている。これが、力を直接書かずに運動を記述するための出発点になる。</p></div>
+<h2 id="s4">1.4　なぜ解析力学を学ぶのか</h2>
+<p>ニュートン力学で運動を求められるなら、新しい方法は不要なのではないだろうか。単純な直線運動では確かにそれで十分だ。しかし、系が複雑になると、すべての力を成分ごとに書くのが面倒になる。</p>
+<p>例えば振り子では、おもりは平面内を動くが、糸の長さが一定なので角度一つで位置を指定できる。張力の大きさを逐一求めずに角度の運動を記述できれば便利だ。</p>
+<p><a href="#fig-pendulum">図1-6</a>で、左の図では二つの座標を読む。右の図では糸の長さが決まっているとき、角度からおもりの位置を指せる。</p>
+<figure id="fig-pendulum"><svg viewBox="0 0 620 235" role="img" aria-labelledby="title-pendulum desc-pendulum"><title id="title-pendulum">振り子の角度と座標</title><desc id="desc-pendulum">平面上の位置は通常 x と y で指定するが、長さが固定された振り子なら角度 θ 一つで指定できる。</desc><path d="M60 195H300M60 195V20" stroke="#8497a3" fill="none"/><path d="M375 30V205" stroke="#8497a3" stroke-dasharray="5 5"/><path d="M375 30L485 185" stroke="#233344" stroke-width="3"/><circle cx="485" cy="185" r="16" fill="#86bdcf"/><path d="M375 86A56 56 0 0 0 407 76" stroke="#b34d42" fill="none" stroke-width="2"/><circle cx="220" cy="75" r="12" fill="#86bdcf"/><path d="M220 75V195M60 75H220" stroke="#8497a3" stroke-dasharray="4 4"/><g font-size="15" fill="#233344"><text x="205" y="215">x</text><text x="35" y="78">y</text><text x="397" y="104">θ</text><text x="440" y="100">ℓ</text></g></svg>
+<figcaption>図1-6　平面上の位置は通常 x と y で指定するが、長さが固定された振り子なら角度 θ 一つで指定できる。</figcaption></figure>
+<p>このように、系の配置を指定するのに便利な変数を<strong>一般化座標</strong>と呼び、慣習的に \(q\) と書く。ばねなら \(q=x\)、振り子なら \(q=\theta\) である。新しい物理量を増やしたのではなく、位置の表し方を選び直しただけだ。</p>
+<p>解析力学は、このような座標を使って運動の法則を統一的に表現する枠組みである。これから扱うラグランジュ形式は、理想的な拘束を持つ系にも便利で、後には粒子ではなく場の運動にも拡張できる。</p>
+<h2 id="s5">1.5　ラグランジアンとは何か</h2>
+<p>質量が一定で、一次元を動き、力が位置エネルギー \(V(q)\) から得られる粒子を考える。この範囲では、ニュートンの運動方程式を次のように書き換えられる。</p>
+<div class="equation">\[m\ddot q=-\frac{dV}{dq}.\]</div>
+<p>ここで左辺を運動エネルギーから作れないか考える。位置と速度を別々の入力とする関数 \(T(q,\dot q)=m\dot q^2/2\) を、速度だけについて微分すると、</p>
+<div class="equation">\[\frac{\partial T}{\partial\dot q}=m\dot q.\]</div>
+<p>記号 \(\partial\) は偏微分を表す。例えば \(f(a,b)=a^2+b^2\) を \(a\) で偏微分すると \(2a\) になる。もう一方の入力 \(b\) は固定する。ここでも位置を固定して速度だけを変えている。実際の経路では速度は位置の時間微分だが、関数の入力としては区別できる。</p>
+<p>得られた量を実際の運動に沿って時間微分すると、</p>
+<div class="equation">\[\frac{d}{dt}\left(\frac{\partial T}{\partial\dot q}\right)=\frac{d}{dt}(m\dot q)=m\ddot q.\]</div>
+<p>これで運動方程式の左辺を作れた。右辺は負の位置エネルギーを位置で微分すれば得られる。そこで、二つを一つの関数にまとめよう。</p>
+<div class="equation">\[\boxed{L(q,\dot q)=T-V}\]</div>
+<p>この関数を<strong>ラグランジアン</strong>と呼ぶ。単位はエネルギーと同じ J だが、全エネルギーそのものではない。この形式の系では、速度で偏微分すれば \(T\) だけが寄与し、位置で偏微分すれば \(-V\) だけが寄与する。</p>
+<div class="equation">\[\frac{\partial L}{\partial\dot q}=m\dot q,\qquad \frac{\partial L}{\partial q}=-\frac{dV}{dq}.\]</div>
+<p>したがってニュートンの運動方程式は、次の一つの規則で書ける。</p>
+<div class="equation" id="eq-euler-lagrange">\[\boxed{\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0}\tag{1.1}\]</div>
+<p>これが<strong>オイラー＝ラグランジュ方程式</strong>である。後で作用からも導出する。今は、すでに知っている運動方程式を別の形で表したことが重要だ。</p><div class="note"><strong>なぜ T − V なのか？</strong>
+<p>この単純な系では、位置エネルギーの負の勾配が力になるため、差を選ぶと既知の運動方程式を再現できる。ただし、あらゆる物理系のラグランジアンが必ずこの形になるわけではなく、同じ運動を与えるラグランジアンも一意ではない。ここでは標準的な選択を学んでいる。</p></div>
+<h3>例題：ばねのラグランジアン</h3>
+<div class="equation">\[L=\frac12 m\dot q^2-\frac12 kq^2.\]</div>
+<p>まず速度で偏微分する。次に位置で偏微分する。最後に第一の結果を時間微分する。</p>
+<div class="equation">\[\begin{aligned}\frac{\partial L}{\partial\dot q}&=m\dot q,\\\frac{\partial L}{\partial q}&=-kq,\\\frac{d}{dt}\frac{\partial L}{\partial\dot q}&=m\ddot q.\end{aligned}\]</div>
+
+<div class="equation">\[m\ddot q-(-kq)=0\quad\Rightarrow\quad m\ddot q=-kq.\]</div>
+<p>元の運動方程式が戻ってきた。ばねに新しい力を加えたわけではない。</p>
+<h2 id="s6">1.6　作用：運動の経路全体に数を割り当てる</h2>
+<p>ラグランジアンはある瞬間の位置と速度に対して一つの値を返す関数だった。ここから視点を変え、ある時刻から別の時刻までの運動全体を考える。</p>
+<p><a href="#fig-paths">図1-7</a>から実線と破線を一本ずつ選び、途中の同じ時刻で高さと傾きを比べよう。</p>
+<figure id="fig-paths"><svg viewBox="0 0 620 220" role="img" aria-labelledby="title-paths desc-paths"><title id="title-paths">同一の始点と終点を結ぶ異なる経路</title><desc id="desc-paths">同じ始点・終点を結ぶ位置の記録。横軸は時間であり、空間内の道の形そのものではない。</desc><path d="M50 20V195H590" stroke="#8497a3" fill="none"/><path d="M80 160L550 55" stroke="#267e91" stroke-width="3"/><path d="M80 160Q290 -20 550 55M80 160Q350 240 550 55" stroke="#c58e49" stroke-width="2" fill="none" stroke-dasharray="7 5"/><circle cx="80" cy="160" r="5"/><circle cx="550" cy="55" r="5"/><g fill="#233344" font-size="14"><text x="12" y="25">位置</text><text x="68" y="212">始点</text><text x="530" y="212">終点</text><text x="565" y="185">時刻</text></g></svg>
+<figcaption>図1-7　同じ始点・終点を結ぶ位置の記録。横軸は時間であり、空間内の道の形そのものではない。</figcaption></figure>
+<p>始点と終点が同じでも、途中の動き方は無数に考えられる。これらの候補を区別するため、各経路に沿ってラグランジアンを時間積分した数を定義する。</p>
+<div class="equation">\[\boxed{S[q]=\int_{t_a}^{t_b}L(q(t),\dot q(t),t)\,dt}\]</div>
+<p>これを<strong>作用（action）</strong>と呼ぶ。単位は J·s である。角括弧 \(S[q]\) は、入力が一つの数ではなく関数 \(q(t)\) 全体であることを表す。積分の下端と上端は出発時刻と到着時刻で、候補を変えても共通である。このような関数から数への対応を汎関数という。名前は今は覚えなくてもよい。</p>
+<h3>具体的に作用を計算してみる</h3>
+<p>力のない質量 1 kg の粒子が、0秒に位置0 m、2秒に位置2 m にいるとする。候補Aは一定速度で動く経路 \(q_A(t)=t\)、候補Bは次第に速くなる経路 \(q_B(t)=t^2/2\) とする（数値はSI単位）。位置エネルギーはゼロとする。</p>
+<div class="equation">\[\begin{aligned}S_A&=\int_0^2\frac12(1)^2dt=1\ \mathrm{J\,s},\\ S_B&=\int_0^2\frac12 t^2dt=\frac43\ \mathrm{J\,s}.\end{aligned}\]</div>
+<p>同じ端点を結んでも作用は異なる。この場合、実際に力が働かない物体の運動は等速運動Aだ。では、一般の系でも作用によって実際の運動を特徴づけられるだろうか。</p>
+<h2 id="s7">1.7　停留作用の原理と変分</h2>
+<p>解析力学では、実際の経路は、両端の位置と時刻を固定して経路をわずかに変えたとき、作用の一次の変化がゼロになるという原理で記述できる。これを<strong>停留作用の原理</strong>と呼ぶ。</p>
+<p>普通の関数 \(f(z)=z^2\) を考えると、\(z=0\) では傾きがゼロである。小さなずれ \(\varepsilon\) による変化は \(\varepsilon^2\) であり、一次の項はない。一方、\(f(z)=-z^2\) でも傾きはゼロだ。つまり停留は必ずしも最小を意味しない。</p>
+<p><a href="#fig-stationary">図1-8</a>で、二本の水平な接線を見比べよう。少し横にずらすと、左の曲線では値が増え、右では減る。</p>
+<figure id="fig-stationary"><svg viewBox="0 0 620 180" role="img" aria-labelledby="title-stationary desc-stationary"><title id="title-stationary">最小点と最大点でともに傾きがゼロ</title><desc id="desc-stationary">赤い接線は水平。停留条件だけでは最小か最大かは決まらない。</desc><g stroke="#a1b2bd" fill="none"><path d="M30 145H290M160 15V155M330 145H590M460 15V155"/></g><g stroke="#267e91" stroke-width="3" fill="none"><path d="M55 25Q160 245 265 25M355 135Q460 -85 565 135"/></g><g stroke="#b34d42" stroke-width="2"><path d="M115 135h90M415 25h90"/></g><g font-size="14" fill="#233344"><text x="130" y="172">最小</text><text x="430" y="172">最大</text></g></svg>
+<figcaption>図1-8　赤い接線は水平。停留条件だけでは最小か最大かは決まらない。</figcaption></figure>
+<h3>経路を少しだけ変えるとは</h3>
+<p>元の経路を \(q(t)\)、ずらし方を表す滑らかな関数を \(\eta(t)\) とする。ずれの大きさを調節する小さな無次元の数を \(\varepsilon\) と書けば、候補の経路は</p>
+<div class="equation">\[q_\varepsilon(t)=q(t)+\varepsilon\eta(t).\]</div>
+<p>端点を固定するので \(\eta(t_a)=\eta(t_b)=0\) とする。途中を変えれば速度も変わるので、時間微分して</p>
+<div class="equation">\[\dot q_\varepsilon=\dot q+\varepsilon\dot\eta.\]</div>
+<p>このように関数そのものを変える操作を<strong>変分</strong>という。元の経路が停留している条件は</p>
+<div class="equation">\[\left.\frac{dS[q_\varepsilon]}{d\varepsilon}\right|_{\varepsilon=0}=0\]</div>
+<p>が許されるすべてのずらし方について成り立つことだ。物体が未来の終点を知り、候補を比較しているという意味ではない。運動の法則を数学的に表現する別の方法である。</p>
+<h3>作用から運動方程式を導く</h3>
+<p>ここで知りたいのは、経路全体に課した条件から、各瞬間の運動をどう取り出せるかである。まずずらし方を一つ選んで作用の傾きを計算し、最後にずらし方を自由に選べることを使う。</p>
+<p><strong>手順1：作用にずらした経路を代入する。</strong></p>
+<div class="equation">\[S[q_\varepsilon]=\int_{t_a}^{t_b}L(q+\varepsilon\eta,\dot q+\varepsilon\dot\eta,t)dt.\]</div>
+<p><strong>手順2：ずれの大きさで微分する。</strong> 時刻 \(t\) を一つ選び、ずれの大きさ \(\varepsilon\) だけを動かす。位置の入力 \(q+\varepsilon\eta\) の変化率は \(\eta\)、速度の入力 \(\dot q+\varepsilon\dot\eta\) の変化率は \(\dot\eta\) である。それぞれに、その入力に対する \(L\) の偏微分を掛け、二つの寄与を足す。最後に \(\varepsilon=0\) とすれば、元の経路での傾きを読める。</p>
+<div class="equation">\[\left.\frac{dS}{d\varepsilon}\right|_0=\int_{t_a}^{t_b}\left(\frac{\partial L}{\partial q}\eta+\frac{\partial L}{\partial\dot q}\dot\eta\right)dt.\]</div>
+<p><strong>手順3：二つの項を同じ形にする。</strong> 第一項は \(\eta\)、第二項は \(\dot\eta\) を含む。このままでは一つにまとめにくい。そこで第二項を部分積分する。\(P=\partial L/\partial\dot q\) と一時的に置くと、積の微分から</p>
+<div class="equation">\[\frac{d}{dt}(P\eta)=\dot P\eta+P\dot\eta.\]</div>
+
+<div class="equation">\[\int_{t_a}^{t_b}P\dot\eta\,dt=[P\eta]_{t_a}^{t_b}-\int_{t_a}^{t_b}\dot P\eta\,dt.\]</div>
+<p>角括弧は終点での値から始点での値を引くことを表す。両端では \(\eta=0\) なので、この項は消える。結果を手順2へ戻すと</p>
+<div class="equation">\[0=\int_{t_a}^{t_b}\left(\frac{\partial L}{\partial q}-\frac{d}{dt}\frac{\partial L}{\partial\dot q}\right)\eta\,dt.\]</div>
+<p><strong>手順4：任意のずらし方について成り立つ条件を考える。</strong> 括弧内がある時刻で正で連続なら、その付近だけで正になる滑らかな \(\eta\) を選べば積分は正になる。括弧内が負の区間でも、その区間だけで正となるずらし方を選べば積分は負になる。どのずらし方でもゼロになるには括弧内が各時刻でゼロでなければならない。</p>
+<div class="equation">\[\boxed{\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0}\]</div>
+<p>1.5節でニュートン力学から見つけた<a href="#eq-euler-lagrange">式 (1.1)</a>と同じだ。作用を出発点にして運動方程式を求められることが確認できた。</p><div class="note"><strong>論理の整理</strong>
+<p>本章では既知のニュートン方程式を再現する L を見つけ、その L について停留作用から同じ式が得られることを確かめた。停留作用の原理をあらゆる物理系に対して証明したわけではない。場の理論では作用を与え、それが予測する運動や対称性を調べるという考え方が重要になる。</p></div>
+<h2 id="s8">1.8　ハミルトニアン：位置と運動量で記述する</h2>
+<p>ばねが中心を通過した瞬間を想像しよう。位置だけでは次に右へ進むのか左へ進むのかわからない。速度も必要だ。これまでは位置と速度で状態を表したが、代わりに位置と運動量を使う方法もある。</p>
+<div class="equation">\[p=\frac{\partial L}{\partial\dot q}\]</div>
+<p>これを正準運動量と呼ぶ。ばねでは \(p=m\dot q\) となり、よく知っている運動量と一致する。一般の系では必ずしも質量と速度の積ではない。</p>
+<p>ばねでは速度を \(\dot q=p/m\) と書ける。では、位置と運動量から次の瞬間の変化をどう求めようか。位置の変化率は \(p/m\) だから、運動量で微分すると \(p/m\) が出る項が欲しい。\(p\) について積分すると \(p^2/(2m)\) が得られる。もう一方の変化率は復元力 \(\dot p=-kq\) だから、位置エネルギー \(kq^2/2\) の傾きに負号を付ければよい。このばねでは二項を足した関数一つから両方の変化率を取り出せる。</p>
+<p>この和を元の \(L=T-V\) から作ってみよう。ばねでは \(p\dot q=m\dot q^2=2T\) なので、\(p\dot q-L=2T-(T-V)=T+V\) になる。速度を運動量から求められる系では、次の式で新しい関数を定義し、右辺の速度を \(q,p\) で書き直す。</p>
+<div class="equation">\[H(q,p)=p\dot q-L(q,\dot q).\]</div>
+<p>この関数をハミルトニアンと呼ぶ。ばねの場合、実際に代入すると、</p>
+<div class="equation">\[\begin{aligned}H&=p\dot q-\left(\frac12m\dot q^2-\frac12kq^2\right)\\&=\frac{p^2}{m}-\frac{p^2}{2m}+\frac12kq^2\\&=\frac{p^2}{2m}+\frac12kq^2.\end{aligned}\]</div>
+<p>この場合は全エネルギーそのものになる。ハミルトニアンから運動を読み取る規則は次の二つだ。</p>
+<div class="equation">\[\boxed{\dot q=\frac{\partial H}{\partial p},\qquad \dot p=-\frac{\partial H}{\partial q}}\]</div>
+<p>ばねでは \(\dot q=p/m\)、\(\dot p=-kq\) となる。第一式を時間微分して第二式を代入すれば、\(m\ddot q=-kq\) が再び得られる。二階微分の式一つを、一階微分の式二つに書き換えた形だ。</p>
+<details><summary>発展：一般のラグランジアンで正準方程式を導く</summary>
+<p>時間に陽に依存しない系を考える。速度から運動量への変数の置き換えが可能なとき、H の微小変化を計算する。</p>
+<div class="equation">\[\begin{aligned}dH&=\dot q\,dp+p\,d\dot q-dL\\&=\dot q\,dp+p\,d\dot q-\frac{\partial L}{\partial q}dq-\frac{\partial L}{\partial\dot q}d\dot q\\&=\dot q\,dp-\frac{\partial L}{\partial q}dq.\end{aligned}\]</div>
+<p>運動量の定義によって速度変化の項が消えた。これが積 \(p\dot q\) を使う理由である。さらにオイラー＝ラグランジュ方程式から \(\partial L/\partial q=\dot p\) なので、</p>
+<div class="equation">\[dH=\dot q\,dp-\dot p\,dq.\]</div>
+<p>一方、H は q と p の関数なので、その全微分は \(dH=(\partial H/\partial q)dq+(\partial H/\partial p)dp\) である。\(dq\) と \(dp\) は独立に選べる。上の式と比べて \(dp\) の係数は \(\dot q\)、\(dq\) の係数は \(-\dot p\) と読めるので、二つの正準方程式を得る。この変数変換をルジャンドル変換という。</p></details>
+<p>量子力学では、ハミルトニアンは状態の時間発展を決める役割を持つ。細部は第3章で学ぶ。今は古典力学にも同じ名前の量があり、運動を決める関数として使えると理解しておこう。</p>
+<h2 id="s9">1.9　場の量子論への橋渡し</h2>
+<p>一つのばねでは一つの座標 \(q(t)\) があればよかった。では、多数のばねで結ばれた物体ならどうだろうか。</p>
+<p><a href="#fig-chain">図1-9</a>で、隣のおもり同士が同じ距離だけ右に動く場合と、一方だけが動く場合で、間のばねの伸びを比べよう。</p>
+<figure id="fig-chain"><svg viewBox="0 0 620 140" role="img" aria-labelledby="title-chain desc-chain"><title id="title-chain">連結された五つの振動子</title><desc id="desc-chain">多数の振動子。それぞれの変位は時間によって変化する。</desc><g stroke="#536777" stroke-width="2" fill="none"><path d="M60 65h20l10 -10 15 20 15 -20 15 20 10 -10h20M165 65h20l10 -10 15 20 15 -20 15 20 10 -10h20M270 65h20l10 -10 15 20 15 -20 15 20 10 -10h20M375 65h20l10 -10 15 20 15 -20 15 20 10 -10h20"/></g><g fill="#86bdcf"><circle cx="60" cy="65" r="18"/><circle cx="165" cy="65" r="18"/><circle cx="270" cy="65" r="18"/><circle cx="375" cy="65" r="18"/><circle cx="480" cy="65" r="18"/></g><g font-size="16" fill="#233344"><text x="48" y="110">q₁</text><text x="153" y="110">q₂</text><text x="258" y="110">q₃</text><text x="363" y="110">q₄</text><text x="468" y="110">q₅</text></g></svg>
+<figcaption>図1-9　多数の振動子。それぞれの変位は時間によって変化する。</figcaption></figure>
+<p>それぞれに \(q_1(t),q_2(t),\ldots\) を割り当てる。隣同士の変位の差によってばねの力が生まれる。間隔を小さくし、適切な連続極限を考えると、離散的な番号の代わりに空間の位置 \(x\) を使う変位の関数 \(\phi(x,t)\) が現れる。これが場をイメージする一つの方法だ。</p>
+<p>ただし、素粒子の場が実際に小さなばねでできているという意味ではない。連結振動子は場の数学的構造を理解するための模型である。次章では複数の自由度を扱う数学を学び、第11章で場の作用と運動方程式へ進む。</p>
+<h2 id="s10">1.10　まとめと確認問題</h2>
+<table><thead><tr><th>概念</th><th>本章での意味</th></tr></thead><tbody><tr><td>ニュートン方程式</td><td>合力が加速度を決める。</td></tr><tr><td>ラグランジアン L</td><td>本章の系では T − V。運動方程式を作る関数。</td></tr><tr><td>作用 S</td><td>L を経路に沿って時間積分した値。</td></tr><tr><td>停留作用</td><td>経路の微小変化に対して作用の一次変化がゼロ。</td></tr><tr><td>ハミルトニアン H</td><td>位置と正準運動量から運動を生成する関数。</td></tr></tbody></table>
+<h3>問題1　記号を読む</h3>
+<p>\(q(t)=2t^2\) の速度と加速度を求めよ。また \(q\) が位置なら、速度と加速度の単位は何か。</p>
+<details><summary>解答を見る</summary>
+<p>\(\dot q=4t\)、\(\ddot q=4\)。SI単位では速度は m/s、加速度は m/s²。係数2は m/s² の次元を持つ。</p></details>
+<h3>問題2　自由粒子</h3>
+<p>\(L=m\dot q^2/2\) から運動方程式を導き、その物理的意味を説明せよ。</p>
+<details><summary>ヒントと解答</summary>
+<p>位置で偏微分するとゼロ、速度で偏微分すると \(m\dot q\)。したがって \(m\ddot q=0\)。加速度がゼロなので速度は一定である。</p></details>
+<h3>問題3　重力を受ける粒子</h3>
+<p>鉛直上向きを正とし、位置エネルギーを \(V=mgq\) とする。ラグランジアンを書き、運動方程式を求めよ。</p>
+<details><summary>解答を見る</summary>
+<div class="equation">\[L=\frac12m\dot q^2-mgq,\quad \frac{\partial L}{\partial q}=-mg,\quad \frac{\partial L}{\partial\dot q}=m\dot q.\]</div>
+<p>よって \(m\ddot q=-mg\)、すなわち \(\ddot q=-g\)。負号は下向きの加速度を意味する。</p></details>
+<h3>問題4　言葉で説明する</h3>
+<p>ラグランジアンと作用は何が違うか。また、停留作用の原理は「作用が必ず最小になる」という意味か。</p>
+<details><summary>解答を見る</summary>
+<p>L は各瞬間に位置と速度から決まる値。S は経路全体を入力とし、L の時間積分で得られる。停留は一次の変化がゼロという条件で、最小とは限らない。</p></details>
+<h3>問題5　発展：ばねのエネルギー保存</h3>
+<p>正準方程式を使い、\(H=p^2/(2m)+kq^2/2\) が時間に依存せず保存されることを示せ。</p>
+<details><summary>解答を見る</summary>
+<div class="equation">\[\frac{dH}{dt}=\frac{p}{m}\dot p+kq\dot q=\frac{p}{m}(-kq)+kq\frac{p}{m}=0.\]</div>
+<p>したがって運動中に全エネルギーは変化しない。</p></details>
+<h3>問題6　引いたばねが戻る理由を二通りに読む</h3>
+<p>右へ距離 \(A&gt;0\) だけ引いたおもりを静かに離す。離した瞬間、速度がゼロでも運動量は変化するだろうか。ばねの力から予想し、作用から得た運動方程式と正準方程式の両方で確かめよう。</p>
+<details><summary>考え方と解答</summary>
+<p>伸ばしたばねは左に引くので、力は \(-kA\) である。作用の停留条件にばねの \(L\) を入れると、速度についての偏微分は \(m\dot q\)、位置についての偏微分は \(-kq\)。前者の時間微分が後者に等しいから、この瞬間には \(m\ddot q=-kA\) となる。</p>
+<p>正準形式では \(q=A,\ p=0\) を使う。\(\dot q=p/m=0\) でも、\(\dot p=-\partial H/\partial q=-kA\) である。次の短い時間に運動量は負になり、おもりは左へ動き始める。</p></details>
+<p>次章では、片方のおもりだけを引いても、ばねを介して隣のおもりが動き始める。どの二つの量を追えば、この章で解けた単振動に戻せるだろうか。</p>
